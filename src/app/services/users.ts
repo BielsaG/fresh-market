@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { User } from '../models/user';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -8,7 +9,7 @@ import { User } from '../models/user';
 export class UsersService {
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/users';
+  private apiUrl = `${environment.apiUrl}/users`;
 
   /** json-server filtre sur l'égalité exacte : renvoie [] ou [user] */
   getUsersByEmail(email: string) {

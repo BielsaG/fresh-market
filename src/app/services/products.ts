@@ -1,6 +1,7 @@
 import { inject, Injectable, Service } from '@angular/core';
 import { Product } from '../models/product';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 @Injectable({
     providedIn: 'root'
@@ -8,7 +9,7 @@ import { HttpClient } from '@angular/common/http';
 export class ProductsService {
     private http = inject(HttpClient);
 
-    private apiUrl = 'http://localhost:3000/products';
+    private apiUrl = `${environment.apiUrl}/products`;
 
     getProducts() {
         return this.http.get<Product[]>(this.apiUrl);

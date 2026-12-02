@@ -2,16 +2,19 @@ import { Component, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { LucideMinus, LucidePlus, LucideShoppingBasket, LucideTrash2 } from '@lucide/angular';
+import { LucideArrowRight, LucideMinus, LucidePlus, LucideShoppingBasket, LucideTrash2 } from '@lucide/angular';
 import { CartService } from '../../services/cart';
 import { BackLink } from '../../components/back-link/back-link';
+import { OrderSummary } from '../../components/order-summary/order-summary';
 
 @Component({
   imports: [
     BackLink,
+    OrderSummary,
     CurrencyPipe,
     FormsModule,
     RouterLink,
+    LucideArrowRight,
     LucideMinus,
     LucidePlus,
     LucideShoppingBasket,

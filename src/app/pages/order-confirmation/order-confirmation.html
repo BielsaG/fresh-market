@@ -1,0 +1,77 @@
+<main class="page confirmation">
+    @if (order(); as order) {
+        <header class="confirmation-header">
+            <svg lucideCircleCheck [size]="56" class="confirmation-icon" aria-hidden="true"></svg>
+            <h1>Merci {{ order.firstName }}, votre commande est validée !</h1>
+            <p>
+                Commande <strong class="order-number">{{ order.number }}</strong>
+                · livraison {{ deliverySlotLabel().toLowerCase() }}
+            </p>
+        </header>
+
+        <section class="tracking" aria-labelledby="tracking-title">
+            <h2 id="tracking-title">Suivi de la commande</h2>
+
+            <!-- aria-live : l'avancement est annoncé aux lecteurs d'écran -->
+            <p class="tracking-status" aria-live="polite">{{ steps[currentStep()].label }}</p>
+
+            <ol class="steps">
+                @for (step of steps; track step.status; let i = $index) {
+                    <li
+                        class="step"
+                        [class.done]="i < currentStep()"
+                        [class.current]="i === currentStep()"
+                        [attr.aria-current]="i === currentStep() ? 'step' : null"
+                    >
+                        <span class="step-icon" aria-hidden="true">
+                            @switch (step.status) {
+                                @case ('confirmed') { <svg lucideCheck [size]="18"></svg> }
+                                @case ('preparing') { <svg lucidePackage [size]="18"></svg> }
+                                @case ('shipping') { <svg lucideTruck [size]="18"></svg> }
+                                @case ('delivered') { <svg lucideHouse [size]="18"></svg> }
+                            }
+                        </span>
+                        <span class="step-label">{{ step.label }}</span>
+                    </li>
+                }
+            </ol>
+        </section>
+
+        <div class="confirmation-layout">
+            <section class="delivery-card" aria-labelledby="delivery-title">
+                <h2 id="delivery-title">Livraison</h2>
+                <address>
+                    {{ order.firstName }} {{ order.lastName }}<br />
+                    {{ order.address }}<br />
+                    {{ order.postalCode }} {{ order.city }}<br />
+                    {{ order.phone }}
+                </address>
+                <dl>
+                    <dt>Créneau</dt>
+                    <dd>{{ deliverySlotLabel() }}</dd>
+                    <dt>Paiement</dt>
+                    <dd>{{ paymentLabel() }}</dd>
+                </dl>
+            </section>
+
+            <app-order-summary title="Votre commande" [count]="itemCount()" [subtotal]="order.subtotal"
+                [showFreeDeliveryHint]="false">
+                <ul class="summary-items" summaryDetails aria-label="Articles commandés">
+                    @for (item of order.items; track item.product.id) {
+                        <li>
+                            <span>{{ item.product.name }} <small>× {{ item.quantity }}</small></span>
+                            <span class="summary-item-price">{{ item.product.price * item.quantity | currency: 'EUR' }}</span>
+                        </li>
+                    }
+                </ul>
+                <a class="btn btn-primary btn-back" routerLink="/">Retour au catalogue</a>
+            </app-order-summary>
+        </div>
+    } @else {
+        <div class="no-order">
+            <h1>Aucune commande en cours</h1>
+            <p>Votre dernière commande n'est plus disponible ici.</p>
+            <a class="btn btn-primary" routerLink="/">Retour au catalogue</a>
+        </div>
+    }
+</main>

@@ -1,0 +1,32 @@
+/* =========================================================
+   Indicateur de stock : pastille de couleur + texte
+   À ajouter dans les styleUrls des composants qui en ont besoin.
+   Usage : <p class="stock">120 en stock</p>
+           <p class="stock stock-low">5 en stock</p>
+           <p class="stock stock-out">Rupture de stock</p>
+   ========================================================= */
+.stock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.stock::before {
+    content: "";
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.stock-low {
+    color: var(--cat-epices-text);
+}
+
+.stock-out {
+    color: var(--color-danger);
+}

@@ -1,0 +1,18 @@
+/* =========================================================
+   Badges de catégorie et d'état
+   À ajouter dans les styleUrls des composants qui en ont besoin.
+   Usage : <span class="badge badge-fruits">Fruits</span>
+   ========================================================= */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.badge-fruits  { background-color: var(--cat-fruits-bg);  color: var(--cat-fruits-text); }
+.badge-legumes { background-color: var(--cat-legumes-bg); color: var(--cat-legumes-text); }
+.badge-epices  { background-color: var(--cat-epices-bg);  color: var(--cat-epices-text); }
+.badge-danger  { background-color: var(--color-danger-soft); color: var(--color-danger-hover); }

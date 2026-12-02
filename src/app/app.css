@@ -1,0 +1,155 @@
+/* =========================================================
+   Charte graphique FreshMarket
+   ---------------------------------------------------------
+   Fichier global (ViewEncapsulation.None dans app.ts).
+   Il ne contient que les variables et la base commune à tout
+   le site. Les styles réutilisables (boutons, formulaires,
+   badges) sont dans src/app/shared/styles/.
+   ========================================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  /* Verts */
+  --green-900: #1E3B1B;
+  --green-700: #32612D;
+  --green-500: #4C8A43;
+  --green-300: #A7CF9A;
+  --green-100: #EAF3E4;
+
+  /* Rôles */
+  --color-primary: var(--green-700);
+  --color-primary-hover: var(--green-900);
+  --color-primary-soft: var(--green-100);
+  --color-accent: #E9A23B;
+  --color-accent-hover: #D48F2A;
+  --color-danger: #C8442F;
+  --color-danger-hover: #A8321F;
+  --color-danger-soft: #FBE4E0;
+
+  /* Neutres */
+  --color-bg: #F7F9F4;
+  --color-surface: #FFFFFF;
+  --color-border: #DDE5D8;
+  --color-text: #1C2419;
+  --color-text-muted: #5B6757;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-hover: rgba(255, 255, 255, 0.12);
+
+  /* Catégories */
+  --cat-fruits-bg: #FCE9DF;
+  --cat-fruits-text: #A8441C;
+  --cat-legumes-bg: #EAF3E4;
+  --cat-legumes-text: #32612D;
+  --cat-epices-bg: #FBF0D9;
+  --cat-epices-text: #8A5A0F;
+
+  /* Typographie */
+  --font-title: "Outfit", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Formes */
+  --radius-card: 16px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(28, 36, 25, 0.06);
+  --shadow-card-hover: 0 6px 16px rgba(28, 36, 25, 0.10);
+  --shadow-header: 0 2px 8px rgba(28, 36, 25, 0.15);
+
+  /* Mise en page */
+  --container-width: 1200px;
+  --transition: 0.2s ease;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* le padding est inclus dans la largeur */
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; font-weight: 600; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 600; }
+
+strong, b { font-weight: 600; }
+
+a {
+  color: var(--color-primary);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Conteneur commun à toutes les pages ---------- */
+/* Usage : <main class="page ma-page">…</main> (la mise en page propre reste dans ma-page) */
+.page {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding: 32px 24px 64px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 20px 16px 48px;
+  }
+
+  .page h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- 3. Accessibilité ---------- */
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

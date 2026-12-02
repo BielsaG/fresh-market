@@ -1,3 +1,48 @@
 import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+import { authGuard } from './guards/auth.guard';
+import { adminGuard } from './guards/admin.guard';
+import { guestGuard } from './guards/guest.guard';
 
-export const routes: Routes = [];
+// Accueil chargé tout de suite, les autres pages à la demande (loadComponent = lazy loading)
+export const routes: Routes = [
+    {
+        path: '',
+        component: Home,
+        title: 'FreshMarket — Catalogue',
+    },
+    {
+        path: 'products/:id',
+        loadComponent: () => import('./pages/product-detail/product-detail').then((m) => m.ProductDetail),
+        title: 'FreshMarket — Produit',
+    },
+    {
+        path: 'cart',
+        loadComponent: () => import('./pages/cart/cart').then((m) => m.Cart),
+        canActivate: [authGuard],
+        title: 'FreshMarket — Mon panier',
+    },
+    {
+        path: 'login',
+        loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+        canActivate: [guestGuard],
+        title: 'FreshMarket — Connexion',
+    },
+    {
+        path: 'register',
+        loadComponent: () => import('./pages/register/register').then((m) => m.Register),
+        canActivate: [guestGuard],
+        title: 'FreshMarket — Inscription',
+    },
+    {
+        path: 'admin',
+        loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin),
+        canActivate: [adminGuard],
+        title: 'FreshMarket — Administration',
+    },
+    // URL inconnue → catalogue
+    {
+        path: '**',
+        redirectTo: '',
+    },
+];

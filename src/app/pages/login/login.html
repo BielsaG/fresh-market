@@ -1,0 +1,29 @@
+<app-auth-card title="Connexion" subtitle="Ravi de vous revoir ! Connectez-vous à votre compte.">
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        @if (errorMessage(); as message) {
+            <p class="form-alert" role="alert">{{ message }}</p>
+        }
+
+        <div class="form-field">
+            <label for="email">Adresse email</label>
+            <input type="email" id="email" formControlName="email" autocomplete="email" placeholder="vous@exemple.fr" />
+            <app-field-error [control]="form.controls.email" />
+        </div>
+
+        <div class="form-field">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" formControlName="password" autocomplete="current-password" />
+            <app-field-error [control]="form.controls.password" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            <svg lucideLogIn [size]="18" aria-hidden="true"></svg>
+            {{ submitting() ? 'Connexion…' : 'Se connecter' }}
+        </button>
+    </form>
+
+    <p auth-footer>
+        Pas encore de compte ?
+        <a routerLink="/register" queryParamsHandling="preserve">Créer un compte</a>
+    </p>
+</app-auth-card>

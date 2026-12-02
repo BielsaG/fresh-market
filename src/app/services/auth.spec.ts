@@ -4,6 +4,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter, Router } from '@angular/router';
 import { AuthError, AuthService, getAuthErrorMessage } from './auth';
 import { User } from '../models/user';
+import { Product } from '../models/product';
+import { CartService } from './cart';
 
 const camille: User = {
   id: '2',
@@ -117,6 +119,18 @@ describe('AuthService', () => {
     expect(service.isLoggedIn()).toBe(false);
     expect(localStorage.getItem('fresh-market-user')).toBeNull();
     expect(router.navigateByUrl).toHaveBeenCalledWith('/');
+  });
+
+  it('should empty the cart on logout', () => {
+    const cartService = TestBed.inject(CartService);
+    cartService.add({ id: '1', price: 2, stock: 10 } as Product, 3);
+    TestBed.tick(); // laisse l'effect sauvegarder le panier dans le localStorage
+
+    service.logout();
+    TestBed.tick();
+
+    expect(cartService.count()).toBe(0);
+    expect(JSON.parse(localStorage.getItem('fresh-market-cart') ?? '[]')).toEqual([]);
   });
 
   describe('redirectAfterLogin', () => {

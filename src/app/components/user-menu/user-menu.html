@@ -1,0 +1,57 @@
+@if (user(); as user) {
+    <details class="user-menu" #menu>
+        <summary class="user-trigger">
+            <svg lucideCircleUser [size]="20" aria-hidden="true"></svg>
+            <span class="user-trigger-name">{{ user.firstName }}</span>
+            @if (isAdmin()) {
+                <span class="role-badge">Admin</span>
+            }
+            <svg lucideChevronDown [size]="16" class="user-chevron" aria-hidden="true"></svg>
+            <span class="visually-hidden">Menu du compte</span>
+        </summary>
+
+        <div class="user-panel">
+            <div class="user-identity">
+                <span class="user-fullname">{{ user.firstName }} {{ user.lastName }}</span>
+                <span class="user-email">{{ user.email }}</span>
+            </div>
+
+            <ul class="user-links">
+                <li>
+                    <a
+                        class="user-link"
+                        routerLink="/"
+                        routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        ariaCurrentWhenActive="page"
+                        (click)="close()"
+                    >
+                        <svg lucideStore [size]="16" aria-hidden="true"></svg>
+                        Catalogue
+                    </a>
+                </li>
+                @if (isAdmin()) {
+                    <li>
+                        <a
+                            class="user-link"
+                            routerLink="/admin"
+                            routerLinkActive="active"
+                            ariaCurrentWhenActive="page"
+                            (click)="close()"
+                        >
+                            <svg lucideLayoutDashboard [size]="16" aria-hidden="true"></svg>
+                            Administration
+                        </a>
+                    </li>
+                }
+            </ul>
+
+            <div class="user-footer">
+                <button type="button" class="user-link user-logout" (click)="logout()">
+                    <svg lucideLogOut [size]="16" aria-hidden="true"></svg>
+                    Déconnexion
+                </button>
+            </div>
+        </div>
+    </details>
+}

@@ -1,0 +1,16 @@
+<!-- aria-live : les lecteurs d'écran annoncent chaque nouveau message -->
+<div class="toasts" aria-live="polite">
+    @for (toast of toasts(); track toast.id) {
+        <div class="toast toast-{{ toast.type }}" [attr.role]="toast.type === 'error' ? 'alert' : 'status'">
+            @if (toast.type === 'success') {
+                <svg lucideCircleCheck [size]="20" aria-hidden="true"></svg>
+            } @else {
+                <svg lucideCircleExclamationPoint [size]="20" aria-hidden="true"></svg>
+            }
+            <p>{{ toast.message }}</p>
+            <button type="button" class="toast-close" aria-label="Fermer le message" (click)="dismiss(toast.id)">
+                <svg lucideX [size]="16"></svg>
+            </button>
+        </div>
+    }
+</div>

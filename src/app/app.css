@@ -35,13 +35,22 @@
   --color-on-primary: #FFFFFF;
   --color-on-primary-hover: rgba(255, 255, 255, 0.12);
 
-  /* Catégories */
-  --cat-fruits-bg: #FCE9DF;
-  --cat-fruits-text: #A8441C;
-  --cat-legumes-bg: #EAF3E4;
-  --cat-legumes-text: #32612D;
-  --cat-epices-bg: #FBF0D9;
-  --cat-epices-text: #8A5A0F;
+  /* Tags de catégorie : fond pastel + texte foncé (contraste ≥ 5:1).
+     Pas de rouge : réservé aux ruptures et aux erreurs. */
+  --tag-green-bg: #EAF3E4;
+  --tag-green-text: #32612D;
+  --tag-orange-bg: #FCE9DF;
+  --tag-orange-text: #A8441C;
+  --tag-amber-bg: #FBF0D9;
+  --tag-amber-text: #8A5A0F;
+  --tag-pink-bg: #FBE6EF;
+  --tag-pink-text: #A3305F;
+  --tag-purple-bg: #EFE7F8;
+  --tag-purple-text: #6B3FA0;
+  --tag-blue-bg: #E3EEF9;
+  --tag-blue-text: #2B5C8F;
+  --tag-teal-bg: #DFF2EF;
+  --tag-teal-text: #1F6B62;
 
   /* Typographie */
   --font-title: "Outfit", system-ui, sans-serif;

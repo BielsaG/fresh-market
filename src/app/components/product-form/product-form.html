@@ -1,0 +1,107 @@
+<form class="form product-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-layout">
+        <!-- Colonne 1 : informations -->
+        <fieldset class="form-section">
+            <legend>Informations</legend>
+
+            <div class="form-field">
+                <label for="name">Nom du produit</label>
+                <input type="text" id="name" formControlName="name" placeholder="Pomme Golden" />
+                <app-field-error [control]="form.controls.name" />
+            </div>
+
+            <div class="form-field">
+                <label for="description">Description</label>
+                <textarea id="description" formControlName="description" rows="4"
+                    placeholder="Pomme sucrée et croquante, idéale à croquer ou en tarte."></textarea>
+                <p class="form-hint">{{ form.controls.description.value.length }} / 300 caractères</p>
+                <app-field-error [control]="form.controls.description" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="categoryId">Catégorie</label>
+                    <select id="categoryId" formControlName="categoryId">
+                        <option value="" disabled>Choisir…</option>
+                        @for (category of categories(); track category.id) {
+                            <option [value]="category.id">{{ category.name }}</option>
+                        }
+                    </select>
+                    <app-field-error [control]="form.controls.categoryId" />
+                </div>
+
+                <div class="form-field">
+                    <label for="origin">Origine</label>
+                    <input type="text" id="origin" formControlName="origin" placeholder="France" />
+                    <app-field-error [control]="form.controls.origin" />
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Colonne 2 : image -->
+        <fieldset class="form-section">
+            <legend>Image</legend>
+
+            <div class="image-preview">
+                @let imageUrl = form.controls.image.value;
+                @if (imageUrl && form.controls.image.valid) {
+                    <img [src]="imageUrl" alt="Aperçu de l'image du produit" />
+                } @else {
+                    <svg lucideImage [size]="40" aria-hidden="true"></svg>
+                    <span>Aperçu de l'image</span>
+                }
+            </div>
+
+            <div class="form-field">
+                <label for="image">URL de l'image</label>
+                <input type="url" id="image" formControlName="image" placeholder="https://…" />
+                <app-field-error [control]="form.controls.image" [messages]="{ pattern: 'L’URL doit commencer par http:// ou https://' }" />
+            </div>
+        </fieldset>
+
+        <!-- Pleine largeur : prix et stock -->
+        <fieldset class="form-section form-section-wide">
+            <legend>Prix et stock</legend>
+
+            <div class="form-row form-row-3">
+                <div class="form-field">
+                    <label for="price">Prix</label>
+                    <div class="input-suffix">
+                        <input type="number" id="price" formControlName="price" min="0.01" step="0.01" placeholder="2.90" />
+                        <span aria-hidden="true">€</span>
+                    </div>
+                    <app-field-error [control]="form.controls.price" [messages]="{ min: 'Le prix doit être supérieur à 0.' }" />
+                </div>
+
+                <div class="form-field">
+                    <label for="unit">Vendu par</label>
+                    <select id="unit" formControlName="unit">
+                        @for (unit of units; track unit) {
+                            <option [value]="unit">{{ unit }}</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="stock">Quantité en stock</label>
+                    <input type="number" id="stock" formControlName="stock" min="0" step="1" />
+                    <app-field-error [control]="form.controls.stock"
+                        [messages]="{ min: 'Le stock ne peut pas être négatif.', pattern: 'Le stock doit être un nombre entier.' }" />
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+    <!-- Un seul bouton principal par écran (charte) -->
+    <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="cancel.emit()">Annuler</button>
+        <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            <svg lucideSave [size]="18" aria-hidden="true"></svg>
+            @if (submitting()) {
+                Enregistrement…
+            } @else {
+                {{ isEdit() ? 'Enregistrer les modifications' : 'Ajouter le produit' }}
+            }
+        </button>
+    </div>
+</form>

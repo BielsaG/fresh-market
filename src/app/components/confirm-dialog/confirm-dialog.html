@@ -1,0 +1,19 @@
+<dialog #dialog class="confirm-dialog" aria-labelledby="confirm-title" (cancel)="onCancel($event)">
+    <div class="confirm-icon" aria-hidden="true">
+        <svg lucideTriangleAlert [size]="24"></svg>
+    </div>
+
+    <div class="confirm-content">
+        <h2 id="confirm-title">{{ title() }}</h2>
+        @if (message()) {
+            <p>{{ message() }}</p>
+        }
+    </div>
+
+    <div class="confirm-actions">
+        <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="cancelled.emit()">Annuler</button>
+        <button type="button" class="btn btn-danger" [disabled]="busy()" (click)="confirmed.emit()">
+            {{ busy() ? 'Suppression…' : confirmLabel() }}
+        </button>
+    </div>
+</dialog>

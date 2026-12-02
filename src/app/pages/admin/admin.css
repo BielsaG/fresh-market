@@ -1,9 +1,53 @@
 .admin {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 24px;
+}
+
+.admin-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Petit sur-titre, comme dans la charte */
+.eyebrow {
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .admin-intro {
     color: var(--color-text-muted);
+}
+
+/* ---------- Onglets : soulignement safran sur l'onglet actif (charte) ---------- */
+.admin-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.admin-tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -1px;
+    padding: 10px 16px;
+    border-bottom: 3px solid transparent;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.admin-tabs a:hover {
+    color: var(--color-primary);
+}
+
+.admin-tabs a.active {
+    border-bottom-color: var(--color-accent);
+    color: var(--color-primary);
 }

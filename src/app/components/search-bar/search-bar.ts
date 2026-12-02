@@ -1,4 +1,4 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,6 +7,9 @@ import { Component, output, signal } from '@angular/core';
   templateUrl: './search-bar.html',
 })
 export class SearchBar {
+
+  /** « secondary » sur les écrans qui ont déjà un bouton principal (charte : un seul par écran) */
+  variant = input<'primary' | 'secondary'>('primary');
 
   searchTerm = signal('');
 

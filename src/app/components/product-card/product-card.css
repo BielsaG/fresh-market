@@ -64,7 +64,7 @@ h3 {
 }
 
 .stock-low {
-    color: var(--cat-epices-text);
+    color: var(--tag-amber-text);
 }
 
 .stock-out {
@@ -80,15 +80,9 @@ h3 {
     gap: 8px;
 }
 
-/* Largeur fixe : le bouton ne saute pas quand « Ajouter » devient « Ajouté ✓ » */
+/* Même largeur que le sélecteur − n + : la carte ne bouge pas quand on passe de l'un à l'autre */
 .btn-add {
-    min-width: 96px;
-}
-
-/* Confirmation d'ajout (affichée 1,5 s) */
-.btn-add.added,
-.btn-add.added:hover {
-    background-color: var(--green-500);
+    min-width: 104px;
 }
 
 .price {

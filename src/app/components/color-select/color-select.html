@@ -1,0 +1,29 @@
+<details class="color-select" #menu>
+    <!-- Nom accessible : « Couleur du tag, Violet » (libellé du parent + couleur choisie) -->
+    <summary
+        class="color-trigger"
+        [attr.aria-labelledby]="labelledBy() ? labelledBy() + ' ' + name + '-value' : null"
+        [class.disabled]="disabled()"
+    >
+        <span class="color-dot dot-{{ value() }}" aria-hidden="true"></span>
+        <span class="color-trigger-label" [id]="name + '-value'">{{ label() }}</span>
+        <svg lucideChevronDown [size]="16" class="color-chevron" aria-hidden="true"></svg>
+    </summary>
+
+    <fieldset class="color-menu" [disabled]="disabled()" [attr.aria-labelledby]="labelledBy()">
+        @for (color of colors; track color.value) {
+            <label class="color-option">
+                <input
+                    type="radio"
+                    [name]="name"
+                    [value]="color.value"
+                    [checked]="value() === color.value"
+                    (change)="select(color.value)"
+                />
+                <span class="color-dot dot-{{ color.value }}" aria-hidden="true"></span>
+                <span class="color-option-label">{{ color.label }}</span>
+                <svg lucideCheck [size]="16" class="color-check" aria-hidden="true"></svg>
+            </label>
+        }
+    </fieldset>
+</details>

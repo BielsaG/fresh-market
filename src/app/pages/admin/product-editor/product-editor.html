@@ -1,0 +1,25 @@
+<section class="admin-section" aria-labelledby="editor-title">
+    <app-back-link label="Retour aux produits" link="/admin/products" />
+
+    <h2 id="editor-title">
+        @if (isEdit) {
+            Modifier {{ product() ? '« ' + product()!.name + ' »' : 'le produit' }}
+        } @else {
+            Ajouter un produit
+        }
+    </h2>
+
+    @if (loading()) {
+        <p class="status">Chargement…</p>
+    } @else if (notFound()) {
+        <p class="status status-error">Ce produit n'existe pas ou le serveur ne répond pas.</p>
+    } @else {
+        <app-product-form
+            [product]="product()"
+            [categories]="categories()"
+            [submitting]="saving()"
+            (save)="save($event)"
+            (cancel)="backToList()"
+        />
+    }
+</section>

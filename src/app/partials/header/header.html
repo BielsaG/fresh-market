@@ -5,17 +5,6 @@
             <span>FreshMarket</span>
         </a>
 
-        <nav class="navigation" aria-label="Navigation principale">
-            <ul>
-                <li>
-                    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Catalogue</a>
-                </li>
-                @if (isAdmin()) {
-                    <li><a routerLink="/admin" routerLinkActive="active">Administration</a></li>
-                }
-            </ul>
-        </nav>
-
         <div class="user-actions">
             <!-- L'administrateur gère le catalogue : pas de panier pour lui -->
             @if (!isAdmin()) {
@@ -32,18 +21,8 @@
                 </a>
             }
 
-            @if (user(); as user) {
-                <span class="user-name">
-                    <svg lucideCircleUser [size]="20" aria-hidden="true"></svg>
-                    {{ user.firstName }}
-                    @if (isAdmin()) {
-                        <span class="role-badge">Admin</span>
-                    }
-                </span>
-                <button type="button" class="btn btn-outline-light" (click)="logout()">
-                    <svg lucideLogOut [size]="16" aria-hidden="true"></svg>
-                    Déconnexion
-                </button>
+            @if (user()) {
+                <app-user-menu />
             } @else {
                 <a class="btn btn-outline-light" routerLink="/login">Connexion</a>
                 <a class="btn btn-accent" routerLink="/register">Inscription</a>

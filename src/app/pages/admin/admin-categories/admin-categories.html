@@ -1,0 +1,81 @@
+<section class="admin-section" aria-labelledby="categories-title">
+    <div class="section-header">
+        <h2 id="categories-title">Catégories</h2>
+        <!-- Visible pendant une modification : le formulaire est alors en mode « Modifier ».
+             Secondaire : le bouton principal de l'écran est celui du formulaire (charte). -->
+        @if (editedCategory()) {
+            <button type="button" class="btn btn-secondary" (click)="startCreation()">
+                <svg lucidePlus [size]="18" aria-hidden="true"></svg>
+                Nouvelle catégorie
+            </button>
+        }
+    </div>
+
+    @if (loading()) {
+        <p class="status">Chargement des catégories…</p>
+    } @else if (loadError()) {
+        <p class="status status-error">Impossible de charger les catégories. Vérifiez que json-server est lancé.</p>
+    } @else {
+        <div class="categories-layout">
+            <div class="table-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Catégorie</th>
+                            <th scope="col">Description</th>
+                            <th scope="col" class="col-number">Produits</th>
+                            <th scope="col" class="col-actions"><span class="visually-hidden">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (category of categories(); track category.id) {
+                            @let count = productCounts().get(category.id) ?? 0;
+                            <tr [class.selected]="editedCategory()?.id === category.id">
+                                <td>
+                                    <span class="badge badge-{{ category.color }}">{{ category.name }}</span>
+                                </td>
+                                <td data-label="Description" class="description">{{ category.description || '—' }}</td>
+                                <td data-label="Produits" class="col-number">{{ count }}</td>
+                                <td class="col-actions">
+                                    <div class="row-actions">
+                                        <button type="button" class="icon-btn"
+                                            [attr.aria-label]="'Modifier ' + category.name"
+                                            (click)="editedCategory.set(category)">
+                                            <svg lucidePencil [size]="18"></svg>
+                                        </button>
+                                        <button type="button" class="icon-btn icon-btn-danger"
+                                            [attr.aria-label]="'Supprimer ' + category.name"
+                                            [title]="count > 0 ? 'Utilisée par ' + count + ' produit(s)' : 'Supprimer'"
+                                            (click)="askDelete(category)">
+                                            <svg lucideTrash2 [size]="18"></svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        } @empty {
+                            <tr>
+                                <td colspan="4" class="empty-row">Aucune catégorie pour le moment.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <app-category-form
+                [category]="editedCategory()"
+                [submitting]="saving()"
+                (save)="save($event)"
+                (cancel)="editedCategory.set(null)"
+            />
+        </div>
+    }
+</section>
+
+<app-confirm-dialog
+    [open]="categoryToDelete() !== null"
+    [title]="'Supprimer « ' + categoryToDelete()?.name + ' » ?'"
+    message="Cette catégorie n'est utilisée par aucun produit. Cette action est définitive."
+    [busy]="deleting()"
+    (confirmed)="deleteCategory()"
+    (cancelled)="closeDeleteDialog()"
+/>

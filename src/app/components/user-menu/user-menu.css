@@ -1,0 +1,177 @@
+/* =========================================================
+   Menu du profil (header) : <details> + panneau blanc
+   ========================================================= */
+:host {
+    display: inline-block;
+}
+
+.user-menu {
+    position: relative;
+}
+
+/* ---------- Déclencheur (sur fond vert) ---------- */
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: var(--radius-pill);
+    color: var(--color-on-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background-color var(--transition);
+}
+
+/* Retire le triangle natif de <summary> */
+.user-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.user-trigger:hover,
+.user-menu[open] .user-trigger {
+    background-color: var(--color-on-primary-hover);
+}
+
+.role-badge {
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.user-chevron {
+    opacity: 0.85;
+    transition: transform var(--transition);
+}
+
+.user-menu[open] .user-chevron {
+    transform: rotate(180deg);
+}
+
+/* ---------- Panneau ---------- */
+.user-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    min-width: 230px;
+    padding: 6px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card-hover);
+    animation: user-panel-in 0.15s ease-out;
+}
+
+@keyframes user-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+.user-identity {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px 10px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.user-fullname {
+    font-weight: 600;
+}
+
+.user-email {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.user-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ---------- Lignes du menu (liens + bouton) ---------- */
+.user-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-input);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.user-link svg {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: color var(--transition);
+}
+
+.user-link:hover {
+    background-color: var(--color-bg);
+}
+
+.user-link:hover svg {
+    color: var(--color-primary);
+}
+
+/* Page courante */
+.user-link.active {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.user-link.active svg {
+    color: var(--color-primary);
+}
+
+/* Déconnexion : séparée et en rouge */
+.user-footer {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--color-border);
+}
+
+.user-logout {
+    color: var(--color-danger);
+}
+
+.user-logout svg,
+.user-logout:hover svg {
+    color: var(--color-danger);
+}
+
+.user-logout:hover {
+    background-color: var(--color-danger-soft);
+}
+
+/* ---------- Petits téléphones : on garde l'icône, on masque le prénom ---------- */
+@media (max-width: 420px) {
+    .user-trigger-name,
+    .role-badge {
+        display: none;
+    }
+}

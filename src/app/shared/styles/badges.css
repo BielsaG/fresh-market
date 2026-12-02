@@ -1,7 +1,7 @@
 /* =========================================================
    Badges de catégorie et d'état
    À ajouter dans les styleUrls des composants qui en ont besoin.
-   Usage : <span class="badge badge-fruits">Fruits</span>
+   Usage : <span class="badge badge-{{ category.color }}">Fruits</span>
    ========================================================= */
 .badge {
     display: inline-block;
@@ -10,9 +10,24 @@
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.6;
+    white-space: nowrap; /* un tag reste sur une seule ligne */
+    /* Gris par défaut (= couleur « neutral », ou catégorie sans couleur) */
+    background-color: var(--color-bg);
+    color: var(--color-text-muted);
+    box-shadow: inset 0 0 0 1px var(--color-border);
 }
 
-.badge-fruits  { background-color: var(--cat-fruits-bg);  color: var(--cat-fruits-text); }
-.badge-legumes { background-color: var(--cat-legumes-bg); color: var(--cat-legumes-text); }
-.badge-epices  { background-color: var(--cat-epices-bg);  color: var(--cat-epices-text); }
-.badge-danger  { background-color: var(--color-danger-soft); color: var(--color-danger-hover); }
+/* Couleurs choisies par l'admin pour chaque catégorie (voir CATEGORY_COLORS) */
+.badge-green  { background-color: var(--tag-green-bg);  color: var(--tag-green-text); }
+.badge-orange { background-color: var(--tag-orange-bg); color: var(--tag-orange-text); }
+.badge-amber  { background-color: var(--tag-amber-bg);  color: var(--tag-amber-text); }
+.badge-pink   { background-color: var(--tag-pink-bg);   color: var(--tag-pink-text); }
+.badge-purple { background-color: var(--tag-purple-bg); color: var(--tag-purple-text); }
+.badge-blue   { background-color: var(--tag-blue-bg);   color: var(--tag-blue-text); }
+.badge-teal   { background-color: var(--tag-teal-bg);   color: var(--tag-teal-text); }
+.badge-danger { background-color: var(--color-danger-soft); color: var(--color-danger-hover); }
+
+/* Les badges colorés n'ont pas de contour */
+.badge:is(.badge-green, .badge-orange, .badge-amber, .badge-pink, .badge-purple, .badge-blue, .badge-teal, .badge-danger) {
+    box-shadow: none;
+}

@@ -6,6 +6,8 @@
                <input type="number" />
                <button class="quantity-btn">+</button>
            </div>
+   Variante compacte (carte produit) : ajouter .quantity-compact et
+   remplacer l'input par <span class="quantity-value">.
    ========================================================= */
 .quantity {
     display: inline-flex;
@@ -68,4 +70,22 @@
 
 .quantity-btn:disabled:hover {
     background-color: transparent;
+}
+
+/* Nombre affiché sans champ de saisie */
+.quantity-value {
+    min-width: 28px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+/* ---------- Variante compacte : même hauteur qu'un .btn ---------- */
+.quantity-compact {
+    border-color: var(--color-primary);
+}
+
+.quantity-compact .quantity-btn {
+    width: 36px;
+    height: 36px;
 }

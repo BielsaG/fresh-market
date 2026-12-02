@@ -9,6 +9,7 @@ const DEFAULT_MESSAGES: Record<string, (error: any) => string> = {
   maxlength: (error) => `${error.requiredLength} caractères maximum.`,
   min: (error) => `La valeur doit être supérieure ou égale à ${error.min}.`,
   max: (error) => `La valeur doit être inférieure ou égale à ${error.max}.`,
+  pattern: () => "Le format n'est pas valide.",
   strongPassword: () => 'Au moins une majuscule, une minuscule et un chiffre.',
   fieldsMismatch: () => 'Les mots de passe ne correspondent pas.',
 };

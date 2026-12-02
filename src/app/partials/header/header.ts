@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideCircleUser, LucideLogOut, LucideShoppingCart } from '@lucide/angular';
+import { RouterLink } from '@angular/router';
+import { LucideShoppingCart } from '@lucide/angular';
 import { CartService } from '../../services/cart';
 import { AuthService } from '../../services/auth';
+import { UserMenu } from '../../components/user-menu/user-menu';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive, LucideCircleUser, LucideLogOut, LucideShoppingCart],
+  imports: [RouterLink, LucideShoppingCart, UserMenu],
   selector: 'app-header',
   styleUrls: ['./header.css', '../../shared/styles/buttons.css'],
   templateUrl: './header.html',
@@ -18,8 +19,4 @@ export class Header {
   user = this.auth.currentUser;
 
   isAdmin = this.auth.isAdmin;
-
-  logout(): void {
-    this.auth.logout();
-  }
 }

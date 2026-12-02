@@ -3,12 +3,14 @@ import { ProductCard } from '../../components/product-card/product-card';
 import { FilterSidebar } from '../../components/filter-sidebar/filter-sidebar';
 import { SearchBar } from '../../components/search-bar/search-bar';
 import { Pagination } from '../../components/pagination/pagination';
-import { SortDropdown, SortOption } from '../../components/sort-dropdown/sort-dropdown';
+import { SortDropdown } from '../../components/sort-dropdown/sort-dropdown';
 import { ProductsService } from '../../services/products';
 import { CategoriesService } from '../../services/categories';
 import { Product } from '../../models/product';
 import { Category } from '../../models/category';
 import { PriceRange } from '../../models/price-range';
+import { filterProducts } from '../../shared/utils/filter-products';
+import { sortProducts, SortOption } from '../../shared/utils/sort-products';
 
 @Component({
   imports: [ProductCard, FilterSidebar, SearchBar, Pagination, SortDropdown],
@@ -40,34 +42,17 @@ export class Home implements OnInit {
 
   sortOption = signal<SortOption>('');
 
-  filteredProducts = computed(() => {
-    const ids = this.selectedCategoryIds();
-    const availability = this.selectedAvailability();
-    const term = this.searchTerm().toLowerCase();
-    const { min, max } = this.priceRange();
+  // Même règle de filtrage que l'admin produits (shared/utils/filter-products.ts)
+  filteredProducts = computed(() =>
+    filterProducts(this.products(), {
+      search: this.searchTerm(),
+      categoryIds: this.selectedCategoryIds(),
+      availability: this.selectedAvailability(),
+      price: this.priceRange(),
+    }),
+  );
 
-    return this.products().filter((product) => {
-      const matchesCategory = ids.length === 0 || ids.includes(product.categoryId);
-      const matchesAvailability =
-        availability === null || (availability ? product.stock > 0 : product.stock <= 0);
-      const matchesSearch = product.name.toLowerCase().includes(term);
-      const matchesPrice =
-        (min === null || product.price >= min) && (max === null || product.price <= max);
-      return matchesCategory && matchesAvailability && matchesSearch && matchesPrice;
-    });
-  });
-
-  sortedProducts = computed(() => {
-    const products = [...this.filteredProducts()];
-    switch (this.sortOption()) {
-      case 'price-asc':
-        return products.sort((a, b) => a.price - b.price);
-      case 'price-desc':
-        return products.sort((a, b) => b.price - a.price);
-      default:
-        return products;
-    }
-  });
+  sortedProducts = computed(() => sortProducts(this.filteredProducts(), this.sortOption()));
 
   readonly pageSize = 12;
 

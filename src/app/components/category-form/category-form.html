@@ -1,0 +1,38 @@
+<form class="form category-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h3>{{ isEdit() ? 'Modifier « ' + category()!.name + ' »' : 'Nouvelle catégorie' }}</h3>
+
+    <div class="form-field">
+        <label for="category-name">Nom</label>
+        <!-- attr.maxlength : le navigateur bloque la saisie au-delà ; le validator protège quand même le formulaire -->
+        <input #nameInput type="text" id="category-name" formControlName="name" placeholder="Herbes aromatiques"
+            [attr.maxlength]="nameMaxLength" aria-describedby="category-name-hint" />
+        <p class="form-hint" id="category-name-hint">{{ form.controls.name.value.length }} / {{ nameMaxLength }} caractères</p>
+        <app-field-error [control]="form.controls.name" />
+    </div>
+
+    <div class="form-field">
+        <label for="category-description">Description <span class="optional">(facultatif)</span></label>
+        <textarea id="category-description" formControlName="description" rows="3"
+            placeholder="Basilic, persil, coriandre…"></textarea>
+        <app-field-error [control]="form.controls.description" />
+    </div>
+
+    <div class="form-field">
+        <label id="category-color-label">Couleur du tag</label>
+        <app-color-select formControlName="color" labelledBy="category-color-label" />
+    </div>
+
+    <div class="form-actions">
+        @if (isEdit()) {
+            <button type="button" class="btn btn-secondary" (click)="cancel.emit()">Annuler</button>
+        }
+        <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            <svg lucideSave [size]="18" aria-hidden="true"></svg>
+            @if (submitting()) {
+                Enregistrement…
+            } @else {
+                {{ isEdit() ? 'Enregistrer' : 'Ajouter la catégorie' }}
+            }
+        </button>
+    </div>
+</form>

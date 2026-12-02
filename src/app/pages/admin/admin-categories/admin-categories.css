@@ -1,0 +1,30 @@
+.categories-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
+    align-items: start;
+}
+
+.description {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Le formulaire reste visible pendant qu'on fait défiler la liste */
+app-category-form {
+    position: sticky;
+    top: 96px;
+    z-index: 1; /* sinon la liste des couleurs passe sous le footer */
+}
+
+@media (max-width: 960px) {
+    .categories-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Sur mobile, le formulaire passe au-dessus de la liste */
+    app-category-form {
+        position: static;
+        order: -1;
+    }
+}

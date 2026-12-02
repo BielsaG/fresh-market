@@ -1,4 +1,22 @@
 <main class="page admin">
-    <h1>Espace administrateur</h1>
-    <p class="admin-intro">Bonjour {{ user()?.firstName }}, vous gérez ici le catalogue FreshMarket.</p>
+    <app-back-link label="Retour au catalogue" />
+
+    <header class="admin-header">
+        <span class="eyebrow">Espace administrateur</span>
+        <h1>Gestion du catalogue</h1>
+        <p class="admin-intro">Bonjour {{ user()?.firstName }}, gérez ici les produits, les catégories, les prix et les stocks.</p>
+    </header>
+
+    <nav class="admin-tabs" aria-label="Sections de l'administration">
+        <a routerLink="products" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <svg lucidePackage [size]="18" aria-hidden="true"></svg>
+            Produits
+        </a>
+        <a routerLink="categories" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <svg lucideTags [size]="18" aria-hidden="true"></svg>
+            Catégories
+        </a>
+    </nav>
+
+    <router-outlet />
 </main>

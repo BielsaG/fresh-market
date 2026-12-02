@@ -1,0 +1,122 @@
+<section class="admin-section" aria-labelledby="products-title">
+    <div class="section-header">
+        <h2 id="products-title">Produits</h2>
+        <!-- Le seul bouton principal de l'écran (charte) -->
+        <a class="btn btn-primary" routerLink="new">
+            <svg lucidePlus [size]="18" aria-hidden="true"></svg>
+            Ajouter un produit
+        </a>
+    </div>
+
+    @if (loading()) {
+        <p class="status">Chargement des produits…</p>
+    } @else if (loadError()) {
+        <p class="status status-error">Impossible de charger les produits. Vérifiez que json-server est lancé.</p>
+    } @else {
+        <div class="products-layout">
+            <!-- Même composant que le catalogue : mêmes options, même comportement -->
+            <app-filter-sidebar
+                [categories]="categories()"
+                (categoriesOnChange)="selectedCategoryIds.set($event)"
+                (availabilityOnChange)="selectedAvailability.set($event)"
+                (priceOnChange)="priceRange.set($event)"
+            />
+
+            <div class="results">
+                <div class="toolbar">
+                    <app-search-bar variant="secondary" (searchOnChange)="searchTerm.set($event)" />
+
+                    <div class="toolbar-end">
+                        @let count = visibleProducts().length;
+                        <p class="results-count" aria-live="polite">
+                            <strong>{{ count }}</strong> {{ count > 1 ? 'produits' : 'produit' }}
+                        </p>
+
+                        <app-sort-dropdown [value]="sortOption()" (sortChange)="sortOption.set($event)" />
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Produit</th>
+                                <th scope="col">Catégorie</th>
+                                <th scope="col" class="col-number">Prix</th>
+                                <th scope="col" class="col-number">Stock</th>
+                                <th scope="col" class="col-actions"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (product of paginatedProducts(); track product.id) {
+                                @let category = categoriesById().get(product.categoryId);
+                                <tr>
+                                    <td>
+                                        <div class="product-cell">
+                                            <img [src]="product.image" alt="" width="48" height="48" loading="lazy" />
+                                            <div>
+                                                <p class="product-name">{{ product.name }}</p>
+                                                <p class="product-origin">{{ product.origin }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td data-label="Catégorie">
+                                        @if (category) {
+                                            <span class="badge badge-{{ category.color }}">{{ category.name }}</span>
+                                        }
+                                    </td>
+                                    <td data-label="Prix" class="col-number">
+                                        <span class="price">{{ product.price | currency: 'EUR' }}</span>
+                                        <span class="unit">/ {{ product.unit }}</span>
+                                    </td>
+                                    <td data-label="Stock" class="col-number">
+                                        @switch (getStockStatus(product.stock)) {
+                                            @case ('out') {
+                                                <span class="stock stock-out">Rupture</span>
+                                            }
+                                            @case ('low') {
+                                                <span class="stock stock-low">{{ product.stock }}</span>
+                                            }
+                                            @default {
+                                                <span class="stock">{{ product.stock }}</span>
+                                            }
+                                        }
+                                    </td>
+                                    <td class="col-actions">
+                                        <div class="row-actions">
+                                            <a class="icon-btn" [routerLink]="[product.id, 'edit']" [attr.aria-label]="'Modifier ' + product.name">
+                                                <svg lucidePencil [size]="18"></svg>
+                                            </a>
+                                            <button type="button" class="icon-btn icon-btn-danger"
+                                                [attr.aria-label]="'Supprimer ' + product.name"
+                                                (click)="productToDelete.set(product)">
+                                                <svg lucideTrash2 [size]="18"></svg>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            } @empty {
+                                <tr>
+                                    <td colspan="5" class="empty-row">Aucun produit ne correspond à ces filtres.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (totalPages() > 1) {
+                    <app-pagination [currentPage]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
+                }
+            </div>
+        </div>
+    }
+</section>
+
+<app-confirm-dialog
+    [open]="productToDelete() !== null"
+    [title]="'Supprimer « ' + productToDelete()?.name + ' » ?'"
+    message="Le produit sera retiré du catalogue. Cette action est définitive."
+    [busy]="deleting()"
+    (confirmed)="deleteProduct()"
+    (cancelled)="closeDeleteDialog()"
+/>

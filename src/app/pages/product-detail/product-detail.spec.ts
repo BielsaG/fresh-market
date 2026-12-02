@@ -29,6 +29,7 @@ describe('ProductDetail', () => {
     name: 'Fruits',
     slug: 'fruits',
     description: '',
+    color: 'orange',
   };
 
   /** Ouvre /products/:id comme le ferait le navigateur */
@@ -77,7 +78,7 @@ describe('ProductDetail', () => {
 
     const badge = element('.badge');
     expect(badge.textContent?.trim()).toBe('Fruits');
-    expect(badge.classList).toContain('badge-fruits');
+    expect(badge.classList).toContain('badge-orange');
   });
 
   it('should disable the purchase when the product is out of stock', async () => {

@@ -2,7 +2,7 @@
 
 <div class="card-body">
     @if (category(); as category) {
-        <span class="badge badge-{{ category.slug }}">{{ category.name }}</span>
+        <span class="badge badge-{{ category.color }}">{{ category.name }}</span>
     }
 
     <h3>{{ product().name }}</h3>
@@ -18,20 +18,39 @@
             {{ product().price | currency: 'EUR' }}
             <span class="unit">/ {{ product().unit }}</span>
         </p>
-        <button
-            type="button"
-            class="btn btn-primary btn-add"
-            [class.added]="justAdded()"
-            [disabled]="!canAdd()"
-            (click)="addToCart(); $event.stopPropagation()"
-        >
-            @if (justAdded()) {
-                <svg lucideCheck [size]="16" aria-hidden="true"></svg>
-                Ajouté
+        @if (!isAdmin()) {
+            @let inCart = quantity();
+            @if (inCart === 0) {
+                <button type="button" class="btn btn-primary btn-add" [disabled]="!canAdd()" (click)="addToCart()">
+                    Ajouter
+                </button>
             } @else {
-                Ajouter
+                <div class="quantity quantity-compact" role="group" [attr.aria-label]="'Quantité de ' + product().name + ' dans le panier'">
+                    <button
+                        type="button"
+                        class="quantity-btn"
+                        [attr.aria-label]="inCart === 1 ? 'Retirer ' + product().name + ' du panier' : 'Diminuer la quantité'"
+                        (click)="decrease()"
+                    >
+                        @if (inCart === 1) {
+                            <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
+                        } @else {
+                            <svg lucideMinus [size]="16" aria-hidden="true"></svg>
+                        }
+                    </button>
+                    <span class="quantity-value" aria-live="polite">{{ inCart }}</span>
+                    <button
+                        type="button"
+                        class="quantity-btn"
+                        aria-label="Augmenter la quantité"
+                        [disabled]="!canAdd()"
+                        (click)="addToCart()"
+                    >
+                        <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+                    </button>
+                </div>
             }
-        </button>
+        }
     </div>
 
     <a class="detail-link" [routerLink]="['/products', product().id]">

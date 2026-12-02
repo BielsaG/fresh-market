@@ -30,19 +30,36 @@
       "id": "1",
       "name": "Fruits",
       "slug": "fruits",
+      "color": "orange",
       "description": "Fruits frais de saison, sélectionnés auprès de producteurs locaux et du monde entier."
     },
     {
       "id": "2",
       "name": "Légumes",
       "slug": "legumes",
+      "color": "green",
       "description": "Légumes croquants et savoureux, cultivés dans le respect des saisons."
     },
     {
       "id": "3",
       "name": "Épices",
       "slug": "epices",
+      "color": "amber",
       "description": "Épices du monde entier pour relever toutes vos recettes."
+    },
+    {
+      "name": "Traiteur",
+      "description": "Plat à emporter chez vous et à déguster !",
+      "slug": "traiteur",
+      "color": "purple",
+      "id": "vR8XjZHaD8M"
+    },
+    {
+      "name": "Herbes aromatiques",
+      "description": "miam miam les herbes",
+      "color": "teal",
+      "slug": "herbes-aromatiques",
+      "id": "a1eQRCI-Hlw"
     }
   ],
   "products": [
@@ -73,11 +90,11 @@
       "name": "Ananas Victoria",
       "description": "Petit ananas très sucré à la chair dorée, au parfum exotique.",
       "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Pineapple_and_cross_section.jpg/500px-Pineapple_and_cross_section.jpg",
-      "price": 3.9,
-      "unit": "pièce",
       "categoryId": "1",
-      "stock": 30,
-      "origin": "La Réunion"
+      "origin": "La Réunion",
+      "unit": "pièce",
+      "price": 3.9,
+      "stock": 5
     },
     {
       "id": "4",
@@ -441,6 +458,28 @@
       "categoryId": "1",
       "stock": 60,
       "origin": "Pérou"
+    },
+    {
+      "name": "Petits fours",
+      "description": "Snacks à réchauffer et partager ! (ou pas)",
+      "image": "https://www.themealdb.com/images/media/meals/kpiu4t1782242131.jpg",
+      "categoryId": "vR8XjZHaD8M",
+      "origin": "France",
+      "unit": "boîte",
+      "price": 10.57,
+      "stock": 5,
+      "id": "oL0CuRF5Gu0"
+    },
+    {
+      "name": "Basilic",
+      "description": "basilic miam miam",
+      "image": "https://www.themealdb.com/images/ingredients/Basil.png",
+      "categoryId": "a1eQRCI-Hlw",
+      "origin": "France",
+      "unit": "pot",
+      "price": 1.3,
+      "stock": 80,
+      "id": "MOwm9OhTMSk"
     }
   ],
   "carts": [
@@ -467,5 +506,6 @@
       "userId": "3",
       "items": []
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

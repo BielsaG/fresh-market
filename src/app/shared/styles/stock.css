@@ -24,7 +24,7 @@
 }
 
 .stock-low {
-    color: var(--cat-epices-text);
+    color: var(--tag-amber-text);
 }
 
 .stock-out {

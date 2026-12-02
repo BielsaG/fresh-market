@@ -1,0 +1,102 @@
+/* ---------- Mise en page : filtres à gauche, résultats à droite (comme le catalogue) ---------- */
+.products-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* ---------- Barre d'outils : recherche + nombre de résultats ---------- */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+
+.toolbar app-search-bar {
+    flex: 1 1 280px;
+}
+
+.toolbar-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+}
+
+.results-count {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.results-count strong {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+}
+
+app-pagination {
+    margin-top: 4px;
+}
+
+/* ---------- Cellule produit : vignette + nom ---------- */
+.product-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.product-cell img {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 6px;
+    background-color: var(--color-primary-soft);
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+.product-name {
+    font-weight: 600;
+}
+
+.product-origin {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+.price {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.unit {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+/* Le stock est aligné à droite dans sa colonne */
+.col-number .stock {
+    justify-content: flex-end;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tablette / mobile : les filtres passent au-dessus ---------- */
+@media (max-width: 960px) {
+    .products-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -7,7 +7,7 @@ import {
   LucideChevronDown,
 } from '@lucide/angular';
 
-export type SortOption = '' | 'price-asc' | 'price-desc';
+import { SortOption } from '../../shared/utils/sort-products';
 
 const SORT_LABELS: Record<SortOption, string> = {
   '': 'Par défaut',

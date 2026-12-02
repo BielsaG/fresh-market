@@ -83,14 +83,14 @@ describe('Header', () => {
 
     it('should greet a client and offer to log out', async () => {
       await renderAs(client);
-      expect(fixture.nativeElement.querySelector('.user-name').textContent).toContain('Camille');
+      expect(fixture.nativeElement.querySelector('.user-trigger-name').textContent).toContain('Camille');
       expect(text()).toContain('Déconnexion');
       expect(fixture.nativeElement.querySelector('a[href="/login"]')).toBeNull();
       expect(fixture.nativeElement.querySelector('a[href="/admin"]')).toBeNull();
       expect(fixture.nativeElement.querySelector('.cart-btn')).not.toBeNull();
     });
 
-    it('should show the admin link (and no cart) to an admin', async () => {
+    it('should show the admin link in the profile menu (and no cart) to an admin', async () => {
       await renderAs({ ...client, role: 'admin' });
       expect(fixture.nativeElement.querySelector('a[href="/admin"]')).not.toBeNull();
       expect(fixture.nativeElement.querySelector('.role-badge')).not.toBeNull();

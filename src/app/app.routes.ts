@@ -37,8 +37,8 @@ export const routes: Routes = [
     {
         path: 'admin',
         loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin),
-        canActivate: [adminGuard],
-        title: 'FreshMarket — Administration',
+        loadChildren: () => import('./pages/admin/admin.routes').then((m) => m.adminRoutes),
+        canActivate: [adminGuard], // protège aussi toutes les pages enfants
     },
     // URL inconnue → catalogue
     {

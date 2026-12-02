@@ -18,4 +18,18 @@ export class CategoriesService {
     const url = `${this.apiUrl}/${categoryId}`;
     return this.http.get<Category>(url);
   }
+
+  addCategory(category: Omit<Category, 'id'>) {
+    return this.http.post<Category>(this.apiUrl, category);
+  }
+
+  updateCategory(category: Category) {
+    const url = `${this.apiUrl}/${category.id}`;
+    return this.http.put<Category>(url, category);
+  }
+
+  deleteCategory(categoryId: string) {
+    const url = `${this.apiUrl}/${categoryId}`;
+    return this.http.delete<void>(url);
+  }
 }

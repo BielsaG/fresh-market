@@ -22,8 +22,6 @@ app-search-bar {
 app-filter-sidebar {
     grid-area: filters;
     align-self: start;
-    position: sticky;
-    top: 96px;
 }
 
 /* ---------- Résultats : barre d'outils + liste + pagination ---------- */
@@ -80,10 +78,6 @@ app-pagination {
             "search"
             "filters"
             "products";
-    }
-
-    app-filter-sidebar {
-        position: static;
     }
 
     .product-list {

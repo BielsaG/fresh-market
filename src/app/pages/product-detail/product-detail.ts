@@ -6,6 +6,7 @@ import {
   LucideCheck,
   LucideMapPin,
   LucideMinus,
+  LucidePencil,
   LucidePlus,
   LucideShoppingBasket,
 } from '@lucide/angular';
@@ -14,6 +15,7 @@ import { CategoriesService } from '../../services/categories';
 import { Product } from '../../models/product';
 import { Category } from '../../models/category';
 import { CartService } from '../../services/cart';
+import { AuthService } from '../../services/auth';
 import { BackLink } from '../../components/back-link/back-link';
 
 @Component({
@@ -25,6 +27,7 @@ import { BackLink } from '../../components/back-link/back-link';
     LucideCheck,
     LucideMapPin,
     LucideMinus,
+    LucidePencil,
     LucidePlus,
     LucideShoppingBasket,
   ],
@@ -54,6 +57,9 @@ export class ProductDetail implements OnInit {
   category = signal<Category | null>(null);
 
   notFound = signal(false);
+
+  /** L'admin gère le catalogue : il voit « Modifier » au lieu du bloc d'achat */
+  isAdmin = inject(AuthService).isAdmin;
 
   quantity = signal(1);
 

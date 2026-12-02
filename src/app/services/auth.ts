@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { map, Observable, switchMap } from 'rxjs';
 import { AuthUser, User } from '../models/user';
 import { UsersService } from './users';
+import { CartService } from './cart';
 
 const STORAGE_KEY = 'fresh-market-user';
 
@@ -43,6 +44,8 @@ export class AuthService {
   private usersService = inject(UsersService);
 
   private router = inject(Router);
+
+  private cartService = inject(CartService);
 
   // Relu au démarrage : l'utilisateur reste connecté après une actualisation
   private readonly user = signal<AuthUser | null>(this.loadFromStorage());
@@ -90,9 +93,11 @@ export class AuthService {
     this.router.navigateByUrl(isSafe ? returnUrl : fallback);
   }
 
+  /** Ferme la session et vide le panier : le prochain utilisateur sur ce navigateur ne récupère pas celui-ci */
   logout(): void {
     this.user.set(null);
     this.saveToStorage(null);
+    this.cartService.clear();
     this.router.navigateByUrl('/');
   }
 

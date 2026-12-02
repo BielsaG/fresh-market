@@ -1,0 +1,79 @@
+.chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.chip-group-label {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ---------- Pastille ---------- */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.chip:hover {
+    border-color: var(--green-300);
+}
+
+.chip-count {
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+/* ---------- Pastille active : vert de la marque par défaut ---------- */
+/* --tone-* : définies par les classes chip-<couleur> ci-dessous */
+.chip[aria-pressed="true"] {
+    background-color: var(--tone-bg, var(--color-primary-soft));
+    border-color: var(--tone-text, var(--color-primary));
+    color: var(--tone-text, var(--color-primary));
+    font-weight: 600;
+}
+
+.chip[aria-pressed="true"] .chip-count {
+    background-color: var(--color-surface);
+    color: inherit;
+}
+
+/* Couleurs de catégorie : autorisées sur les filtres (charte).
+   Chaque classe fixe --tone-bg / --tone-text, appliquées par .chip[aria-pressed="true"]. */
+.chip-green  { --tone-bg: var(--tag-green-bg);  --tone-text: var(--tag-green-text); }
+.chip-orange { --tone-bg: var(--tag-orange-bg); --tone-text: var(--tag-orange-text); }
+.chip-amber,
+.chip-low    { --tone-bg: var(--tag-amber-bg);  --tone-text: var(--tag-amber-text); }
+.chip-pink   { --tone-bg: var(--tag-pink-bg);   --tone-text: var(--tag-pink-text); }
+.chip-purple { --tone-bg: var(--tag-purple-bg); --tone-text: var(--tag-purple-text); }
+.chip-blue   { --tone-bg: var(--tag-blue-bg);   --tone-text: var(--tag-blue-text); }
+.chip-teal   { --tone-bg: var(--tag-teal-bg);   --tone-text: var(--tag-teal-text); }
+/* Rouge tomate : réservé aux ruptures (charte) */
+.chip-out    { --tone-bg: var(--color-danger-soft); --tone-text: var(--color-danger-hover); }

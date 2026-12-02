@@ -1,0 +1,14 @@
+:host {
+    display: block;
+}
+
+.search-bar {
+    display: flex;
+    gap: 8px;
+    max-width: 560px;
+}
+
+.search-bar input {
+    border-radius: var(--radius-pill);
+    padding-inline: 18px;
+}

@@ -1,0 +1,152 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+
+:host(:hover) {
+    border-color: var(--color-accent);
+}
+
+img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: var(--color-primary-soft);
+}
+
+/* ---------- Contenu ---------- */
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+}
+
+.badge {
+    align-self: flex-start;
+}
+
+h3 {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* ---------- Stock (styles communs dans shared/styles/stock.css) ---------- */
+.stock {
+    margin-top: -4px;
+}
+
+/* ---------- Out-Stock : pastille de couleur + texte ---------- */
+.out-stock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: -4px;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.stock::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.stock-low {
+    color: var(--cat-epices-text);
+}
+
+.stock-out {
+    color: var(--color-danger);
+}
+
+/* ---------- Prix + bouton, toujours en bas de la carte ---------- */
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* Largeur fixe : le bouton ne saute pas quand « Ajouter » devient « Ajouté ✓ » */
+.btn-add {
+    min-width: 96px;
+}
+
+/* Confirmation d'ajout (affichée 1,5 s) */
+.btn-add.added,
+.btn-add.added:hover {
+    background-color: var(--green-500);
+}
+
+.price {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.unit {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+/* ---------- Lien vers la page détail, sous le bouton Ajouter ---------- */
+.detail-link {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: -2px;
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.detail-link:hover {
+    text-decoration: underline;
+}
+
+.detail-link svg {
+    transition: transform var(--transition);
+}
+
+.detail-link:hover svg {
+    transform: translateX(2px);
+}
+
+/* Carte étroite : « Afficher le détail » devient « Détail » */
+:host {
+    container-type: inline-size;
+}
+
+.detail-short {
+    display: none;
+}
+
+@container (max-width: 200px) {
+    .detail-long {
+        display: none;
+    }
+
+    .detail-short {
+        display: inline;
+    }
+}

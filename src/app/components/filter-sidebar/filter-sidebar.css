@@ -1,0 +1,105 @@
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+h4 {
+    margin-top: 4px;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+/* ---------- Intervalle de prix (min – max) ---------- */
+.price-filter {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.price-field {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.price-field label {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+.price-separator {
+    padding-bottom: 9px;
+    color: var(--color-text-muted);
+}
+
+/* Champ avec le symbole € collé à droite */
+.input-suffix {
+    position: relative;
+}
+
+.input-suffix input {
+    padding-right: 28px;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+}
+
+.input-suffix input::-webkit-outer-spin-button,
+.input-suffix input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.input-suffix span {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+/* Erreur : min supérieur au max */
+.price-filter.invalid input {
+    border-color: var(--color-danger);
+}
+
+.btn {
+    margin-top: 8px;
+}
+
+/* ---------- Mobile : catégories et dispo sur une ligne ---------- */
+@media (max-width: 768px) {
+    ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px 20px;
+    }
+}

@@ -1,0 +1,39 @@
+<nav class="pagination" aria-label="Pagination">
+    <button
+        type="button"
+        class="page-btn page-arrow"
+        aria-label="Page précédente"
+        [disabled]="currentPage() === 1"
+        (click)="goToPage(currentPage() - 1)"
+    >
+        <svg lucideChevronLeft [size]="18"></svg>
+    </button>
+
+    <ul>
+        @for (page of pages(); track page) {
+            @let isCurrent = page === currentPage();
+            <li>
+                <button
+                    type="button"
+                    class="page-btn"
+                    [class.active]="isCurrent"
+                    [attr.aria-current]="isCurrent ? 'page' : null"
+                    [attr.aria-label]="'Page ' + page"
+                    (click)="goToPage(page)"
+                >
+                    {{ page }}
+                </button>
+            </li>
+        }
+    </ul>
+
+    <button
+        type="button"
+        class="page-btn page-arrow"
+        aria-label="Page suivante"
+        [disabled]="currentPage() === totalPages()"
+        (click)="goToPage(currentPage() + 1)"
+    >
+        <svg lucideChevronRight [size]="18"></svg>
+    </button>
+</nav>

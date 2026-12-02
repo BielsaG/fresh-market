@@ -1,0 +1,97 @@
+/* ---------- Mise en page du catalogue ---------- */
+.catalog {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-areas:
+        "title   title"
+        "search  search"
+        "filters products";
+    gap: 24px;
+}
+
+.catalog h1 {
+    grid-area: title;
+}
+
+/* ---------- Recherche (contenu stylé dans SearchBar) ---------- */
+app-search-bar {
+    grid-area: search;
+}
+
+/* ---------- Filtres (contenu stylé dans FilterSidebar) ---------- */
+app-filter-sidebar {
+    grid-area: filters;
+    align-self: start;
+    position: sticky;
+    top: 96px;
+}
+
+/* ---------- Résultats : barre d'outils + liste + pagination ---------- */
+.results {
+    grid-area: products;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.results-count {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.results-count strong {
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+}
+
+app-pagination {
+    margin-top: 12px;
+}
+
+/* ---------- Liste des produits ---------- */
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    padding-block: 32px;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    .catalog {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "title"
+            "search"
+            "filters"
+            "products";
+    }
+
+    app-filter-sidebar {
+        position: static;
+    }
+
+    .product-list {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    app-sort-dropdown {
+        margin-left: auto;
+    }
+}

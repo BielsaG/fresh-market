@@ -1,0 +1,91 @@
+<aside>
+    <h2>Filtres</h2>
+
+    <h4>Catégories</h4>
+    <ul>
+        @for (category of categories(); track category.id) {
+            <li>
+                <input
+                    #categoryCheckbox
+                    type="checkbox" 
+                    [id]="'category-' + category.id" 
+                    name="category" 
+                    [value]="category.id"
+                    [checked]="selectedCategoryIds().includes(category.id)"
+                    (change)="getProductsByCategory(category.id, $event.target.checked)"
+                />
+                <label [for]="'category-' + category.id">{{ category.name }}</label>
+            </li>
+        }
+    </ul>
+
+    <h4>Prix</h4>
+    <div class="price-filter" [class.invalid]="isPriceRangeInvalid()">
+        <div class="price-field">
+            <label for="price-min">Min</label>
+            <div class="input-suffix">
+                <input
+                    type="number"
+                    id="price-min"
+                    name="priceMin"
+                    min="0"
+                    step="0.5"
+                    placeholder="0"
+                    [(ngModel)]="priceMin"
+                    [attr.aria-invalid]="isPriceRangeInvalid()"
+                />
+                <span aria-hidden="true">€</span>
+            </div>
+        </div>
+        <span class="price-separator" aria-hidden="true">–</span>
+        <div class="price-field">
+            <label for="price-max">Max</label>
+            <div class="input-suffix">
+                <input
+                    type="number"
+                    id="price-max"
+                    name="priceMax"
+                    min="0"
+                    step="0.5"
+                    placeholder="15"
+                    [(ngModel)]="priceMax"
+                    [attr.aria-invalid]="isPriceRangeInvalid()"
+                />
+                <span aria-hidden="true">€</span>
+            </div>
+        </div>
+    </div>
+    @if (isPriceRangeInvalid()) {
+        <p class="field-error" role="alert">Le prix minimum doit être inférieur au maximum.</p>
+    }
+
+    <h4>Disponibilité</h4>
+    <ul>
+        <li>
+            <input 
+                type="radio" 
+                id="in-stock" 
+                name="availability" 
+                value="in-stock" 
+                [checked]="selectedAvailability() === true"
+                (change)="selectedAvailability.set(true)" 
+            />
+            <label for="in-stock">En stock</label>
+        </li>
+        <li>
+            <input 
+                type="radio" 
+                id="out-of-stock" 
+                name="availability" 
+                value="out-of-stock" 
+                [checked]="selectedAvailability() === false"
+                (change)="selectedAvailability.set(false)" 
+            />
+            <label for="out-of-stock">Rupture de stock</label>
+        </li>
+    </ul>
+    <div class="filter-buttons">
+        <button type="button" class="btn btn-secondary" (click)="resetFilters()">Réinitialiser</button>
+        <button type="button" class="btn btn-primary" [disabled]="isPriceRangeInvalid()" (click)="applyFilters()">Appliquer les filtres</button>
+    </div>
+</aside>

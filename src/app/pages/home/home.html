@@ -1,0 +1,42 @@
+<main class="page catalog">
+    <h1>Liste de nos produits</h1>
+
+    <app-search-bar (searchOnChange)="searchTerm.set($event)" />
+
+    <app-filter-sidebar
+        [categories]="categories()"
+        (categoriesOnChange)="selectedCategoryIds.set($event)"
+        (availabilityOnChange)="selectedAvailability.set($event)"
+        (priceOnChange)="priceRange.set($event)"
+    />
+
+    <section class="results" aria-label="Résultats">
+        <div class="results-toolbar">
+            @let count = filteredProducts().length;
+            <p class="results-count">
+                <strong>{{ count }}</strong> {{ count > 1 ? 'produits' : 'produit' }}
+            </p>
+
+            <app-sort-dropdown [value]="sortOption()" (sortChange)="sortOption.set($event)" />
+        </div>
+
+        <div class="product-list">
+            @for (product of paginatedProducts(); track product.id) {
+                <app-product-card
+                    [product]="product"
+                    [category]="categoriesById().get(product.categoryId)"
+                />
+            } @empty {
+                <p class="empty">Aucun produit ne correspond à votre recherche.</p>
+            }
+        </div>
+
+        @if (totalPages() > 1) {
+            <app-pagination
+                [currentPage]="currentPage()"
+                [totalPages]="totalPages()"
+                (pageChange)="changePage($event)"
+            />
+        }
+    </section>
+</main>

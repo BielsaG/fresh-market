@@ -1,0 +1,167 @@
+/* =========================================================
+   Menu de tri : <details> + radios stylés, icônes Lucide
+   ========================================================= */
+:host {
+    display: inline-block;
+}
+
+.sort-dropdown {
+    position: relative;
+}
+
+/* ---------- Bouton déclencheur ---------- */
+.sort-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 210px;
+    padding: 9px 12px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+/* Retire le triangle natif de <summary> */
+.sort-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.sort-trigger:hover {
+    border-color: var(--green-300);
+}
+
+.sort-dropdown[open] .sort-trigger {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.sort-trigger-icon {
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+.sort-trigger-label {
+    flex: 1;
+    display: flex;
+    gap: 4px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.sort-trigger-prefix {
+    color: var(--color-text-muted);
+}
+
+.sort-trigger-value {
+    font-weight: 600;
+}
+
+.sort-chevron {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: transform var(--transition);
+}
+
+.sort-dropdown[open] .sort-chevron {
+    transform: rotate(180deg);
+}
+
+/* ---------- Menu déroulant ---------- */
+.sort-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card-hover);
+    animation: sort-menu-in 0.15s ease-out;
+}
+
+@keyframes sort-menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+/* ---------- Options ---------- */
+.sort-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-input);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+/* Radio masqué : c'est la ligne entière qui sert de bouton */
+.sort-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sort-option-icon {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    transition: color var(--transition);
+}
+
+.sort-option-check {
+    margin-left: auto;
+    color: var(--color-primary);
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.sort-option:hover {
+    background-color: var(--color-bg);
+}
+
+.sort-option:hover .sort-option-icon {
+    color: var(--color-primary);
+}
+
+/* Option sélectionnée */
+.sort-option:has(input:checked) {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.sort-option:has(input:checked) .sort-option-icon,
+.sort-option:has(input:checked) .sort-option-check {
+    color: var(--color-primary);
+    opacity: 1;
+}
+
+/* Navigation clavier (flèches haut/bas entre les radios) */
+.sort-option:has(input:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -1px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    .sort-trigger {
+        min-width: 0;
+    }
+}

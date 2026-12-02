@@ -1,0 +1,42 @@
+<img [src]="product().image" [alt]="product().name" />
+
+<div class="card-body">
+    @if (category(); as category) {
+        <span class="badge badge-{{ category.slug }}">{{ category.name }}</span>
+    }
+
+    <h3>{{ product().name }}</h3>
+
+    @if (product().stock <= 0) {
+        <p class="stock stock-out">Rupture de stock</p>
+    } @else {
+        <p class="stock">{{ product().stock }} en stock</p>
+    }
+
+    <div class="card-footer">
+        <p class="price">
+            {{ product().price | currency: 'EUR' }}
+            <span class="unit">/ {{ product().unit }}</span>
+        </p>
+        <button
+            type="button"
+            class="btn btn-primary btn-add"
+            [class.added]="justAdded()"
+            [disabled]="!canAdd()"
+            (click)="addToCart(); $event.stopPropagation()"
+        >
+            @if (justAdded()) {
+                <svg lucideCheck [size]="16" aria-hidden="true"></svg>
+                Ajouté
+            } @else {
+                Ajouter
+            }
+        </button>
+    </div>
+
+    <a class="detail-link" [routerLink]="['/products', product().id]">
+        <span class="detail-long">Afficher le détail</span>
+        <span class="detail-short">Détail</span>
+        <svg lucideChevronRight [size]="18"></svg>
+    </a>
+</div>

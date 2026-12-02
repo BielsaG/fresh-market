@@ -1,0 +1,71 @@
+:host {
+    display: block;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.pagination ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* Bouton rond : numéro de page ou flèche */
+.page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding-inline: 12px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.page-arrow {
+    padding-inline: 0;
+    color: var(--color-primary);
+}
+
+.page-btn:hover {
+    background-color: var(--color-primary-soft);
+    border-color: var(--green-300);
+}
+
+/* Page courante */
+.page-btn.active,
+.page-btn.active:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+    cursor: default;
+}
+
+.page-btn:disabled,
+.page-btn:disabled:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-border);
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .page-btn {
+        min-width: 36px;
+        height: 36px;
+        padding-inline: 10px;
+    }
+}

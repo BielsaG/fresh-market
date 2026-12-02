@@ -1,0 +1,26 @@
+/* Dans une page en colonne (flex), le lien ne s'étire pas sur toute la largeur */
+:host {
+    align-self: flex-start;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.back-link svg {
+    transition: transform var(--transition);
+}
+
+.back-link:hover svg {
+    transform: translateX(-2px);
+}

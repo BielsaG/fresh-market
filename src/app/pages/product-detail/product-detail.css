@@ -1,0 +1,208 @@
+/* ---------- Mise en page ---------- */
+.product-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ---------- Fiche produit : image | infos ---------- */
+.product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: stretch; /* les 2 colonnes ont la même hauteur */
+}
+
+/* L'encart image prend la hauteur de la colonne infos :
+   son bas s'aligne sur l'encart catégorie / origine / vendu par */
+.product-media {
+    position: relative;
+    min-height: 320px;
+    overflow: hidden;
+    background-color: var(--color-primary-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+/* Image sortie du flux pour que ce soit le texte qui fixe la hauteur.
+   Les images produit sont détourées (fond transparent) :
+   contain les affiche en entier, le padding leur laisse de l'air */
+.product-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 32px;
+    object-fit: contain;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.badge {
+    align-self: flex-start;
+}
+
+.origin {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: -6px;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+/* ---------- Prix ---------- */
+.price {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.unit {
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.stock {
+    margin-top: -6px;
+    font-size: 0.9rem;
+}
+
+.description {
+    max-width: 60ch;
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+/* ---------- Quantité + ajout au panier ---------- */
+.purchase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding-block: 8px;
+}
+
+.btn-add {
+    flex: 1;
+    min-width: 200px;
+    padding-block: 11px;
+    font-size: 1rem;
+}
+
+/* ---------- Confirmation d'ajout / limite de stock ---------- */
+.purchase-feedback:empty {
+    display: none;
+}
+
+.added-message,
+.stock-limit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: -6px;
+    font-size: 0.9rem;
+}
+
+.added-message {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.added-message a {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.stock-limit {
+    color: var(--color-text-muted);
+}
+
+/* ---------- Caractéristiques ---------- */
+.specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 8px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.specs div {
+    padding: 14px 16px;
+}
+
+.specs div + div {
+    border-left: 1px solid var(--color-border);
+}
+
+.specs dt {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.specs dd {
+    margin-top: 2px;
+    font-weight: 600;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    .product-detail {
+        gap: 16px;
+    }
+
+    .product {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    /* Une seule colonne : l'image reprend son format 4/3 */
+    .product-media {
+        min-height: 0;
+    }
+
+    .product-media img {
+        position: static;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        padding: 20px;
+    }
+
+    .price {
+        font-size: 1.75rem;
+    }
+
+    .specs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .specs div + div {
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+    }
+}
+
+/* ---------- Chargement / produit introuvable ---------- */
+.status {
+    padding: 48px 24px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text-muted);
+    text-align: center;
+}

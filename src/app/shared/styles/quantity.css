@@ -1,0 +1,71 @@
+/* =========================================================
+   Sélecteur de quantité : [ − ] 1 [ + ]
+   À ajouter dans les styleUrls des composants qui en ont besoin.
+   Usage : <div class="quantity" role="group" aria-label="Quantité">
+               <button class="quantity-btn">−</button>
+               <input type="number" />
+               <button class="quantity-btn">+</button>
+           </div>
+   ========================================================= */
+.quantity {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-pill);
+}
+
+.quantity:focus-within {
+    border-color: var(--color-primary);
+}
+
+.quantity-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.quantity-btn:hover {
+    background-color: var(--color-primary-soft);
+}
+
+.quantity input {
+    width: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.quantity input:focus {
+    outline: none;
+}
+
+/* Cache les flèches natives de l'input number */
+.quantity input::-webkit-outer-spin-button,
+.quantity input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.quantity-btn:disabled,
+.quantity input:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+.quantity-btn:disabled:hover {
+    background-color: transparent;
+}

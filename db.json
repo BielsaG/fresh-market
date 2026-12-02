@@ -1,0 +1,471 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "firstName": "Admin",
+      "lastName": "FreshMarket",
+      "email": "admin@freshmarket.fr",
+      "password": "Admin123!",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "firstName": "Camille",
+      "lastName": "Martin",
+      "email": "camille.martin@mail.fr",
+      "password": "Client123!",
+      "role": "client"
+    },
+    {
+      "id": "3",
+      "firstName": "Lucas",
+      "lastName": "Bernard",
+      "email": "lucas.bernard@mail.fr",
+      "password": "Client123!",
+      "role": "client"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "Fruits",
+      "slug": "fruits",
+      "description": "Fruits frais de saison, sélectionnés auprès de producteurs locaux et du monde entier."
+    },
+    {
+      "id": "2",
+      "name": "Légumes",
+      "slug": "legumes",
+      "description": "Légumes croquants et savoureux, cultivés dans le respect des saisons."
+    },
+    {
+      "id": "3",
+      "name": "Épices",
+      "slug": "epices",
+      "description": "Épices du monde entier pour relever toutes vos recettes."
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "Gingembre moulu",
+      "description": "Gingembre en poudre au goût piquant et citronné. Pot de 60 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Ginger.png",
+      "price": 3.2,
+      "unit": "pot",
+      "categoryId": "3",
+      "stock": 55,
+      "origin": "Chine"
+    },
+    {
+      "id": "2",
+      "name": "Salade laitue",
+      "description": "Laitue croquante cueillie le matin même.",
+      "image": "https://www.themealdb.com/images/ingredients/Lettuce.png",
+      "price": 1.1,
+      "unit": "pièce",
+      "categoryId": "2",
+      "stock": 80,
+      "origin": "France"
+    },
+    {
+      "id": "3",
+      "name": "Ananas Victoria",
+      "description": "Petit ananas très sucré à la chair dorée, au parfum exotique.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Pineapple_and_cross_section.jpg/500px-Pineapple_and_cross_section.jpg",
+      "price": 3.9,
+      "unit": "pièce",
+      "categoryId": "1",
+      "stock": 30,
+      "origin": "La Réunion"
+    },
+    {
+      "id": "4",
+      "name": "Poivre noir de Kampot",
+      "description": "Poivre d'exception aux arômes floraux et puissants. Sachet de 50 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Whole%20black%20peppercorns.png",
+      "price": 8.9,
+      "unit": "sachet",
+      "categoryId": "3",
+      "stock": 35,
+      "origin": "Cambodge"
+    },
+    {
+      "id": "5",
+      "name": "Brocoli",
+      "description": "Brocoli frais riche en fibres et en vitamines.",
+      "image": "https://www.themealdb.com/images/ingredients/Broccoli.png",
+      "price": 1.8,
+      "unit": "pièce",
+      "categoryId": "2",
+      "stock": 65,
+      "origin": "France"
+    },
+    {
+      "id": "6",
+      "name": "Paprika fumé",
+      "description": "Paprika fumé au bois de chêne, saveur intense. Pot de 70 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Smoked%20Paprika.png",
+      "price": 3.9,
+      "unit": "pot",
+      "categoryId": "3",
+      "stock": 70,
+      "origin": "Espagne"
+    },
+    {
+      "id": "7",
+      "name": "Fraise Gariguette",
+      "description": "Fraise allongée au parfum intense et à la chair juteuse. Barquette de 250 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Strawberries.png",
+      "price": 4.5,
+      "unit": "barquette",
+      "categoryId": "1",
+      "stock": 45,
+      "origin": "France"
+    },
+    {
+      "id": "8",
+      "name": "Potiron",
+      "description": "Potiron à la chair orangée, idéal pour les soupes d'automne.",
+      "image": "https://www.themealdb.com/images/ingredients/Pumpkin.png",
+      "price": 1.9,
+      "unit": "kg",
+      "categoryId": "2",
+      "stock": 40,
+      "origin": "France"
+    },
+    {
+      "id": "9",
+      "name": "Pomme Golden",
+      "description": "Pomme sucrée et croquante, idéale à croquer ou en tarte. Cultivée dans le Limousin.",
+      "image": "https://www.themealdb.com/images/ingredients/Apples.png",
+      "price": 2.9,
+      "unit": "kg",
+      "categoryId": "1",
+      "stock": 120,
+      "origin": "France"
+    },
+    {
+      "id": "10",
+      "name": "Aubergine",
+      "description": "Aubergine à la peau brillante et à la chair fondante une fois cuite.",
+      "image": "https://www.themealdb.com/images/ingredients/Aubergine.png",
+      "price": 2.8,
+      "unit": "kg",
+      "categoryId": "2",
+      "stock": 50,
+      "origin": "France"
+    },
+    {
+      "id": "11",
+      "name": "Myrtilles",
+      "description": "Petites baies sauvages riches en antioxydants. Barquette de 125 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Blueberries.png",
+      "price": 3.95,
+      "unit": "barquette",
+      "categoryId": "1",
+      "stock": 0,
+      "origin": "Pologne"
+    },
+    {
+      "id": "12",
+      "name": "Safran en filaments",
+      "description": "Safran pur de première qualité, l'épice la plus précieuse au monde. Boîte de 1 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Saffron.png",
+      "price": 12.5,
+      "unit": "boîte",
+      "categoryId": "3",
+      "stock": 15,
+      "origin": "Iran"
+    },
+    {
+      "id": "13",
+      "name": "Tomate grappe",
+      "description": "Tomate rouge et parfumée, cultivée en pleine terre.",
+      "image": "https://www.themealdb.com/images/ingredients/Tomatoes.png",
+      "price": 2.99,
+      "unit": "kg",
+      "categoryId": "2",
+      "stock": 140,
+      "origin": "France"
+    },
+    {
+      "id": "14",
+      "name": "Herbes de Provence",
+      "description": "Mélange de thym, romarin, sarriette et origan. Pot de 30 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Fresh%20Thyme.png",
+      "price": 2.6,
+      "unit": "pot",
+      "categoryId": "3",
+      "stock": 100,
+      "origin": "France"
+    },
+    {
+      "id": "15",
+      "name": "Pomme de terre",
+      "description": "Pomme de terre à chair ferme, parfaite pour la vapeur et les sautés.",
+      "image": "https://www.themealdb.com/images/ingredients/Potatoes.png",
+      "price": 1.2,
+      "unit": "kg",
+      "categoryId": "2",
+      "stock": 250,
+      "origin": "France"
+    },
+    {
+      "id": "16",
+      "name": "Citron jaune",
+      "description": "Citron non traité, zeste utilisable, parfait pour la cuisine et la pâtisserie.",
+      "image": "https://www.themealdb.com/images/ingredients/Lemon.png",
+      "price": 3.5,
+      "unit": "kg",
+      "categoryId": "1",
+      "stock": 90,
+      "origin": "Espagne"
+    },
+    {
+      "id": "17",
+      "name": "Poivron rouge",
+      "description": "Poivron charnu et sucré, à griller ou à farcir.",
+      "image": "https://www.themealdb.com/images/ingredients/Red%20Pepper.png",
+      "price": 3.9,
+      "unit": "kg",
+      "categoryId": "2",
+      "stock": 75,
+      "origin": "Espagne"
+    },
+    {
+      "id": "18",
+      "name": "Ras el hanout",
+      "description": "Mélange marocain de plus de 20 épices, parfait pour les tajines. Sachet de 100 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Ras%20el%20hanout.png",
+      "price": 4.2,
+      "unit": "sachet",
+      "categoryId": "3",
+      "stock": 50,
+      "origin": "Maroc"
+    },
+    {
+      "id": "19",
+      "name": "Orange à jus",
+      "description": "Orange juteuse et acidulée, idéale pour un jus pressé maison.",
+      "image": "https://www.themealdb.com/images/ingredients/Orange.png",
+      "price": 2.49,
+      "unit": "kg",
+      "categoryId": "1",
+      "stock": 150,
+      "origin": "Espagne"
+    },
+    {
+      "id": "20",
+      "name": "Cannelle de Ceylan",
+      "description": "Bâtons de cannelle douce et parfumée. Sachet de 50 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Cinnamon%20Stick.png",
+      "price": 4.9,
+      "unit": "sachet",
+      "categoryId": "3",
+      "stock": 60,
+      "origin": "Sri Lanka"
+    },
+    {
+      "id": "21",
+      "name": "Oignon jaune",
+      "description": "Oignon jaune doux, indispensable en cuisine.",
+      "image": "https://www.themealdb.com/images/ingredients/Onion.png",
+      "price": 1.6,
+      "unit": "kg",
+      "categoryId": "2",
+      "stock": 160,
+      "origin": "France"
+    },
+    {
+      "id": "22",
+      "name": "Banane",
+      "description": "Banane mûre à point, riche en potassium, parfaite pour le petit-déjeuner.",
+      "image": "https://www.themealdb.com/images/ingredients/Banana.png",
+      "price": 1.99,
+      "unit": "kg",
+      "categoryId": "1",
+      "stock": 200,
+      "origin": "Martinique"
+    },
+    {
+      "id": "23",
+      "name": "Curcuma en poudre",
+      "description": "Curcuma aux notes terreuses et à la couleur éclatante. Pot de 80 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Turmeric.png",
+      "price": 3.5,
+      "unit": "pot",
+      "categoryId": "3",
+      "stock": 85,
+      "origin": "Inde"
+    },
+    {
+      "id": "24",
+      "name": "Courgette",
+      "description": "Courgette verte tendre, idéale pour les ratatouilles et les gratins.",
+      "image": "https://www.themealdb.com/images/ingredients/Courgettes.png",
+      "price": 2.3,
+      "unit": "kg",
+      "categoryId": "2",
+      "stock": 95,
+      "origin": "France"
+    },
+    {
+      "id": "25",
+      "name": "Piment d'Espelette AOP",
+      "description": "Piment doux et fruité du Pays basque. Pot de 40 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Red%20Chilli%20Powder.png",
+      "price": 7.5,
+      "unit": "pot",
+      "categoryId": "3",
+      "stock": 25,
+      "origin": "France"
+    },
+    {
+      "id": "26",
+      "name": "Kiwi",
+      "description": "Kiwi vert riche en vitamine C, à la saveur acidulée.",
+      "image": "https://www.themealdb.com/images/ingredients/Kiwi.png",
+      "price": 0.45,
+      "unit": "pièce",
+      "categoryId": "1",
+      "stock": 300,
+      "origin": "France"
+    },
+    {
+      "id": "27",
+      "name": "Champignon de Paris",
+      "description": "Champignon blanc ferme, à poêler ou à consommer cru. Barquette de 500 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Mushrooms.png",
+      "price": 2.5,
+      "unit": "barquette",
+      "categoryId": "2",
+      "stock": 0,
+      "origin": "France"
+    },
+    {
+      "id": "28",
+      "name": "Noix de muscade",
+      "description": "Noix de muscade entières à râper, idéales pour la béchamel. Sachet de 4 noix.",
+      "image": "https://www.themealdb.com/images/ingredients/Nutmeg.png",
+      "price": 3.8,
+      "unit": "sachet",
+      "categoryId": "3",
+      "stock": 40,
+      "origin": "Indonésie"
+    },
+    {
+      "id": "29",
+      "name": "Concombre",
+      "description": "Concombre frais et désaltérant, parfait en salade.",
+      "image": "https://www.themealdb.com/images/ingredients/Cucumber.png",
+      "price": 0.99,
+      "unit": "pièce",
+      "categoryId": "2",
+      "stock": 110,
+      "origin": "France"
+    },
+    {
+      "id": "30",
+      "name": "Raisin blanc Italia",
+      "description": "Grappe de raisin blanc aux grains charnus et sucrés.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Table_grapes_on_white.jpg/500px-Table_grapes_on_white.jpg",
+      "price": 3.6,
+      "unit": "kg",
+      "categoryId": "1",
+      "stock": 70,
+      "origin": "Italie"
+    },
+    {
+      "id": "31",
+      "name": "Cumin en graines",
+      "description": "Graines de cumin aromatiques, incontournables de la cuisine orientale. Sachet de 100 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Cumin%20Seeds.png",
+      "price": 2.9,
+      "unit": "sachet",
+      "categoryId": "3",
+      "stock": 95,
+      "origin": "Turquie"
+    },
+    {
+      "id": "32",
+      "name": "Poire Conférence",
+      "description": "Poire juteuse à la chair fine et fondante.",
+      "image": "https://www.themealdb.com/images/ingredients/Pears.png",
+      "price": 3.2,
+      "unit": "kg",
+      "categoryId": "1",
+      "stock": 85,
+      "origin": "Belgique"
+    },
+    {
+      "id": "33",
+      "name": "Cardamome verte",
+      "description": "Gousses de cardamome au parfum frais et camphré. Sachet de 50 g.",
+      "image": "https://www.themealdb.com/images/ingredients/Cardamom.png",
+      "price": 6.9,
+      "unit": "sachet",
+      "categoryId": "3",
+      "stock": 0,
+      "origin": "Guatemala"
+    },
+    {
+      "id": "34",
+      "name": "Pastèque",
+      "description": "Pastèque rafraîchissante à la chair rouge et sucrée.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Watermelon_cross_BNC_%28transparent%29.png/500px-Watermelon_cross_BNC_%28transparent%29.png",
+      "price": 5.5,
+      "unit": "pièce",
+      "categoryId": "1",
+      "stock": 20,
+      "origin": "Espagne"
+    },
+    {
+      "id": "35",
+      "name": "Carotte",
+      "description": "Carotte croquante et sucrée, à déguster crue ou cuite.",
+      "image": "https://www.themealdb.com/images/ingredients/Carrots.png",
+      "price": 1.49,
+      "unit": "kg",
+      "categoryId": "2",
+      "stock": 180,
+      "origin": "France"
+    },
+    {
+      "id": "36",
+      "name": "Mangue",
+      "description": "Mangue à la chair fondante et parfumée, récoltée à maturité.",
+      "image": "https://www.themealdb.com/images/ingredients/Mango.png",
+      "price": 2.2,
+      "unit": "pièce",
+      "categoryId": "1",
+      "stock": 60,
+      "origin": "Pérou"
+    }
+  ],
+  "carts": [
+    {
+      "id": "1",
+      "userId": "2",
+      "items": [
+        {
+          "productId": "9",
+          "quantity": 2
+        },
+        {
+          "productId": "13",
+          "quantity": 1
+        },
+        {
+          "productId": "20",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "userId": "3",
+      "items": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Pomme (contour vert foncé pour rester lisible sur un onglet clair) -->
+  <path d="M16 9.5 C12 6.5 5 8 5.5 16 C6 23.5 10.5 28.5 14 28 C15 27.8 15.5 27.4 16 27.4 C16.5 27.4 17 27.8 18 28 C21.5 28.5 26 23.5 26.5 16 C27 8 20 6.5 16 9.5 Z" fill="#A7CF9A" stroke="#32612D" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse cx="10.5" cy="14.5" rx="1.6" ry="3" fill="#FFFFFF" opacity="0.45"/>
+  <path d="M16 10 Q16 6.5 17.5 4" fill="none" stroke="#8A5A0F" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M17.2 6.2 Q21 1.8 25 3.8 Q22 8.2 17.2 6.2 Z" fill="#4C8A43"/>
+</svg>

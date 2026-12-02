@@ -1,0 +1,94 @@
+<main class="page cart">
+    <app-back-link label="Continuer mes achats" />
+
+    <h1>Mon panier</h1>
+
+    @if (items().length > 0) {
+        <div class="cart-layout">
+            <ul class="cart-items" aria-label="Articles du panier">
+                @for (item of items(); track item.product.id) {
+                    @let product = item.product;
+                    <li class="cart-item">
+                        <a class="item-image" [routerLink]="['/products', product.id]" tabindex="-1" aria-hidden="true">
+                            <img [src]="product.image" alt="" />
+                        </a>
+
+                        <div class="item-info">
+                            <a class="item-name" [routerLink]="['/products', product.id]">{{ product.name }}</a>
+                            <p class="item-unit-price">
+                                {{ product.price | currency: 'EUR' }} / {{ product.unit }}
+                            </p>
+                        </div>
+
+                        <div class="quantity" role="group" [attr.aria-label]="'Quantité de ' + product.name">
+                            <button
+                                type="button"
+                                class="quantity-btn"
+                                aria-label="Diminuer la quantité"
+                                [disabled]="item.quantity <= 1"
+                                (click)="updateQuantity(product.id, item.quantity - 1)"
+                            >
+                                <svg lucideMinus [size]="16"></svg>
+                            </button>
+                            <input
+                                type="number"
+                                min="1"
+                                [max]="product.stock"
+                                [attr.aria-label]="'Quantité de ' + product.name"
+                                [ngModel]="item.quantity"
+                                [ngModelOptions]="{ updateOn: 'blur' }"
+                                (ngModelChange)="updateQuantity(product.id, $event)"
+                            />
+                            <button
+                                type="button"
+                                class="quantity-btn"
+                                aria-label="Augmenter la quantité"
+                                [disabled]="item.quantity >= product.stock"
+                                (click)="updateQuantity(product.id, item.quantity + 1)"
+                            >
+                                <svg lucidePlus [size]="16"></svg>
+                            </button>
+                        </div>
+
+                        <p class="item-total">{{ product.price * item.quantity | currency: 'EUR' }}</p>
+
+                        <button
+                            type="button"
+                            class="remove-btn"
+                            [attr.aria-label]="'Retirer ' + product.name + ' du panier'"
+                            (click)="remove(product.id)"
+                        >
+                            <svg lucideTrash2 [size]="18"></svg>
+                        </button>
+                    </li>
+                }
+            </ul>
+
+            <aside class="cart-summary" aria-label="Récapitulatif">
+                <h2>Récapitulatif</h2>
+
+                <dl>
+                    <div class="summary-row">
+                        <dt>Articles</dt>
+                        <dd>{{ count() }}</dd>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <dt>Total</dt>
+                        <dd>{{ total() | currency: 'EUR' }}</dd>
+                    </div>
+                </dl>
+
+                <button type="button" class="btn btn-secondary" (click)="clear()">
+                    <svg lucideTrash2 [size]="16"></svg>
+                    Vider le panier
+                </button>
+            </aside>
+        </div>
+    } @else {
+        <div class="cart-empty">
+            <svg lucideShoppingBasket [size]="48" aria-hidden="true"></svg>
+            <p>Votre panier est vide.</p>
+            <a class="btn btn-primary" routerLink="/">Découvrir nos produits</a>
+        </div>
+    }
+</main>

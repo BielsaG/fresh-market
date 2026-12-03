@@ -47,4 +47,9 @@ describe('CategoriesService', () => {
     expect(request.request.method).toBe('DELETE');
     request.flush(null);
   });
+
+  it('should build a slug from a category name', () => {
+    expect(service.toSlug('  Fruits secs & Noix ')).toBe('fruits-secs-noix');
+    expect(service.toSlug('Épices')).toBe('epices');
+  });
 });

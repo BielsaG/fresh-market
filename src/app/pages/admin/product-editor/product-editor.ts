@@ -18,7 +18,7 @@ import { ToastService } from '../../../services/toast';
 @Component({
   imports: [BackLink, ProductForm],
   selector: 'app-product-editor',
-  styleUrls: ['../../../shared/styles/admin-table.css', './product-editor.css'],
+  styleUrl: './product-editor.css',
   templateUrl: './product-editor.html',
 })
 export class ProductEditor implements OnInit {

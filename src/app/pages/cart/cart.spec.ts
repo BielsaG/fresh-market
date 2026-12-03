@@ -1,7 +1,9 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Cart } from './cart';
 import { CartService } from '../../services/cart';
+import { AuthService } from '../../services/auth';
 import { Product } from '../../models/product';
 
 const makeProduct = (id: string, price: number, stock = 10): Product => ({
@@ -20,6 +22,8 @@ describe('Cart', () => {
   let component: Cart;
   let fixture: ComponentFixture<Cart>;
   let cartService: CartService;
+  /** La page ne lit que isLoggedIn dans AuthService : un faux suffit */
+  const isLoggedIn = signal(false);
 
   const element = <T extends Element = HTMLElement>(selector: string): T =>
     fixture.nativeElement.querySelector(selector) as T;
@@ -29,10 +33,11 @@ describe('Cart', () => {
 
   beforeEach(async () => {
     localStorage.clear();
+    isLoggedIn.set(false);
 
     await TestBed.configureTestingModule({
       imports: [Cart],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), { provide: AuthService, useValue: { isLoggedIn } }],
     }).compileComponents();
 
     cartService = TestBed.inject(CartService);
@@ -70,9 +75,16 @@ describe('Cart', () => {
       expect(values[1]).toMatch(/9[.,]00/);
     });
 
-    it('should link to the checkout page', () => {
-      const link = all<HTMLAnchorElement>('.summary-actions a').find((a) => a.textContent?.includes('Passer commande'));
-      expect(link?.getAttribute('href')).toBe('/checkout');
+    it('should invite a visitor to log in to find the cart on every device', () => {
+      const hint = element('.summary-hint');
+      expect(hint.textContent).toContain('retrouver votre panier');
+      expect(hint.querySelector('a')!.getAttribute('href')).toBe('/login?returnUrl=%2Fcart');
+    });
+
+    it('should not show this hint to a logged-in client', async () => {
+      isLoggedIn.set(true);
+      await fixture.whenStable();
+      expect(element('.summary-hint')).toBeNull();
     });
 
     it('should increase the quantity of a product', async () => {

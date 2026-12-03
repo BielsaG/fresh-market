@@ -1,12 +1,12 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Category } from '../../models/category';
 import { FormsModule } from '@angular/forms';
-import { PriceRange } from '../../models/price-range';
+import { PriceRange } from '../../models/product';
 
 @Component({
   imports: [FormsModule],
   selector: 'app-filter-sidebar',
-  styleUrls: ['./filter-sidebar.css', '../../shared/styles/buttons.css', '../../shared/styles/forms.css'],
+  styleUrl: './filter-sidebar.css',
   templateUrl: './filter-sidebar.html',
 })
 export class FilterSidebar {
@@ -33,7 +33,8 @@ export class FilterSidebar {
     return min !== null && max !== null && min > max;
   });
 
-  getProductsByCategory(categoryId: string, checked: boolean): void {
+  /** Coche ou décoche une catégorie (appliqué au clic sur « Appliquer ») */
+  toggleCategory(categoryId: string, checked: boolean): void {
     this.selectedCategoryIds.update((ids) =>
       checked
         ? [...ids, categoryId]

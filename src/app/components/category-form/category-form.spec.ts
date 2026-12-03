@@ -69,10 +69,11 @@ describe('CategoryForm', () => {
     expect(component.form.getRawValue()).toEqual({ name: '', description: '', color: 'neutral' });
   });
 
-  it('should use the colour dropdown for the colour field', async () => {
+  it('should select the colour of the edited category and preview the tag', async () => {
     fixture.componentRef.setInput('category', category);
     await fixture.whenStable();
-    const trigger: HTMLElement = fixture.nativeElement.querySelector('app-color-select .color-trigger-label');
-    expect(trigger.textContent?.trim()).toBe('Orange');
+    const select: HTMLSelectElement = fixture.nativeElement.querySelector('#category-color');
+    expect(select.value).toBe('orange');
+    expect(fixture.nativeElement.querySelector('.color-field .badge').classList).toContain('badge-orange');
   });
 });

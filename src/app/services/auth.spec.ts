@@ -2,8 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
-import { AuthError, AuthService, getAuthErrorMessage } from './auth';
+import { AuthService, getAuthErrorMessage } from './auth';
 import { User } from '../models/user';
+import { CartService } from './cart';
 
 const camille: User = {
   id: '2',
@@ -16,16 +17,21 @@ const camille: User = {
 
 const usersUrl = (email: string) => `http://localhost:3000/users?email=${email}`;
 
+/** Faux panier : on vérifie seulement que la session le prévient (sans appels HTTP) */
+const cartStub = () => ({ provide: CartService, useValue: { switchUser: vi.fn() } });
+
 describe('AuthService', () => {
   let service: AuthService;
   let httpMock: HttpTestingController;
   let router: Router;
+  let cart: CartService;
 
   const setup = () => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), cartStub()],
     });
     service = TestBed.inject(AuthService);
+    cart = TestBed.inject(CartService);
     httpMock = TestBed.inject(HttpTestingController);
     router = TestBed.inject(Router);
     vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
@@ -38,9 +44,19 @@ describe('AuthService', () => {
 
   afterEach(() => httpMock.verify());
 
-  it('should start logged out', () => {
+  it('should start logged out, with the visitor cart', () => {
     expect(service.isLoggedIn()).toBe(false);
     expect(service.currentUser()).toBeNull();
+    expect(cart.switchUser).toHaveBeenCalledWith(null);
+  });
+
+  it('should load the cart of the user at login and hide it at logout', () => {
+    service.login(camille.email, camille.password).subscribe();
+    httpMock.expectOne(usersUrl(camille.email)).flush([camille]);
+    expect(cart.switchUser).toHaveBeenLastCalledWith('2');
+
+    service.logout();
+    expect(cart.switchUser).toHaveBeenLastCalledWith(null);
   });
 
   describe('login', () => {
@@ -72,7 +88,7 @@ describe('AuthService', () => {
       service.login(camille.email, 'mauvais').subscribe({ error: (e) => (error = e) });
       httpMock.expectOne(usersUrl(camille.email)).flush([camille]);
 
-      expect(error).toEqual(new AuthError('invalid-credentials'));
+      expect(getAuthErrorMessage(error)).toBe('Email ou mot de passe incorrect.');
       expect(service.isLoggedIn()).toBe(false);
     });
 
@@ -81,30 +97,7 @@ describe('AuthService', () => {
       service.login('inconnu@mail.fr', 'Client123!').subscribe({ error: (e) => (error = e) });
       httpMock.expectOne(usersUrl('inconnu@mail.fr')).flush([]);
 
-      expect((error as AuthError).code).toBe('invalid-credentials');
-    });
-  });
-
-  describe('register', () => {
-    const data = { firstName: 'Léa', lastName: 'Petit', email: 'Lea@mail.fr', password: 'Client123' };
-
-    it('should create a client account and log the user in', () => {
-      service.register(data).subscribe();
-      httpMock.expectOne(usersUrl('lea@mail.fr')).flush([]);
-
-      const request = httpMock.expectOne('http://localhost:3000/users');
-      expect(request.request.body).toEqual({ ...data, email: 'lea@mail.fr', role: 'client' });
-      request.flush({ id: '4', ...request.request.body });
-
-      expect(service.currentUser()?.firstName).toBe('Léa');
-    });
-
-    it('should refuse an email that is already used', () => {
-      let error: unknown;
-      service.register(data).subscribe({ error: (e) => (error = e) });
-      httpMock.expectOne(usersUrl('lea@mail.fr')).flush([camille]);
-
-      expect((error as AuthError).code).toBe('email-taken');
+      expect(getAuthErrorMessage(error)).toBe('Email ou mot de passe incorrect.');
     });
   });
 
@@ -140,8 +133,7 @@ describe('AuthService', () => {
 
   describe('getAuthErrorMessage', () => {
     it('should translate each error into a message', () => {
-      expect(getAuthErrorMessage(new AuthError('invalid-credentials'))).toContain('incorrect');
-      expect(getAuthErrorMessage(new AuthError('email-taken'))).toContain('existe déjà');
+      expect(getAuthErrorMessage(new Error('invalid-credentials'))).toContain('incorrect');
       expect(getAuthErrorMessage(new HttpErrorResponse({ status: 0 }))).toContain('json-server');
     });
   });

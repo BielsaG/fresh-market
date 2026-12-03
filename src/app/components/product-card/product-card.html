@@ -25,30 +25,15 @@
                     Ajouter
                 </button>
             } @else {
-                <div class="quantity quantity-compact" role="group" [attr.aria-label]="'Quantité de ' + product().name + ' dans le panier'">
-                    <button
-                        type="button"
-                        class="quantity-btn"
-                        [attr.aria-label]="inCart === 1 ? 'Retirer ' + product().name + ' du panier' : 'Diminuer la quantité'"
-                        (click)="decrease()"
-                    >
-                        @if (inCart === 1) {
-                            <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
-                        } @else {
-                            <svg lucideMinus [size]="16" aria-hidden="true"></svg>
-                        }
-                    </button>
-                    <span class="quantity-value" aria-live="polite">{{ inCart }}</span>
-                    <button
-                        type="button"
-                        class="quantity-btn"
-                        aria-label="Augmenter la quantité"
-                        [disabled]="!canAdd()"
-                        (click)="addToCart()"
-                    >
-                        <svg lucidePlus [size]="16" aria-hidden="true"></svg>
-                    </button>
-                </div>
+                <app-quantity-input
+                    compact
+                    removable
+                    [value]="inCart"
+                    [max]="product().stock"
+                    [label]="'Quantité de ' + product().name + ' dans le panier'"
+                    (valueChange)="setQuantity($event)"
+                    (removed)="removeFromCart()"
+                />
             }
         }
     </div>

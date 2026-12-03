@@ -85,7 +85,7 @@ app-pagination {
         gap: 12px;
     }
 
-    app-sort-dropdown {
+    app-sort-select {
         margin-left: auto;
     }
 }

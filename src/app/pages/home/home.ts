@@ -3,19 +3,16 @@ import { ProductCard } from '../../components/product-card/product-card';
 import { FilterSidebar } from '../../components/filter-sidebar/filter-sidebar';
 import { SearchBar } from '../../components/search-bar/search-bar';
 import { Pagination } from '../../components/pagination/pagination';
-import { SortDropdown } from '../../components/sort-dropdown/sort-dropdown';
+import { SortSelect } from '../../components/sort-select/sort-select';
 import { ProductsService } from '../../services/products';
 import { CategoriesService } from '../../services/categories';
-import { Product } from '../../models/product';
+import { PriceRange, Product, SortOption } from '../../models/product';
 import { Category } from '../../models/category';
-import { PriceRange } from '../../models/price-range';
-import { filterProducts } from '../../shared/utils/filter-products';
-import { sortProducts, SortOption } from '../../shared/utils/sort-products';
 
 @Component({
-  imports: [ProductCard, FilterSidebar, SearchBar, Pagination, SortDropdown],
+  imports: [ProductCard, FilterSidebar, SearchBar, Pagination, SortSelect],
   selector: 'app-home',
-  styleUrls: ['./home.css', '../../shared/styles/buttons.css', '../../shared/styles/forms.css'],
+  styleUrl: './home.css',
   templateUrl: './home.html',
 })
 export class Home implements OnInit {
@@ -42,9 +39,9 @@ export class Home implements OnInit {
 
   sortOption = signal<SortOption>('');
 
-  // Même règle de filtrage que l'admin produits (shared/utils/filter-products.ts)
+  // Même règle de filtrage que l'admin produits (ProductsService.filterProducts)
   filteredProducts = computed(() =>
-    filterProducts(this.products(), {
+    this.productsService.filterProducts(this.products(), {
       search: this.searchTerm(),
       categoryIds: this.selectedCategoryIds(),
       availability: this.selectedAvailability(),
@@ -52,7 +49,7 @@ export class Home implements OnInit {
     }),
   );
 
-  sortedProducts = computed(() => sortProducts(this.filteredProducts(), this.sortOption()));
+  sortedProducts = computed(() => this.productsService.sortProducts(this.filteredProducts(), this.sortOption()));
 
   readonly pageSize = 12;
 

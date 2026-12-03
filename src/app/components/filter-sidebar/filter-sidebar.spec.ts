@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FilterSidebar } from './filter-sidebar';
-import { PriceRange } from '../../models/price-range';
+import { PriceRange } from '../../models/product';
 
 describe('FilterSidebar', () => {
   let component: FilterSidebar;

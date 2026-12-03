@@ -7,26 +7,17 @@ import { SearchBar } from '../../../components/search-bar/search-bar';
 import { ConfirmDialog } from '../../../components/confirm-dialog/confirm-dialog';
 import { FilterSidebar } from '../../../components/filter-sidebar/filter-sidebar';
 import { Pagination } from '../../../components/pagination/pagination';
-import { SortDropdown } from '../../../components/sort-dropdown/sort-dropdown';
-import { getStockStatus, Product } from '../../../models/product';
+import { SortSelect } from '../../../components/sort-select/sort-select';
+import { getStockStatus, PriceRange, Product, ProductFilters, SortOption } from '../../../models/product';
 import { Category } from '../../../models/category';
-import { PriceRange } from '../../../models/price-range';
 import { ProductsService } from '../../../services/products';
 import { CategoriesService } from '../../../services/categories';
 import { ToastService } from '../../../services/toast';
-import { filterProducts, ProductFilters } from '../../../shared/utils/filter-products';
-import { sortProducts, SortOption } from '../../../shared/utils/sort-products';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink, SearchBar, ConfirmDialog, FilterSidebar, Pagination, SortDropdown, LucidePencil, LucidePlus, LucideTrash2],
+  imports: [CurrencyPipe, RouterLink, SearchBar, ConfirmDialog, FilterSidebar, Pagination, SortSelect, LucidePencil, LucidePlus, LucideTrash2],
   selector: 'app-admin-products',
-  styleUrls: [
-    '../../../shared/styles/buttons.css',
-    '../../../shared/styles/badges.css',
-    '../../../shared/styles/stock.css',
-    '../../../shared/styles/admin-table.css',
-    './admin-products.css',
-  ],
+  styleUrl: './admin-products.css',
   templateUrl: './admin-products.html',
 })
 export class AdminProducts implements OnInit {
@@ -57,7 +48,7 @@ export class AdminProducts implements OnInit {
 
   priceRange = signal<PriceRange>({ min: null, max: null });
 
-  /** Tous les critères regroupés : un seul objet à passer à filterProducts() */
+  /** Tous les critères regroupés : un seul objet à passer à ProductsService.filterProducts() */
   filters = computed<ProductFilters>(() => ({
     search: this.searchTerm(),
     categoryIds: this.selectedCategoryIds(),
@@ -83,10 +74,10 @@ export class AdminProducts implements OnInit {
    * les produits de même prix restent dans l'ordre alphabétique.
    */
   visibleProducts = computed(() => {
-    const byName = filterProducts(this.products(), this.filters()).sort((a, b) =>
+    const byName = this.productsService.filterProducts(this.products(), this.filters()).sort((a, b) =>
       a.name.localeCompare(b.name, 'fr'),
     );
-    return sortProducts(byName, this.sortOption());
+    return this.productsService.sortProducts(byName, this.sortOption());
   });
 
   // ---------- Pagination ----------

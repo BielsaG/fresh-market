@@ -1,59 +1,59 @@
 # FreshMarket
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Projet fil rouge Angular (Ynov) : une boutique en ligne de fruits, légumes et épices.
+Les données viennent d'une fausse API **json-server** (`db.json`).
 
-## Development server
+Démo en ligne : https://fresh-market-wa4o.onrender.com/
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Installation
 
 ```bash
-ng generate component component-name
+git clone https://github.com/BielsaG/fresh-market.git
+cd fresh-market
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Lancement
+
+Lancer l'API et le site dans deux terminaux :
 
 ```bash
-ng generate --help
+npm run api     # json-server sur http://localhost:3000
+npm start       # site Angular sur http://localhost:4200
 ```
 
-## Building
+## Identifiants
 
-To build the project run:
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Administrateur | admin@freshmarket.fr | Admin123! |
+| Client | camille.martin@mail.fr | Client123! |
+| Client | lucas.bernard@mail.fr | Client123! |
+
+Camille a déjà un panier enregistré.
+
+## Fonctionnalités
+
+- **Catalogue** (sans connexion) : cartes produits, fiche détail, recherche, filtres par catégorie, disponibilité et prix, tri par prix, pagination.
+- **Authentification** : connexion et déconnexion, session gardée après actualisation, menu qui change selon le rôle, routes protégées par des guards.
+- **Administration** : ajout, modification et suppression des produits (un seul formulaire pour l'ajout et la modification) et des catégories.
+- **Bonus 1, panier** : ajout, suppression, quantités, vider le panier, total calculé.
+- **Bonus 2, panier par utilisateur** : enregistré dans `db.json` (`carts`), le client le retrouve après une déconnexion, une nouvelle connexion ou une actualisation.
+
+## Organisation
+
+```
+src/app/
+├── components/   composants réutilisables (carte produit, filtres, formulaires, header…)
+├── pages/        une page par route (catalogue, détail, panier, connexion, admin)
+├── services/     appels à l'API et état partagé (auth, panier)
+├── guards/       adminGuard, guestGuard
+└── models/       interfaces TypeScript
+src/styles.css    charte graphique et styles communs
+```
+
+## Tests
 
 ```bash
-ng build
+npm test
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

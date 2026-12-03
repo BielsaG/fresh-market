@@ -11,7 +11,7 @@ import { LucideTriangleAlert } from '@lucide/angular';
 @Component({
   imports: [LucideTriangleAlert],
   selector: 'app-confirm-dialog',
-  styleUrls: ['./confirm-dialog.css', '../../shared/styles/buttons.css'],
+  styleUrl: './confirm-dialog.css',
   templateUrl: './confirm-dialog.html',
 })
 export class ConfirmDialog {

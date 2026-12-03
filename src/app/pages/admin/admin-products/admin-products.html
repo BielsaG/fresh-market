@@ -32,7 +32,7 @@
                             <strong>{{ count }}</strong> {{ count > 1 ? 'produits' : 'produit' }}
                         </p>
 
-                        <app-sort-dropdown [value]="sortOption()" (sortChange)="sortOption.set($event)" />
+                        <app-sort-select [value]="sortOption()" (sortChange)="sortOption.set($event)" />
                     </div>
                 </div>
 

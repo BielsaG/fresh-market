@@ -6,13 +6,12 @@
         @for (category of categories(); track category.id) {
             <li>
                 <input
-                    #categoryCheckbox
-                    type="checkbox" 
-                    [id]="'category-' + category.id" 
+                    type="checkbox"
+                    [id]="'category-' + category.id"
                     name="category" 
                     [value]="category.id"
                     [checked]="selectedCategoryIds().includes(category.id)"
-                    (change)="getProductsByCategory(category.id, $event.target.checked)"
+                    (change)="toggleCategory(category.id, $event.target.checked)"
                 />
                 <label [for]="'category-' + category.id">{{ category.name }}</label>
             </li>

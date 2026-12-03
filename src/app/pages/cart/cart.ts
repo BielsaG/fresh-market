@@ -1,31 +1,23 @@
 import { Component, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { LucideArrowRight, LucideMinus, LucidePlus, LucideShoppingBasket, LucideTrash2 } from '@lucide/angular';
+import { LucideShoppingBasket, LucideTrash2 } from '@lucide/angular';
 import { CartService } from '../../services/cart';
+import { AuthService } from '../../services/auth';
 import { BackLink } from '../../components/back-link/back-link';
-import { OrderSummary } from '../../components/order-summary/order-summary';
+import { QuantityInput } from '../../components/quantity-input/quantity-input';
 
 @Component({
   imports: [
     BackLink,
-    OrderSummary,
+    QuantityInput,
     CurrencyPipe,
-    FormsModule,
     RouterLink,
-    LucideArrowRight,
-    LucideMinus,
-    LucidePlus,
     LucideShoppingBasket,
     LucideTrash2,
   ],
   selector: 'app-cart',
-  styleUrls: [
-    './cart.css',
-    '../../shared/styles/buttons.css',
-    '../../shared/styles/quantity.css',
-  ],
+  styleUrl: './cart.css',
   templateUrl: './cart.html',
 })
 export class Cart {
@@ -37,8 +29,14 @@ export class Cart {
 
   total = this.cartService.total;
 
-  updateQuantity(productId: string, quantity: number | null): void {
-    this.cartService.updateQuantity(productId, quantity ?? 1);
+  /** Panier serveur en cours de chargement (juste après la connexion ou une actualisation) */
+  isLoading = this.cartService.isLoading;
+
+  /** Un visiteur peut remplir son panier : on l'invite à se connecter pour le retrouver partout */
+  isLoggedIn = inject(AuthService).isLoggedIn;
+
+  updateQuantity(productId: string, quantity: number): void {
+    this.cartService.updateQuantity(productId, quantity);
   }
 
   remove(productId: string): void {

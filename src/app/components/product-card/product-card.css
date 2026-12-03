@@ -39,36 +39,9 @@ h3 {
     font-weight: 700;
 }
 
-/* ---------- Stock (styles communs dans shared/styles/stock.css) ---------- */
+/* ---------- Stock (styles communs dans styles.css) ---------- */
 .stock {
     margin-top: -4px;
-}
-
-/* ---------- Out-Stock : pastille de couleur + texte ---------- */
-.out-stock {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: -4px;
-    color: var(--color-primary);
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-
-.stock::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: currentColor;
-}
-
-.stock-low {
-    color: var(--tag-amber-text);
-}
-
-.stock-out {
-    color: var(--color-danger);
 }
 
 /* ---------- Prix + bouton, toujours en bas de la carte ---------- */

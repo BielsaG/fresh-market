@@ -1,22 +1,17 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { LucideChevronRight, LucideMinus, LucidePlus, LucideTrash2 } from '@lucide/angular';
+import { LucideChevronRight } from '@lucide/angular';
 import { Product } from '../../models/product';
 import { Category } from '../../models/category';
 import { CartService } from '../../services/cart';
 import { AuthService } from '../../services/auth';
+import { QuantityInput } from '../quantity-input/quantity-input';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink, LucideChevronRight, LucideMinus, LucidePlus, LucideTrash2],
+  imports: [QuantityInput, CurrencyPipe, RouterLink, LucideChevronRight],
   selector: 'app-product-card',
-  styleUrls: [
-    './product-card.css',
-    '../../shared/styles/badges.css',
-    '../../shared/styles/buttons.css',
-    '../../shared/styles/quantity.css',
-    '../../shared/styles/stock.css',
-  ],
+  styleUrl: './product-card.css',
   templateUrl: './product-card.html',
 })
 export class ProductCard {
@@ -39,13 +34,12 @@ export class ProductCard {
     this.cartService.add(this.product());
   }
 
-  /** À 1, le « − » retire le produit : la carte réaffiche alors « Ajouter » */
-  decrease(): void {
-    const quantity = this.quantity();
-    if (quantity <= 1) {
-      this.cartService.remove(this.product().id);
-    } else {
-      this.cartService.updateQuantity(this.product().id, quantity - 1);
-    }
+  setQuantity(quantity: number): void {
+    this.cartService.updateQuantity(this.product().id, quantity);
+  }
+
+  /** Corbeille à 1 : le produit sort du panier, la carte réaffiche « Ajouter » */
+  removeFromCart(): void {
+    this.cartService.remove(this.product().id);
   }
 }

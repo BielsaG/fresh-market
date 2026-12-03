@@ -1,13 +1,10 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { FormsModule } from '@angular/forms';
 import {
   LucideCheck,
   LucideMapPin,
-  LucideMinus,
   LucidePencil,
-  LucidePlus,
   LucideShoppingBasket,
 } from '@lucide/angular';
 import { ProductsService } from '../../services/products';
@@ -17,28 +14,21 @@ import { Category } from '../../models/category';
 import { CartService } from '../../services/cart';
 import { AuthService } from '../../services/auth';
 import { BackLink } from '../../components/back-link/back-link';
+import { QuantityInput } from '../../components/quantity-input/quantity-input';
 
 @Component({
   imports: [
     BackLink,
+    QuantityInput,
     CurrencyPipe,
-    FormsModule,
     RouterLink,
     LucideCheck,
     LucideMapPin,
-    LucideMinus,
     LucidePencil,
-    LucidePlus,
     LucideShoppingBasket,
   ],
   selector: 'app-product-detail',
-  styleUrls: [
-    './product-detail.css',
-    '../../shared/styles/badges.css',
-    '../../shared/styles/buttons.css',
-    '../../shared/styles/stock.css',
-    '../../shared/styles/quantity.css',
-  ],
+  styleUrl: './product-detail.css',
   templateUrl: './product-detail.html',
 })
 export class ProductDetail implements OnInit {
@@ -99,21 +89,6 @@ export class ProductDetail implements OnInit {
       return 0;
     }
     return Math.max(product.stock - this.cartService.quantityOf(product.id), 0);
-  }
-
-  decrease(): void {
-    this.setQuantity(this.quantity() - 1);
-  }
-
-  increase(): void {
-    this.setQuantity(this.quantity() + 1);
-  }
-
-  /** Garde la quantité entre 1 et le maximum ajoutable */
-  setQuantity(value: number | null): void {
-    const max = Math.max(this.maxQuantity(), 1);
-    const quantity = Number.isFinite(value) ? Math.trunc(value as number) : 1;
-    this.quantity.set(Math.min(Math.max(quantity, 1), max));
   }
 
   addToCart(): void {

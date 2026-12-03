@@ -173,8 +173,8 @@ describe('AdminProducts', () => {
       await fixture.whenStable();
     });
 
-    it('should display the sort dropdown', () => {
-      expect(fixture.nativeElement.querySelector('app-sort-dropdown')).not.toBeNull();
+    it('should display the sort list', () => {
+      expect(fixture.nativeElement.querySelector('app-sort-select')).not.toBeNull();
     });
 
     it('should sort by ascending price, by name for equal prices', async () => {
@@ -183,8 +183,10 @@ describe('AdminProducts', () => {
       expect(names()).toEqual(['Ananas', 'Carotte', 'Kiwi', 'Pomme']);
     });
 
-    it('should sort by descending price when choosing it in the dropdown', async () => {
-      fixture.nativeElement.querySelector('input[value="price-desc"]').click();
+    it('should sort by descending price when choosing it in the list', async () => {
+      const select: HTMLSelectElement = fixture.nativeElement.querySelector('app-sort-select select');
+      select.value = 'price-desc';
+      select.dispatchEvent(new Event('change'));
       await fixture.whenStable();
       expect(component.sortOption()).toBe('price-desc');
       expect(names()).toEqual(['Kiwi', 'Pomme', 'Carotte', 'Ananas']);

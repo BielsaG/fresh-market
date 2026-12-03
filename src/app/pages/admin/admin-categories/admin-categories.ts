@@ -8,17 +8,11 @@ import { Product } from '../../../models/product';
 import { CategoriesService } from '../../../services/categories';
 import { ProductsService } from '../../../services/products';
 import { ToastService } from '../../../services/toast';
-import { slugify } from '../../../shared/utils/slugify';
 
 @Component({
   imports: [CategoryForm, ConfirmDialog, LucidePencil, LucidePlus, LucideTrash2],
   selector: 'app-admin-categories',
-  styleUrls: [
-    '../../../shared/styles/badges.css',
-    '../../../shared/styles/buttons.css',
-    '../../../shared/styles/admin-table.css',
-    './admin-categories.css',
-  ],
+  styleUrl: './admin-categories.css',
   templateUrl: './admin-categories.html',
 })
 export class AdminCategories implements OnInit {
@@ -82,10 +76,10 @@ export class AdminCategories implements OnInit {
 
   save(data: CategoryData): void {
     const edited = this.editedCategory();
-    const slug = edited?.slug ?? slugify(data.name); // identifiant stable : il ne change pas à la modification
+    const slug = edited?.slug ?? this.categoriesService.toSlug(data.name); // identifiant stable : il ne change pas à la modification
 
     const duplicate = this.categories().some(
-      (category) => category.id !== edited?.id && slugify(category.name) === slugify(data.name),
+      (category) => category.id !== edited?.id && this.categoriesService.toSlug(category.name) === this.categoriesService.toSlug(data.name),
     );
     if (duplicate) {
       this.toast.error(`Une catégorie « ${data.name} » existe déjà.`);

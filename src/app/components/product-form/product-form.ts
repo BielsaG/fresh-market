@@ -15,7 +15,7 @@ import { PRODUCT_UNITS, Product, ProductData } from '../../models/product';
   imports: [ReactiveFormsModule, FieldError, LucideImage, LucideSave],
   selector: 'app-product-form',
   // Le CSS du composant en dernier : il complète / surcharge les styles partagés
-  styleUrls: ['../../shared/styles/forms.css', '../../shared/styles/buttons.css', './product-form.css'],
+  styleUrl: './product-form.css',
   templateUrl: './product-form.html',
 })
 export class ProductForm {

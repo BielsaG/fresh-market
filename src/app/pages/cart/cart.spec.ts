@@ -64,10 +64,15 @@ describe('Cart', () => {
       ]);
     });
 
-    it('should display the number of items and the total', () => {
+    it('should display the number of items and the subtotal', () => {
       const values = all('.summary-row dd').map((value) => value.textContent?.replace(/\s/g, ' ').trim());
       expect(values[0]).toBe('3');
       expect(values[1]).toMatch(/9[.,]00/);
+    });
+
+    it('should link to the checkout page', () => {
+      const link = all<HTMLAnchorElement>('.summary-actions a').find((a) => a.textContent?.includes('Passer commande'));
+      expect(link?.getAttribute('href')).toBe('/checkout');
     });
 
     it('should increase the quantity of a product', async () => {
@@ -90,7 +95,7 @@ describe('Cart', () => {
     });
 
     it('should empty the cart', async () => {
-      element<HTMLButtonElement>('.cart-summary .btn').click();
+      element<HTMLButtonElement>('.btn-clear').click();
       await fixture.whenStable();
       expect(element('.cart-empty')).not.toBeNull();
     });

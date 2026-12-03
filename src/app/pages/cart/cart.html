@@ -64,25 +64,18 @@
                 }
             </ul>
 
-            <aside class="cart-summary" aria-label="Récapitulatif">
-                <h2>Récapitulatif</h2>
-
-                <dl>
-                    <div class="summary-row">
-                        <dt>Articles</dt>
-                        <dd>{{ count() }}</dd>
-                    </div>
-                    <div class="summary-row summary-total">
-                        <dt>Total</dt>
-                        <dd>{{ total() | currency: 'EUR' }}</dd>
-                    </div>
-                </dl>
-
-                <button type="button" class="btn btn-secondary" (click)="clear()">
-                    <svg lucideTrash2 [size]="16"></svg>
-                    Vider le panier
-                </button>
-            </aside>
+            <app-order-summary class="cart-summary" [count]="count()" [subtotal]="total()">
+                <div class="summary-actions">
+                    <a class="btn btn-primary" routerLink="/checkout">
+                        Passer commande
+                        <svg lucideArrowRight [size]="18" aria-hidden="true"></svg>
+                    </a>
+                    <button type="button" class="btn btn-secondary btn-clear" (click)="clear()">
+                        <svg lucideTrash2 [size]="16"></svg>
+                        Vider le panier
+                    </button>
+                </div>
+            </app-order-summary>
         </div>
     } @else {
         <div class="cart-empty">

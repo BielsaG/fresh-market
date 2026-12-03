@@ -1,0 +1,110 @@
+<main class="page checkout">
+    <app-back-link label="Retour au panier" link="/cart" />
+
+    <h1>Finaliser ma commande</h1>
+
+    <div class="checkout-layout">
+        <form class="form checkout-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            @if (errorMessage(); as message) {
+                <p class="form-alert" role="alert">{{ message }}</p>
+            }
+
+            <section class="form-section" aria-labelledby="delivery-title">
+                <h2 id="delivery-title">
+                    <svg lucideTruck [size]="20" aria-hidden="true"></svg>
+                    Adresse de livraison
+                </h2>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="firstName">Prénom</label>
+                        <input type="text" id="firstName" formControlName="firstName" autocomplete="given-name" />
+                        <app-field-error [control]="form.controls.firstName" />
+                    </div>
+                    <div class="form-field">
+                        <label for="lastName">Nom</label>
+                        <input type="text" id="lastName" formControlName="lastName" autocomplete="family-name" />
+                        <app-field-error [control]="form.controls.lastName" />
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="address">Adresse</label>
+                    <input type="text" id="address" formControlName="address" autocomplete="street-address"
+                        placeholder="12 rue du Marché" />
+                    <app-field-error [control]="form.controls.address" />
+                </div>
+
+                <div class="form-row form-row-city">
+                    <div class="form-field">
+                        <label for="postalCode">Code postal</label>
+                        <input type="text" id="postalCode" formControlName="postalCode" autocomplete="postal-code"
+                            inputmode="numeric" maxlength="5" placeholder="69002" />
+                        <app-field-error [control]="form.controls.postalCode" [messages]="errorMessages.postalCode" />
+                    </div>
+                    <div class="form-field">
+                        <label for="city">Ville</label>
+                        <input type="text" id="city" formControlName="city" autocomplete="address-level2" placeholder="Lyon" />
+                        <app-field-error [control]="form.controls.city" />
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">Téléphone</label>
+                    <input type="tel" id="phone" formControlName="phone" autocomplete="tel" placeholder="06 12 34 56 78"
+                        aria-describedby="phone-hint" />
+                    <p class="form-hint" id="phone-hint">Le livreur vous appelle en cas d'absence.</p>
+                    <app-field-error [control]="form.controls.phone" [messages]="errorMessages.phone" />
+                </div>
+
+                <div class="form-field">
+                    <label for="deliverySlot">Créneau de livraison</label>
+                    <select id="deliverySlot" formControlName="deliverySlot">
+                        @for (slot of deliverySlots; track slot.value) {
+                            <option [value]="slot.value">{{ slot.label }}</option>
+                        }
+                    </select>
+                </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="payment-title">
+                <h2 id="payment-title">
+                    <svg lucideLock [size]="20" aria-hidden="true"></svg>
+                    Paiement
+                </h2>
+
+                <fieldset class="choice-list">
+                    <legend class="visually-hidden">Moyen de paiement</legend>
+                    @for (method of paymentMethods; track method.value) {
+                        <label class="choice">
+                            <input type="radio" name="payment" formControlName="payment" [value]="method.value" />
+                            {{ method.label }}
+                        </label>
+                    }
+                </fieldset>
+                <p class="form-hint">Vous réglez au livreur : aucune donnée bancaire n'est demandée sur le site.</p>
+            </section>
+
+            <button type="submit" class="btn btn-primary btn-order" [disabled]="submitting()">
+                @if (submitting()) {
+                    <span class="spinner" aria-hidden="true"></span>
+                    Validation de la commande…
+                } @else {
+                    Valider la commande
+                }
+            </button>
+        </form>
+
+        <app-order-summary class="checkout-summary" title="Ma commande" [count]="count()" [subtotal]="subtotal()">
+            <ul class="summary-items" summaryDetails aria-label="Articles commandés">
+                @for (item of items(); track item.product.id) {
+                    <li>
+                        <img [src]="item.product.image" alt="" width="40" height="40" />
+                        <span class="summary-item-name">{{ item.product.name }} <small>× {{ item.quantity }}</small></span>
+                        <span class="summary-item-price">{{ item.product.price * item.quantity | currency: 'EUR' }}</span>
+                    </li>
+                }
+            </ul>
+        </app-order-summary>
+    </div>
+</main>

@@ -112,56 +112,20 @@
     color: var(--color-danger);
 }
 
-/* ---------- Récapitulatif ---------- */
+/* ---------- Récapitulatif (contenu stylé dans OrderSummary) ---------- */
 .cart-summary {
     position: sticky;
     top: 96px;
+}
+
+.summary-actions {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 20px;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    gap: 8px;
 }
 
-.cart-summary h2 {
-    font-size: 1.25rem;
-}
-
-.cart-summary dl {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.summary-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-}
-
-.summary-row dd {
-    color: var(--color-text);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-.summary-total {
-    padding-top: 12px;
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text);
-    font-weight: 600;
-}
-
-.summary-total dd {
-    color: var(--color-primary);
-    font-family: var(--font-title);
-    font-size: 1.5rem;
-    font-weight: 700;
+.summary-actions .btn {
+    width: 100%;
 }
 
 /* ---------- Panier vide ---------- */

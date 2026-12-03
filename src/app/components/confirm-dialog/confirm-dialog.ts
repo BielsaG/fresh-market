@@ -23,8 +23,6 @@ export class ConfirmDialog {
 
   message = input('');
 
-  confirmLabel = input('Supprimer');
-
   /** Désactive les boutons pendant la requête */
   busy = input(false);
 

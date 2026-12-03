@@ -1,13 +1,11 @@
 import { Component, input, output, signal } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-search-bar',
   styleUrl: './search-bar.css',
   templateUrl: './search-bar.html',
 })
 export class SearchBar {
-
   /** « secondary » sur les écrans qui ont déjà un bouton principal (charte : un seul par écran) */
   variant = input<'primary' | 'secondary'>('primary');
 

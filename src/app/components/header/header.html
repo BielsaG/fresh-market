@@ -6,20 +6,17 @@
         </a>
 
         <div class="user-actions">
-            <!-- L'administrateur gère le catalogue : pas de panier pour lui -->
-            @if (!isAdmin()) {
-                @let count = cartCount();
-                <a
-                    class="cart-btn"
-                    routerLink="/cart"
-                    [attr.aria-label]="count > 0 ? 'Mon panier, ' + count + ' article' + (count > 1 ? 's' : '') : 'Mon panier'"
-                >
-                    <svg lucideShoppingCart [size]="24"></svg>
-                    @if (count > 0) {
-                        <span class="cart-count" aria-hidden="true">{{ count > 99 ? '99+' : count }}</span>
-                    }
-                </a>
-            }
+            @let count = cartCount();
+            <a
+                class="cart-btn"
+                routerLink="/cart"
+                [attr.aria-label]="count > 0 ? 'Mon panier, ' + count + ' article' + (count > 1 ? 's' : '') : 'Mon panier'"
+            >
+                <svg lucideShoppingCart [size]="24"></svg>
+                @if (count > 0) {
+                    <span class="cart-count" aria-hidden="true">{{ count > 99 ? '99+' : count }}</span>
+                }
+            </a>
 
             @if (user(); as user) {
                 @if (isAdmin()) {

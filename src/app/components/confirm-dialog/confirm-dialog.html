@@ -13,7 +13,7 @@
     <div class="confirm-actions">
         <button type="button" class="btn btn-secondary" [disabled]="busy()" (click)="cancelled.emit()">Annuler</button>
         <button type="button" class="btn btn-danger" [disabled]="busy()" (click)="confirmed.emit()">
-            {{ busy() ? 'Suppression…' : confirmLabel() }}
+            {{ busy() ? 'Suppression…' : 'Supprimer' }}
         </button>
     </div>
 </dialog>

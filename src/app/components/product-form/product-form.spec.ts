@@ -55,8 +55,10 @@ describe('ProductForm', () => {
       expect(element('button[type="submit"]').textContent).toContain('Ajouter le produit');
     });
 
-    it('should list the categories in the select', () => {
-      const options = Array.from(element('#categoryId').querySelectorAll('option:not([disabled])'));
+    it('should list the categories in the dropdown', async () => {
+      element<HTMLButtonElement>('#categoryId').click();
+      await fixture.whenStable();
+      const options = Array.from(fixture.nativeElement.querySelectorAll('[role="option"]')) as HTMLElement[];
       expect(options.map((option) => option.textContent?.trim())).toEqual(['Fruits', 'Légumes']);
     });
 

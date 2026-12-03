@@ -4,7 +4,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   LucideCheck,
   LucideMapPin,
-  LucidePencil,
   LucideShoppingBasket,
 } from '@lucide/angular';
 import { ProductsService } from '../../services/products';
@@ -12,7 +11,6 @@ import { CategoriesService } from '../../services/categories';
 import { Product } from '../../models/product';
 import { Category } from '../../models/category';
 import { CartService } from '../../services/cart';
-import { AuthService } from '../../services/auth';
 import { BackLink } from '../../components/back-link/back-link';
 import { QuantityInput } from '../../components/quantity-input/quantity-input';
 
@@ -24,8 +22,7 @@ import { QuantityInput } from '../../components/quantity-input/quantity-input';
     RouterLink,
     LucideCheck,
     LucideMapPin,
-    LucidePencil,
-    LucideShoppingBasket,
+      LucideShoppingBasket,
   ],
   selector: 'app-product-detail',
   styleUrl: './product-detail.css',
@@ -47,9 +44,6 @@ export class ProductDetail implements OnInit {
   category = signal<Category | null>(null);
 
   notFound = signal(false);
-
-  /** L'admin gère le catalogue : il voit « Modifier » au lieu du bloc d'achat */
-  isAdmin = inject(AuthService).isAdmin;
 
   quantity = signal(1);
 

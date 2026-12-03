@@ -19,17 +19,7 @@
 
     <div class="form-field">
         <label for="category-color">Couleur du tag</label>
-        <div class="color-field">
-            <select id="category-color" formControlName="color">
-                @for (color of colors; track color.value) {
-                    <option [value]="color.value">{{ color.label }}</option>
-                }
-            </select>
-            <!-- Aperçu du tag tel qu'il apparaîtra sur les produits -->
-            <span class="badge badge-{{ form.controls.color.value }}" aria-hidden="true">
-                {{ form.controls.name.value || 'Aperçu' }}
-            </span>
-        </div>
+        <app-dropdown inputId="category-color" formControlName="color" [options]="colors" />
     </div>
 
     <div class="form-actions">

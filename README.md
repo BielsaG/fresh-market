@@ -36,8 +36,8 @@ Camille a déjà un panier enregistré.
 
 - **Catalogue** (sans connexion) : cartes produits, fiche détail, recherche, filtres par catégorie, disponibilité et prix, tri par prix, pagination.
 - **Authentification** : connexion et déconnexion, session gardée après actualisation, menu qui change selon le rôle, routes protégées par des guards.
-- **Administration** : ajout, modification et suppression des produits (un seul formulaire pour l'ajout et la modification) et des catégories.
-- **Bonus 1, panier** : ajout, suppression, quantités, vider le panier, total calculé.
+- **Administration** : ajout, modification et suppression des produits (un seul formulaire pour l'ajout et la modification) et des catégories. Résumé du stock (en stock, stock faible, rupture) et filtres : recherche, catégorie, prix, état du stock, tri par prix.
+- **Bonus 1, panier** (clients et administrateur) : ajout, suppression, quantités, vider le panier, total calculé.
 - **Bonus 2, panier par utilisateur** : enregistré dans `db.json` (`carts`), le client le retrouve après une déconnexion, une nouvelle connexion ou une actualisation.
 
 ## Organisation

@@ -32,39 +32,30 @@
 
                 <p class="description">{{ product.description }}</p>
 
-                @if (isAdmin()) {
-                    <div class="purchase">
-                        <a class="btn btn-primary btn-add" [routerLink]="['/admin/products', product.id, 'edit']">
-                            <svg lucidePencil [size]="18" aria-hidden="true"></svg>
-                            Modifier ce produit
-                        </a>
-                    </div>
-                } @else {
-                    @let available = maxQuantity();
-                    @let canAdd = !isOutOfStock && available > 0;
+                @let available = maxQuantity();
+                @let canAdd = !isOutOfStock && available > 0;
 
-                    <div class="purchase">
-                        <app-quantity-input [(value)]="quantity" [max]="available" [disabled]="!canAdd" />
+                <div class="purchase">
+                    <app-quantity-input [(value)]="quantity" [max]="available" [disabled]="!canAdd" />
 
-                        <button type="button" class="btn btn-primary btn-add" [disabled]="!canAdd" (click)="addToCart()">
-                            <svg lucideShoppingBasket [size]="18"></svg>
-                            Ajouter au panier
-                        </button>
-                    </div>
+                    <button type="button" class="btn btn-primary btn-add" [disabled]="!canAdd" (click)="addToCart()">
+                        <svg lucideShoppingBasket [size]="18"></svg>
+                        Ajouter au panier
+                    </button>
+                </div>
 
-                    <!-- Zone annoncée aux lecteurs d'écran quand son contenu change -->
-                    <div class="purchase-feedback" aria-live="polite">
-                        @if (justAdded()) {
-                            <p class="added-message">
-                                <svg lucideCheck [size]="16" aria-hidden="true"></svg>
-                                Ajouté au panier.
-                                <a routerLink="/cart">Voir mon panier</a>
-                            </p>
-                        } @else if (!isOutOfStock && available === 0) {
-                            <p class="stock-limit">Tout le stock disponible est déjà dans votre panier.</p>
-                        }
-                    </div>
-                }
+                <!-- Zone annoncée aux lecteurs d'écran quand son contenu change -->
+                <div class="purchase-feedback" aria-live="polite">
+                    @if (justAdded()) {
+                        <p class="added-message">
+                            <svg lucideCheck [size]="16" aria-hidden="true"></svg>
+                            Ajouté au panier.
+                            <a routerLink="/cart">Voir mon panier</a>
+                        </p>
+                    } @else if (!isOutOfStock && available === 0) {
+                        <p class="stock-limit">Tout le stock disponible est déjà dans votre panier.</p>
+                    }
+                </div>
 
                 <dl class="specs">
                     <div>

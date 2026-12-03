@@ -5,17 +5,16 @@ import { forkJoin } from 'rxjs';
 import { LucidePencil, LucidePlus, LucideTrash2 } from '@lucide/angular';
 import { SearchBar } from '../../../components/search-bar/search-bar';
 import { ConfirmDialog } from '../../../components/confirm-dialog/confirm-dialog';
-import { FilterSidebar } from '../../../components/filter-sidebar/filter-sidebar';
 import { Pagination } from '../../../components/pagination/pagination';
-import { SortSelect } from '../../../components/sort-select/sort-select';
-import { getStockStatus, PriceRange, Product, ProductFilters, SortOption } from '../../../models/product';
+import { Dropdown } from '../../../components/dropdown/dropdown';
+import { getStockStatus, PriceRange, Product, SORT_OPTIONS, SortOption, StockStatus } from '../../../models/product';
 import { Category } from '../../../models/category';
 import { ProductsService } from '../../../services/products';
 import { CategoriesService } from '../../../services/categories';
 import { ToastService } from '../../../services/toast';
 
 @Component({
-  imports: [CurrencyPipe, RouterLink, SearchBar, ConfirmDialog, FilterSidebar, Pagination, SortSelect, LucidePencil, LucidePlus, LucideTrash2],
+  imports: [CurrencyPipe, RouterLink, SearchBar, ConfirmDialog, Pagination, Dropdown, LucidePencil, LucidePlus, LucideTrash2],
   selector: 'app-admin-products',
   styleUrl: './admin-products.css',
   templateUrl: './admin-products.html',
@@ -39,22 +38,51 @@ export class AdminProducts implements OnInit {
 
   readonly pageSize = 10;
 
-  // ---------- Filtres : mêmes critères que le catalogue (FilterSidebar) ----------
+  // ---------- Filtres de l'admin : recherche, catégorie, prix et état du stock ----------
   searchTerm = signal('');
 
-  selectedCategoryIds = signal<string[]>([]);
-
-  selectedAvailability = signal<boolean | null>(null);
+  /** '' = toutes les catégories */
+  categoryId = signal('');
 
   priceRange = signal<PriceRange>({ min: null, max: null });
 
-  /** Tous les critères regroupés : un seul objet à passer à ProductsService.filterProducts() */
-  filters = computed<ProductFilters>(() => ({
-    search: this.searchTerm(),
-    categoryIds: this.selectedCategoryIds(),
-    availability: this.selectedAvailability(),
-    price: this.priceRange(),
-  }));
+  /** Fourchette impossible : on la signale au lieu d'afficher une liste vide sans explication */
+  isPriceRangeInvalid = computed(() => {
+    const { min, max } = this.priceRange();
+    return min !== null && max !== null && min > max;
+  });
+
+  /** '' = tous les produits */
+  stockFilter = signal<StockStatus | ''>('');
+
+  /** États du stock : les mêmes que la colonne Stock du tableau */
+  readonly stockStatuses: { value: StockStatus; label: string }[] = [
+    { value: 'ok', label: 'En stock' },
+    { value: 'low', label: 'Stock faible' },
+    { value: 'out', label: 'Rupture' },
+  ];
+
+  // Choix des menus déroulants (le premier = pas de filtre)
+  readonly stockOptions = [{ value: '' as const, label: 'Tous les stocks' }, ...this.stockStatuses];
+
+  categoryOptions = computed(() => [
+    { value: '', label: 'Toutes les catégories' },
+    ...this.categories().map((category) => ({ value: category.id, label: category.name, color: category.color })),
+  ]);
+
+  readonly sortOptions = SORT_OPTIONS;
+
+  /** Cartes en haut de la page, à titre informatif : nombre de produits par état du stock */
+  stockCards = computed(() => {
+    const products = this.products();
+    const count = (status: StockStatus) =>
+      products.filter((product) => getStockStatus(product.stock) === status).length;
+
+    return [
+      { status: 'all', label: 'Produits', count: products.length },
+      ...this.stockStatuses.map((option) => ({ status: option.value, label: option.label, count: count(option.value) })),
+    ];
+  });
 
   /** '' = ordre alphabétique */
   sortOption = signal<SortOption>('');
@@ -74,9 +102,20 @@ export class AdminProducts implements OnInit {
    * les produits de même prix restent dans l'ordre alphabétique.
    */
   visibleProducts = computed(() => {
-    const byName = this.productsService.filterProducts(this.products(), this.filters()).sort((a, b) =>
-      a.name.localeCompare(b.name, 'fr'),
-    );
+    const categoryId = this.categoryId();
+    const stock = this.stockFilter();
+
+    // Recherche, catégorie et prix : même règle que le catalogue (ProductsService)
+    const byName = this.productsService
+      .filterProducts(this.products(), {
+        search: this.searchTerm(),
+        categoryIds: categoryId ? [categoryId] : [],
+        availability: null,
+        price: this.priceRange(),
+      })
+      // Stock faible : filtre propre à l'admin
+      .filter((product) => stock === '' || getStockStatus(product.stock) === stock)
+      .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     return this.productsService.sortProducts(byName, this.sortOption());
   });
 
@@ -86,7 +125,7 @@ export class AdminProducts implements OnInit {
    * supprimer un produit ne doit pas renvoyer l'admin en page 1.
    */
   currentPage = linkedSignal({
-    source: () => [this.filters(), this.sortOption()],
+    source: () => [this.searchTerm(), this.categoryId(), this.priceRange(), this.stockFilter(), this.sortOption()],
     computation: () => 1,
   });
 
@@ -135,6 +174,12 @@ export class AdminProducts implements OnInit {
         this.closeDeleteDialog();
       },
     });
+  }
+
+  /** Champ vide (ou invalide) = pas de borne */
+  setPrice(bound: 'min' | 'max', field: HTMLInputElement): void {
+    const value = Number.isFinite(field.valueAsNumber) ? field.valueAsNumber : null;
+    this.priceRange.update((range) => ({ ...range, [bound]: value }));
   }
 
   changePage(page: number): void {

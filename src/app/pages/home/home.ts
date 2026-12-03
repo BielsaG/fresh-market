@@ -3,14 +3,14 @@ import { ProductCard } from '../../components/product-card/product-card';
 import { FilterSidebar } from '../../components/filter-sidebar/filter-sidebar';
 import { SearchBar } from '../../components/search-bar/search-bar';
 import { Pagination } from '../../components/pagination/pagination';
-import { SortSelect } from '../../components/sort-select/sort-select';
+import { Dropdown } from '../../components/dropdown/dropdown';
 import { ProductsService } from '../../services/products';
 import { CategoriesService } from '../../services/categories';
-import { PriceRange, Product, SortOption } from '../../models/product';
+import { PriceRange, Product, SORT_OPTIONS, SortOption } from '../../models/product';
 import { Category } from '../../models/category';
 
 @Component({
-  imports: [ProductCard, FilterSidebar, SearchBar, Pagination, SortSelect],
+  imports: [ProductCard, FilterSidebar, SearchBar, Pagination, Dropdown],
   selector: 'app-home',
   styleUrl: './home.css',
   templateUrl: './home.html',
@@ -38,6 +38,8 @@ export class Home implements OnInit {
   priceRange = signal<PriceRange>({ min: null, max: null });
 
   sortOption = signal<SortOption>('');
+
+  readonly sortOptions = SORT_OPTIONS;
 
   // Même règle de filtrage que l'admin produits (ProductsService.filterProducts)
   filteredProducts = computed(() =>

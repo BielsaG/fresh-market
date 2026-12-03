@@ -89,11 +89,11 @@ describe('Header', () => {
       expect(fixture.nativeElement.querySelector('.cart-btn')).not.toBeNull();
     });
 
-    it('should show the admin link (and no cart) to an admin', async () => {
+    it('should show the admin link and the cart to an admin', async () => {
       await renderAs({ ...client, role: 'admin' });
       expect(fixture.nativeElement.querySelector('a[href="/admin"]')).not.toBeNull();
       expect(fixture.nativeElement.querySelector('.role-badge')).not.toBeNull();
-      expect(fixture.nativeElement.querySelector('.cart-btn')).toBeNull();
+      expect(fixture.nativeElement.querySelector('.cart-btn')).not.toBeNull();
     });
 
     it('should log out and go back to the catalogue', async () => {

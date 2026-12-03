@@ -5,7 +5,6 @@ import { LucideChevronRight } from '@lucide/angular';
 import { Product } from '../../models/product';
 import { Category } from '../../models/category';
 import { CartService } from '../../services/cart';
-import { AuthService } from '../../services/auth';
 import { QuantityInput } from '../quantity-input/quantity-input';
 
 @Component({
@@ -16,9 +15,6 @@ import { QuantityInput } from '../quantity-input/quantity-input';
 })
 export class ProductCard {
   private cartService = inject(CartService);
-
-  /** L'admin gère le catalogue : il n'a pas de panier */
-  isAdmin = inject(AuthService).isAdmin;
 
   product = input.required<Product>();
   /** Peut être undefined le temps que les catégories arrivent du serveur */

@@ -2,6 +2,7 @@ import { Component, computed, effect, input, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideImage, LucideSave } from '@lucide/angular';
 import { FieldError } from '../field-error/field-error';
+import { Dropdown } from '../dropdown/dropdown';
 import { Category } from '../../models/category';
 import { PRODUCT_UNITS, Product, ProductData } from '../../models/product';
 
@@ -12,7 +13,7 @@ import { PRODUCT_UNITS, Product, ProductData } from '../../models/product';
  * Il ne parle pas au serveur : il émet les données, la page décide quoi en faire.
  */
 @Component({
-  imports: [ReactiveFormsModule, FieldError, LucideImage, LucideSave],
+  imports: [ReactiveFormsModule, FieldError, Dropdown, LucideImage, LucideSave],
   selector: 'app-product-form',
   // Le CSS du composant en dernier : il complète / surcharge les styles partagés
   styleUrl: './product-form.css',
@@ -29,7 +30,12 @@ export class ProductForm {
 
   cancel = output<void>();
 
-  readonly units = PRODUCT_UNITS;
+  /** Choix des menus déroulants du formulaire */
+  categoryOptions = computed(() =>
+    this.categories().map((category) => ({ value: category.id, label: category.name, color: category.color })),
+  );
+
+  readonly unitOptions = PRODUCT_UNITS.map((unit) => ({ value: unit, label: unit }));
 
   isEdit = computed(() => this.product() !== null);
 

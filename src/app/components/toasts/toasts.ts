@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { LucideCircleExclamationPoint , LucideCircleCheck, LucideX } from '@lucide/angular';
+import { LucideCircleCheck, LucideCircleExclamationPoint, LucideX } from '@lucide/angular';
 import { ToastService } from '../../services/toast';
 
 @Component({
-  imports: [ LucideCircleExclamationPoint, LucideCircleCheck, LucideX],
+  imports: [LucideCircleCheck, LucideCircleExclamationPoint, LucideX],
   selector: 'app-toasts',
   styleUrl: './toasts.css',
   templateUrl: './toasts.html',

@@ -18,23 +18,21 @@
             {{ product().price | currency: 'EUR' }}
             <span class="unit">/ {{ product().unit }}</span>
         </p>
-        @if (!isAdmin()) {
-            @let inCart = quantity();
-            @if (inCart === 0) {
-                <button type="button" class="btn btn-primary btn-add" [disabled]="!canAdd()" (click)="addToCart()">
-                    Ajouter
-                </button>
-            } @else {
-                <app-quantity-input
-                    compact
-                    removable
-                    [value]="inCart"
-                    [max]="product().stock"
-                    [label]="'Quantité de ' + product().name + ' dans le panier'"
-                    (valueChange)="setQuantity($event)"
-                    (removed)="removeFromCart()"
-                />
-            }
+        @let inCart = quantity();
+        @if (inCart === 0) {
+            <button type="button" class="btn btn-primary btn-add" [disabled]="!canAdd()" (click)="addToCart()">
+                Ajouter
+            </button>
+        } @else {
+            <app-quantity-input
+                compact
+                removable
+                [value]="inCart"
+                [max]="product().stock"
+                [label]="'Quantité de ' + product().name + ' dans le panier'"
+                (valueChange)="setQuantity($event)"
+                (removed)="removeFromCart()"
+            />
         }
     </div>
 

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { AbstractControl } from '@angular/forms';
+import { AbstractControl, ValidationErrors } from '@angular/forms';
 
 /** Messages par défaut, communs à tous les formulaires de l'application */
 const DEFAULT_MESSAGES: Record<string, (error: any) => string> = {
@@ -10,6 +10,8 @@ const DEFAULT_MESSAGES: Record<string, (error: any) => string> = {
   min: (error) => `La valeur doit être supérieure ou égale à ${error.min}.`,
   max: (error) => `La valeur doit être inférieure ou égale à ${error.max}.`,
   pattern: () => "Le format n'est pas valide.",
+  strongPassword: () => 'Au moins une majuscule, une minuscule et un chiffre.',
+  fieldsMismatch: () => 'Les mots de passe ne correspondent pas.',
 };
 
 /**
@@ -32,6 +34,9 @@ export class FieldError {
   /** Pour remplacer ou compléter les messages par défaut */
   messages = input<Record<string, string>>({});
 
+  /** Erreurs du groupe parent à afficher sous ce champ (ex : fieldsMismatch sous la confirmation) */
+  groupErrors = input<ValidationErrors | null>(null);
+
   /**
    * Méthode et pas computed() : touched / errors ne sont pas des signaux,
    * un computed ne se recalculerait jamais.
@@ -42,7 +47,8 @@ export class FieldError {
       return null;
     }
 
-    const errors = control.errors ?? {};
+    // Les erreurs du champ passent avant celles du groupe
+    const errors = { ...control.errors, ...this.groupErrors() };
     const [key] = Object.keys(errors);
     if (!key) {
       return null;

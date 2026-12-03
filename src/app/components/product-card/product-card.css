@@ -9,8 +9,11 @@
     transition: box-shadow var(--transition), transform var(--transition);
 }
 
-:host(:hover) {
-    border-color: var(--color-accent);
+/* Seulement avec une souris : au doigt, le survol « resterait collé » après un tap */
+@media (hover: hover) {
+    :host(:hover) {
+        border-color: var(--color-accent);
+    }
 }
 
 img {
@@ -99,11 +102,44 @@ h3 {
     transform: translateX(2px);
 }
 
-/* Carte étroite : « Afficher le détail » devient « Détail » */
+/* ---------- Carte étroite (container query) ----------
+   On regarde la largeur de la carte, pas celle de l'écran : la grille met
+   3 cartes de ~220px sur tablette et 2 de ~165px sur mobile, et dans les deux
+   cas « prix + bouton Ajouter » ne tient plus sur une ligne. */
 :host {
     container-type: inline-size;
 }
 
+@container (max-width: 240px) {
+    .card-body {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+
+    .price {
+        font-size: 1.1rem;
+    }
+
+    /* Prix au-dessus, bouton (ou sélecteur − n +) sur toute la largeur en dessous */
+    .card-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-add {
+        min-width: 0;
+    }
+
+    app-quantity-input {
+        justify-content: space-between;
+    }
+}
+
+/* Très étroite : « Afficher le détail » devient « Détail » */
 .detail-short {
     display: none;
 }

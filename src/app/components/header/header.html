@@ -22,19 +22,19 @@
                 @if (isAdmin()) {
                     <a class="nav-link" routerLink="/admin" routerLinkActive="active" ariaCurrentWhenActive="page">
                         <svg lucideLayoutDashboard [size]="18" aria-hidden="true"></svg>
-                        Administration
+                        <span class="label">Administration</span>
                     </a>
                 }
                 <span class="user-name">
                     <svg lucideCircleUser [size]="20" aria-hidden="true"></svg>
-                    {{ user.firstName }}
+                    <span class="first-name">{{ user.firstName }}</span>
                     @if (isAdmin()) {
                         <span class="role-badge">Admin</span>
                     }
                 </span>
                 <button type="button" class="btn btn-outline-light" (click)="logout()">
                     <svg lucideLogOut [size]="16" aria-hidden="true"></svg>
-                    Déconnexion
+                    <span class="label">Déconnexion</span>
                 </button>
             } @else {
                 <a class="btn btn-outline-light" routerLink="/login">Connexion</a>

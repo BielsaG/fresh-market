@@ -69,7 +69,20 @@ app-pagination {
     text-align: center;
 }
 
-/* ---------- Mobile ---------- */
+/* ---------- Tablette : colonne de filtres plus étroite ---------- */
+@media (max-width: 1024px) {
+    .catalog {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .product-list {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+}
+
+/* ---------- Mobile : une seule colonne, filtres au-dessus ---------- */
 @media (max-width: 768px) {
     .catalog {
         grid-template-columns: minmax(0, 1fr);
@@ -80,8 +93,9 @@ app-pagination {
             "products";
     }
 
+    /* 2 cartes par ligne sur un téléphone (1 seule sous ~345px de large) */
     .product-list {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
         gap: 12px;
     }
 

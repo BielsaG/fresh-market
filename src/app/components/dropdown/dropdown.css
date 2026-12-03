@@ -127,3 +127,27 @@
     height: 12px;
     border-radius: 50%;
 }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    /* La liste ne dépasse jamais de l'écran : un libellé trop long passe à la ligne
+       au lieu de sortir à droite (menu placé dans une case de droite) */
+    .menu {
+        max-width: calc(100vw - 32px);
+    }
+
+    .option {
+        white-space: normal;
+    }
+}
+
+/* Écran tactile : options assez hautes pour le doigt (44px) */
+@media (pointer: coarse) {
+    .option {
+        min-height: 44px;
+    }
+
+    .trigger {
+        min-height: 44px;
+    }
+}

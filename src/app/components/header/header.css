@@ -141,23 +141,74 @@ header {
     background-color: #D48F2A;
 }
 
-/* ---------- Mobile ---------- */
+/* ---------- Responsive ----------
+   Le texte masqué reste dans la page (mêmes règles que .visually-hidden) :
+   les lecteurs d'écran annoncent toujours « Administration », « Déconnexion »… */
+
+/* Tablette : un peu moins d'espace autour */
+@media (max-width: 1024px) {
+    .header-container {
+        padding-inline: 20px;
+        gap: 16px;
+    }
+}
+
+/* Mobile : lien admin et déconnexion en icône seule, tout tient sur une ligne */
 @media (max-width: 768px) {
     .header-container {
-        flex-wrap: wrap;
+        flex-wrap: wrap; /* filet de sécurité si l'écran est vraiment étroit */
         padding: 10px 16px;
-        gap: 8px 16px;
+        gap: 8px 12px;
     }
 
     .logo {
         font-size: 1.2rem;
     }
-}
 
-/* Petits téléphones : boutons plus compacts pour tenir sur une ligne */
-@media (max-width: 420px) {
     .user-actions {
         gap: 4px;
+    }
+
+    .nav-link .label,
+    .btn-outline-light .label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Boutons ronds de 40px, comme le panier */
+    .nav-link,
+    button.btn-outline-light {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .nav-link {
+        border-radius: 50%;
+    }
+
+    /* Prénom long : coupé avec « … » */
+    .first-name {
+        max-width: 12ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* Petit mobile : logo sans texte, boutons Connexion / Inscription compacts */
+@media (max-width: 480px) {
+    .logo span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     .user-actions .btn {
@@ -165,11 +216,12 @@ header {
         font-size: 0.85rem;
     }
 
-    /* Plus de place : on masque le prénom et le texte du lien admin */
-    .user-name,
-    .nav-link {
-        font-size: 0;
-        gap: 0;
+    .user-name {
+        padding-inline: 2px;
+    }
+
+    .first-name {
+        max-width: 8ch;
     }
 
     .role-badge {

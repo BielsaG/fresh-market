@@ -75,4 +75,8 @@ describe('Login', () => {
     expect(element('.form-alert').textContent).toContain('Email ou mot de passe incorrect');
     expect(element<HTMLButtonElement>('button[type="submit"]').disabled).toBe(false);
   });
+
+  it('should link to the sign-up page', () => {
+    expect(element('a[href="/register"]')).not.toBeNull();
+  });
 });

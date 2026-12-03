@@ -75,8 +75,9 @@ describe('Header', () => {
 
     const text = () => fixture.nativeElement.textContent as string;
 
-    it('should offer the login to a visitor', () => {
+    it('should offer the login and the sign-up to a visitor', () => {
       expect(fixture.nativeElement.querySelector('a[href="/login"]')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('a[href="/register"]')).not.toBeNull();
       expect(text()).not.toContain('Déconnexion');
     });
 
@@ -85,6 +86,7 @@ describe('Header', () => {
       expect(fixture.nativeElement.querySelector('.user-name').textContent).toContain('Camille');
       expect(text()).toContain('Déconnexion');
       expect(fixture.nativeElement.querySelector('a[href="/login"]')).toBeNull();
+      expect(fixture.nativeElement.querySelector('a[href="/register"]')).toBeNull();
       expect(fixture.nativeElement.querySelector('a[href="/admin"]')).toBeNull();
       expect(fixture.nativeElement.querySelector('.cart-btn')).not.toBeNull();
     });

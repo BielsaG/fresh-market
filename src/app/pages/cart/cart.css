@@ -197,21 +197,15 @@ app-quantity-input {
     color: var(--green-300);
 }
 
-/* ---------- Mobile ---------- */
-@media (max-width: 768px) {
-    .cart {
-        gap: 16px;
-    }
-
+/* ---------- Tablette : récapitulatif plus étroit, articles sur 2 lignes ---------- */
+@media (max-width: 1024px) {
     .cart-layout {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: 20px;
     }
 
-    .cart-summary {
-        position: static;
-    }
-
-    /* Image | nom + poubelle, puis quantité | total sur une 2e ligne */
+    /* Image | nom + poubelle, puis quantité | total sur une 2e ligne
+       (sur une seule ligne, il ne restait presque plus de place pour le nom) */
     .cart-item {
         grid-template-columns: 64px minmax(0, 1fr) auto;
         grid-template-areas:
@@ -228,5 +222,28 @@ app-quantity-input {
 
     app-quantity-input {
         justify-self: start;
+    }
+}
+
+/* ---------- Mobile : récapitulatif sous la liste ---------- */
+@media (max-width: 768px) {
+    .cart {
+        gap: 16px;
+    }
+
+    .cart-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+/* Écran tactile : poubelle à 44px pour le doigt */
+@media (pointer: coarse) {
+    .remove-btn {
+        width: 44px;
+        height: 44px;
     }
 }

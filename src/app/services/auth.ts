@@ -1,18 +1,34 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
+import { map, Observable, switchMap } from 'rxjs';
 import { AuthUser, User } from '../models/user';
 import { UsersService } from './users';
 import { CartService } from './cart';
 
 const STORAGE_KEY = 'fresh-market-user';
 
-/** Message à afficher dans le formulaire : serveur injoignable ou identifiants faux */
+export type AuthErrorCode = 'invalid-credentials' | 'email-taken';
+
+/** Erreur « métier » : le formulaire distingue un mauvais mot de passe d'un email déjà pris */
+export class AuthError extends Error {
+  constructor(public readonly code: AuthErrorCode) {
+    super(code);
+  }
+}
+
+/** Données saisies à l'inscription (le rôle est toujours « client », fixé par le service) */
+export type RegisterData = Omit<User, 'id' | 'role'>;
+
+/** Message à afficher dans le formulaire selon l'erreur reçue */
 export function getAuthErrorMessage(error: unknown): string {
-  return error instanceof HttpErrorResponse
-    ? 'Le serveur ne répond pas. Vérifiez que json-server est lancé.'
-    : 'Email ou mot de passe incorrect.';
+  if (error instanceof HttpErrorResponse) {
+    return 'Le serveur ne répond pas. Vérifiez que json-server est lancé.';
+  }
+  if (error instanceof AuthError && error.code === 'email-taken') {
+    return 'Un compte existe déjà avec cette adresse email.';
+  }
+  return 'Email ou mot de passe incorrect.';
 }
 
 @Injectable({
@@ -43,10 +59,28 @@ export class AuthService {
     return this.usersService.getUsersByEmail(this.normalizeEmail(email)).pipe(
       map(([user]) => {
         if (!user || user.password !== password) {
-          throw new Error('invalid-credentials');
+          throw new AuthError('invalid-credentials');
         }
         return this.startSession(user);
       }),
+    );
+  }
+
+  /**
+   * Crée un compte client puis connecte directement l'utilisateur.
+   * json-server n'empêche pas les doublons : on vérifie l'email avant de créer le compte.
+   */
+  register(data: RegisterData): Observable<AuthUser> {
+    const email = this.normalizeEmail(data.email);
+
+    return this.usersService.getUsersByEmail(email).pipe(
+      switchMap((users) => {
+        if (users.length > 0) {
+          throw new AuthError('email-taken');
+        }
+        return this.usersService.createUser({ ...data, email, role: 'client' });
+      }),
+      map((user) => this.startSession(user)),
     );
   }
 

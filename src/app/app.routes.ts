@@ -28,6 +28,12 @@ export const routes: Routes = [
         title: 'FreshMarket — Connexion',
     },
     {
+        path: 'register',
+        loadComponent: () => import('./pages/register/register').then((m) => m.Register),
+        canActivate: [guestGuard], // déjà connecté → inutile de créer un compte
+        title: 'FreshMarket — Inscription',
+    },
+    {
         path: 'admin',
         loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin),
         loadChildren: () => import('./pages/admin/admin.routes').then((m) => m.adminRoutes),

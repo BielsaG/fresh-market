@@ -15,4 +15,9 @@ export class UsersService {
   getUsersByEmail(email: string) {
     return this.http.get<User[]>(this.apiUrl, { params: { email } });
   }
+
+  /** json-server génère l'id et renvoie l'utilisateur créé */
+  createUser(user: Omit<User, 'id'>) {
+    return this.http.post<User>(this.apiUrl, user);
+  }
 }

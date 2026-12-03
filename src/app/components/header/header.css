@@ -131,6 +131,16 @@ header {
     background-color: var(--color-on-primary-hover);
 }
 
+/* Inscription : bouton plein orange, il ressort à côté de « Connexion » */
+.btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+.btn-accent:hover {
+    background-color: #D48F2A;
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
     .header-container {

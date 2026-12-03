@@ -1,14 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LucideLogIn } from '@lucide/angular';
+import { AuthCard } from '../../components/auth-card/auth-card';
 import { FieldError } from '../../components/field-error/field-error';
 import { AuthService, getAuthErrorMessage } from '../../services/auth';
 
 @Component({
-  imports: [ReactiveFormsModule, LucideLogIn, FieldError],
+  imports: [ReactiveFormsModule, RouterLink, LucideLogIn, AuthCard, FieldError],
   selector: 'app-login',
-  styleUrl: './login.css',
   templateUrl: './login.html',
 })
 export class Login {

@@ -62,4 +62,20 @@ describe('FieldError', () => {
     refresh();
     expect(text()).toBe('Le prix doit être supérieur à 0.');
   });
+
+  it('should display an error of the parent group under the field', () => {
+    const confirm = new FormControl('Client124');
+    confirm.markAsTouched();
+    fixture.componentRef.setInput('control', confirm);
+    fixture.componentRef.setInput('groupErrors', { fieldsMismatch: true });
+    refresh();
+    expect(text()).toBe('Les mots de passe ne correspondent pas.');
+  });
+
+  it('should show the error of the field before the one of the group', () => {
+    control.markAsTouched();
+    fixture.componentRef.setInput('groupErrors', { fieldsMismatch: true });
+    refresh();
+    expect(text()).toBe('Ce champ est obligatoire.');
+  });
 });

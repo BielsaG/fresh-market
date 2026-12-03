@@ -149,9 +149,58 @@ app-pagination {
     font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Mobile : résumé sur deux colonnes ---------- */
+/* ---------- Mobile ---------- */
 @media (max-width: 768px) {
+    /* Résumé du stock sur deux colonnes */
     .stock-summary {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .stock-stat {
+        padding: 10px 14px;
+    }
+
+    /* Filtres rangés en grille de 2 colonnes :
+       catégorie | stock, puis prix sur toute la largeur, puis tri | nombre de résultats */
+    .filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    /* Le menu déroulant suit la largeur de sa case (et plus ses 180px minimum) */
+    .filters app-dropdown {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .price-filter {
+        grid-column: 1 / -1;
+    }
+
+    .input-suffix {
+        flex: 1;
+    }
+
+    .input-suffix input {
+        width: 100%;
+    }
+
+    .results-count {
+        margin-left: 0;
+        justify-self: end;
+    }
+}
+
+/* ---------- Petit mobile : un filtre par ligne ---------- */
+@media (max-width: 480px) {
+    .filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .results-count {
+        justify-self: start;
     }
 }

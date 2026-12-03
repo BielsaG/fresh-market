@@ -160,6 +160,17 @@
     font-weight: 600;
 }
 
+/* ---------- Tablette : colonnes plus serrées ---------- */
+@media (max-width: 1024px) {
+    .product {
+        gap: 28px;
+    }
+
+    .product-media img {
+        padding: 24px;
+    }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 768px) {
     .product-detail {

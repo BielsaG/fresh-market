@@ -91,15 +91,45 @@ li {
     border-color: var(--color-danger);
 }
 
-.btn {
+/* ---------- Boutons : empilés dans la colonne étroite ---------- */
+.filter-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin-top: 8px;
 }
 
-/* ---------- Mobile : catégories et dispo sur une ligne ---------- */
+/* ---------- Mobile : la barre passe au-dessus des produits, en pleine largeur ---------- */
 @media (max-width: 768px) {
+    aside {
+        padding: 16px;
+    }
+
+    /* Catégories et disponibilité sur une ligne (retour à la ligne si besoin) */
     ul {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 10px 20px;
+    }
+
+    /* Champs min / max moins larges que tout l'écran */
+    .price-filter {
+        max-width: 320px;
+    }
+
+    /* Les deux boutons côte à côte, même largeur */
+    .filter-buttons {
+        flex-direction: row;
+    }
+
+    .filter-buttons .btn {
+        flex: 1;
+    }
+}
+
+/* Petit mobile : boutons de nouveau l'un sous l'autre */
+@media (max-width: 480px) {
+    .filter-buttons {
+        flex-direction: column-reverse; /* l'action principale en premier */
     }
 }

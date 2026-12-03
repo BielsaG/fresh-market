@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
-import { AuthService, getAuthErrorMessage } from './auth';
+import { AuthError, AuthService, getAuthErrorMessage } from './auth';
 import { User } from '../models/user';
 import { CartService } from './cart';
 
@@ -101,6 +101,34 @@ describe('AuthService', () => {
     });
   });
 
+  describe('register', () => {
+    const data = { firstName: 'Léa', lastName: 'Petit', email: ' Lea@mail.fr ', password: 'Client123' };
+
+    it('should create a client account and log the user in', () => {
+      service.register(data).subscribe();
+      httpMock.expectOne(usersUrl('lea@mail.fr')).flush([]);
+
+      const request = httpMock.expectOne('http://localhost:3000/users');
+      expect(request.request.method).toBe('POST');
+      expect(request.request.body).toEqual({ ...data, email: 'lea@mail.fr', role: 'client' });
+      request.flush({ id: '4', ...request.request.body });
+
+      expect(service.currentUser()?.firstName).toBe('Léa');
+      expect(service.currentUser()).not.toHaveProperty('password');
+      expect(cart.switchUser).toHaveBeenLastCalledWith('4');
+    });
+
+    it('should refuse an email that is already used', () => {
+      let error: unknown;
+      service.register(data).subscribe({ error: (e) => (error = e) });
+      httpMock.expectOne(usersUrl('lea@mail.fr')).flush([camille]);
+
+      expect((error as AuthError).code).toBe('email-taken');
+      expect(getAuthErrorMessage(error)).toBe('Un compte existe déjà avec cette adresse email.');
+      expect(service.isLoggedIn()).toBe(false);
+    });
+  });
+
   it('should log out, forget the session and go back to the catalogue', () => {
     service.login(camille.email, camille.password).subscribe();
     httpMock.expectOne(usersUrl(camille.email)).flush([camille]);
@@ -133,7 +161,8 @@ describe('AuthService', () => {
 
   describe('getAuthErrorMessage', () => {
     it('should translate each error into a message', () => {
-      expect(getAuthErrorMessage(new Error('invalid-credentials'))).toContain('incorrect');
+      expect(getAuthErrorMessage(new AuthError('invalid-credentials'))).toContain('incorrect');
+      expect(getAuthErrorMessage(new AuthError('email-taken'))).toContain('existe déjà');
       expect(getAuthErrorMessage(new HttpErrorResponse({ status: 0 }))).toContain('json-server');
     });
   });

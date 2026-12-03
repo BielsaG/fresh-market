@@ -57,6 +57,16 @@ table {
    Chaque composant ne garde dans son .css que ce qui lui est propre.
    ========================================================= */
 
+/* ---------- Points de rupture (responsive) ----------
+   Les variables CSS ne marchent pas dans @media : on garde
+   les mêmes valeurs partout dans l'application.
+     ≤ 1024px : tablette (paysage et portrait)
+     ≤ 768px  : mobile et tablette portrait étroite (une seule colonne)
+     ≤ 480px  : petit mobile
+   Approche « desktop first » : les styles de base visent l'ordinateur,
+   chaque @media (max-width) ne fait qu'ajuster.
+   ------------------------------------------------------- */
+
 /* ---------- 1. Variables ---------- */
 :root {
   /* Verts */
@@ -181,6 +191,12 @@ button, input, textarea {
   padding: 32px 24px 64px;
 }
 
+@media (max-width: 1024px) {
+  .page {
+    padding: 28px 20px 56px;
+  }
+}
+
 @media (max-width: 768px) {
   .page {
     padding: 20px 16px 48px;
@@ -188,6 +204,12 @@ button, input, textarea {
 
   .page h1 {
     font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .page h1 {
+    font-size: 1.75rem;
   }
 }
 
@@ -315,6 +337,14 @@ input.filter-control {
     outline: none;
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+/* iOS zoome sur tout champ dont le texte fait moins de 16px quand on le touche :
+   sur mobile, le champ compact repasse à 1rem (= 16px) */
+@media (max-width: 768px) {
+    input.filter-control {
+        font-size: 1rem;
+    }
 }
 
 input[type="checkbox"],
@@ -603,6 +633,14 @@ input[aria-invalid="true"] {
     box-shadow: none;
 }
 
+/* Écran tactile (doigt et pas souris) : cible de 44px minimum (recommandation WCAG / Apple) */
+@media (pointer: coarse) {
+    .icon-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
 /* ---------- Mobile : chaque ligne devient une carte ---------- */
 @media (max-width: 768px) {
     .admin-table thead {
@@ -662,7 +700,8 @@ input[aria-invalid="true"] {
         padding: 0;
     }
 
+    /* Réserve la place des 2 boutons d'action (2 × 44px au doigt + espace) */
     .admin-table tbody tr:has(.col-actions) > td:first-child {
-        padding-right: 84px;
+        padding-right: 100px;
     }
 }

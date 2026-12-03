@@ -1,3 +1,4 @@
+/* ---------- 0. Remise à zéro (reset de Meyer) ---------- */
 /* http://meyerweb.com/eric/tools/css/reset/ 
    v2.0 | 20110126
    License: none (public domain)
@@ -45,4 +46,622 @@ q:before, q:after {
 table {
 	border-collapse: collapse;
 	border-spacing: 0;
+}
+
+/* =========================================================
+   Charte graphique FreshMarket
+   ---------------------------------------------------------
+   Feuille globale (déclarée dans angular.json) :
+   variables de la charte, base, puis classes réutilisables
+   (boutons, formulaires, badges, stock, tableaux admin).
+   Chaque composant ne garde dans son .css que ce qui lui est propre.
+   ========================================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  /* Verts */
+  --green-900: #1E3B1B;
+  --green-700: #32612D;
+  --green-500: #4C8A43;
+  --green-300: #A7CF9A;
+  --green-100: #EAF3E4;
+
+  /* Rôles */
+  --color-primary: var(--green-700);
+  --color-primary-hover: var(--green-900);
+  --color-primary-soft: var(--green-100);
+  --color-accent: #E9A23B;
+  --color-danger: #C8442F;
+  --color-danger-hover: #A8321F;
+  --color-danger-soft: #FBE4E0;
+
+  /* Neutres */
+  --color-bg: #F7F9F4;
+  --color-surface: #FFFFFF;
+  --color-border: #DDE5D8;
+  --color-text: #1C2419;
+  --color-text-muted: #5B6757;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-hover: rgba(255, 255, 255, 0.12);
+
+  /* Tags de catégorie : fond pastel + texte foncé (contraste ≥ 5:1).
+     Pas de rouge : réservé aux ruptures et aux erreurs. */
+  --tag-green-bg: #EAF3E4;
+  --tag-green-text: #32612D;
+  --tag-orange-bg: #FCE9DF;
+  --tag-orange-text: #A8441C;
+  --tag-amber-bg: #FBF0D9;
+  --tag-amber-text: #8A5A0F;
+  --tag-pink-bg: #FBE6EF;
+  --tag-pink-text: #A3305F;
+  --tag-purple-bg: #EFE7F8;
+  --tag-purple-text: #6B3FA0;
+  --tag-blue-bg: #E3EEF9;
+  --tag-blue-text: #2B5C8F;
+  --tag-teal-bg: #DFF2EF;
+  --tag-teal-text: #1F6B62;
+
+  /* Typographie */
+  --font-title: "Outfit", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Formes */
+  --radius-card: 16px;
+  --radius-input: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(28, 36, 25, 0.06);
+  --shadow-card-hover: 0 6px 16px rgba(28, 36, 25, 0.10);
+  --shadow-header: 0 2px 8px rgba(28, 36, 25, 0.15);
+
+  /* Mise en page */
+  --container-width: 1200px;
+  --transition: 0.2s ease;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* le padding est inclus dans la largeur */
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; font-weight: 600; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 600; }
+
+strong, b { font-weight: 600; }
+
+a {
+  color: var(--color-primary);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Conteneur commun à toutes les pages ---------- */
+/* Usage : <main class="page ma-page">…</main> (la mise en page propre reste dans ma-page) */
+.page {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding: 32px 24px 64px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 20px 16px 48px;
+  }
+
+  .page h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- 3. Accessibilité ---------- */
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   Boutons réutilisables
+   Usage : <button class="btn btn-primary">…</button>
+   ========================================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary-soft);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: var(--color-on-primary);
+}
+
+.btn-danger:hover {
+    background-color: var(--color-danger-hover);
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+    background-color: var(--color-border);
+    border-color: transparent;
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Champs de formulaire réutilisables
+   ========================================================= */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-input);
+    transition: border-color var(--transition);
+}
+
+/* Liste déroulante : flèche personnalisée à la place de celle du navigateur.
+   (Un SVG en data URI ne peut pas lire les variables CSS : #5B6757 = --color-text-muted) */
+select {
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6757' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--green-300);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    border-color: var(--color-primary);
+    outline-offset: 1px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+label {
+    cursor: pointer;
+}
+
+/* ---------- Formulaire en colonne : label + champ + erreur ---------- */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-hint {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+/* Champ invalide, une fois touché (classes ajoutées par Angular) */
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched,
+input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+/* Message sous un champ (voir le composant FieldError) */
+.field-error {
+    color: var(--color-danger-hover);
+    font-size: 0.8rem;
+}
+
+/* Erreur globale du formulaire (identifiants incorrects, serveur injoignable…) */
+.form-alert {
+    padding: 10px 14px;
+    background-color: var(--color-danger-soft);
+    border-left: 3px solid var(--color-danger);
+    border-radius: var(--radius-input);
+    color: var(--color-danger-hover);
+    font-size: 0.9rem;
+}
+
+.form .btn[type="submit"] {
+    width: 100%;
+    padding-block: 11px;
+    font-size: 1rem;
+}
+
+@media (max-width: 480px) {
+    .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* =========================================================
+   Badges de catégorie et d'état
+   Usage : <span class="badge badge-{{ category.color }}">Fruits</span>
+   ========================================================= */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap; /* un tag reste sur une seule ligne */
+    /* Gris par défaut (= couleur « neutral », ou catégorie sans couleur) */
+    background-color: var(--color-bg);
+    color: var(--color-text-muted);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+/* Couleurs choisies par l'admin pour chaque catégorie (voir CATEGORY_COLORS) */
+.badge-green  { background-color: var(--tag-green-bg);  color: var(--tag-green-text); }
+.badge-orange { background-color: var(--tag-orange-bg); color: var(--tag-orange-text); }
+.badge-amber  { background-color: var(--tag-amber-bg);  color: var(--tag-amber-text); }
+.badge-pink   { background-color: var(--tag-pink-bg);   color: var(--tag-pink-text); }
+.badge-purple { background-color: var(--tag-purple-bg); color: var(--tag-purple-text); }
+.badge-blue   { background-color: var(--tag-blue-bg);   color: var(--tag-blue-text); }
+.badge-teal   { background-color: var(--tag-teal-bg);   color: var(--tag-teal-text); }
+
+/* Les badges colorés n'ont pas de contour */
+.badge:is(.badge-green, .badge-orange, .badge-amber, .badge-pink, .badge-purple, .badge-blue, .badge-teal) {
+    box-shadow: none;
+}
+
+/* =========================================================
+   Indicateur de stock : pastille de couleur + texte
+   Usage : <p class="stock">120 en stock</p>
+           <p class="stock stock-low">5 en stock</p>
+           <p class="stock stock-out">Rupture de stock</p>
+   ========================================================= */
+.stock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.stock::before {
+    content: "";
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.stock-low {
+    color: var(--tag-amber-text);
+}
+
+.stock-out {
+    color: var(--color-danger);
+}
+
+/* =========================================================
+   Pages de l'espace admin : en-tête de section, tableau, boutons icône
+   À ajouter dans les styleUrls des pages admin.
+   ========================================================= */
+.admin-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+}
+
+/* ---------- Chargement / erreur ---------- */
+.status {
+    padding: 40px 24px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.status-error {
+    border-color: var(--color-danger-soft);
+    color: var(--color-danger-hover);
+}
+
+/* ---------- Tableau ---------- */
+.table-card {
+    overflow-x: auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    padding: 12px 16px;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 12px 16px;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr + tr td {
+    border-top: 1px solid var(--color-border);
+}
+
+/* Charte : vert 100 au survol des lignes */
+.admin-table tbody tr:hover td {
+    background-color: var(--color-primary-soft);
+}
+
+.admin-table .col-number {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.admin-table .col-actions {
+    width: 1%;
+    text-align: right;
+}
+
+.empty-row {
+    padding: 32px 16px;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+/* Ligne sélectionnée (ex : catégorie en cours de modification) */
+.admin-table tbody tr.selected td {
+    background-color: var(--color-primary-soft);
+}
+
+/* ---------- Boutons icône (modifier / supprimer) ---------- */
+.row-actions {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.icon-btn:hover {
+    background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--green-300);
+}
+
+/* Rouge tomate : réservé à la suppression (charte) */
+.icon-btn-danger {
+    color: var(--color-text-muted);
+}
+
+.icon-btn-danger:hover {
+    background-color: var(--color-danger-soft);
+    box-shadow: none;
+    color: var(--color-danger);
+}
+
+.icon-btn:disabled {
+    color: var(--color-border);
+    cursor: not-allowed;
+}
+
+.icon-btn:disabled:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* ---------- Mobile : chaque ligne devient une carte ---------- */
+@media (max-width: 768px) {
+    .admin-table thead {
+        display: none;
+    }
+
+    .admin-table,
+    .admin-table tbody,
+    .admin-table tr,
+    .admin-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .admin-table tbody tr {
+        position: relative;
+        padding: 12px 16px;
+    }
+
+    .admin-table tbody tr + tr {
+        border-top: 1px solid var(--color-border);
+    }
+
+    .admin-table tbody tr + tr td {
+        border-top: none;
+    }
+
+    .admin-table td {
+        padding: 4px 0;
+    }
+
+    /* Le nom de la colonne s'affiche devant la valeur */
+    .admin-table td[data-label] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .admin-table td[data-label]::before {
+        content: attr(data-label);
+        color: var(--color-text-muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .admin-table .col-number {
+        text-align: right;
+    }
+
+    /* Boutons d'action en haut à droite de la carte */
+    .admin-table .col-actions {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: auto;
+        padding: 0;
+    }
+
+    .admin-table tbody tr:has(.col-actions) > td:first-child {
+        padding-right: 84px;
+    }
 }

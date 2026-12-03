@@ -3,7 +3,7 @@ import { Component, input, output, signal } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-search-bar',
-  styleUrls: ['./search-bar.css', '../../shared/styles/buttons.css', '../../shared/styles/forms.css'],
+  styleUrl: './search-bar.css',
   templateUrl: './search-bar.html',
 })
 export class SearchBar {

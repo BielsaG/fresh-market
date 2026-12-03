@@ -1,0 +1,81 @@
+/* Sélecteur de quantité [ − ] 1 [ + ] (l'hôte porte la classe .quantity) */
+:host {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-pill);
+}
+
+:host:focus-within {
+    border-color: var(--color-primary);
+}
+
+.quantity-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.quantity-btn:hover {
+    background-color: var(--color-primary-soft);
+}
+
+input {
+    width: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+input:focus {
+    outline: none;
+}
+
+/* Cache les flèches natives de l'input number */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.quantity-btn:disabled,
+input:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+.quantity-btn:disabled:hover {
+    background-color: transparent;
+}
+
+/* Nombre affiché sans champ de saisie */
+.quantity-value {
+    min-width: 28px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+/* ---------- Variante compacte (carte produit) : même hauteur qu'un .btn ---------- */
+:host(.quantity-compact) {
+    border-color: var(--color-primary);
+}
+
+:host(.quantity-compact) .quantity-btn {
+    width: 36px;
+    height: 36px;
+}

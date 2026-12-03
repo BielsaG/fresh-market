@@ -77,7 +77,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-.quantity {
+app-quantity-input {
     grid-area: quantity;
 }
 
@@ -112,20 +112,71 @@
     color: var(--color-danger);
 }
 
-/* ---------- Récapitulatif (contenu stylé dans OrderSummary) ---------- */
+/* ---------- Récapitulatif ---------- */
 .cart-summary {
     position: sticky;
     top: 96px;
-}
-
-.summary-actions {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 16px;
+    padding: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
 }
 
-.summary-actions .btn {
+.cart-summary h2 {
+    font-size: 1.25rem;
+}
+
+.cart-summary dl {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-text-muted);
+}
+
+.summary-row dd {
+    color: var(--color-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-total {
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.summary-total dd {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.summary-hint {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.btn-clear {
     width: 100%;
+}
+
+.cart-loading {
+    padding: 56px 24px;
+    color: var(--color-text-muted);
+    text-align: center;
 }
 
 /* ---------- Panier vide ---------- */
@@ -175,7 +226,7 @@
         height: 64px;
     }
 
-    .quantity {
+    app-quantity-input {
         justify-self: start;
     }
 }

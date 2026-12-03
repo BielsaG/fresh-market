@@ -1,11 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { CartService, GUEST_CART_KEY, userCartKey } from './cart';
-import { AuthService } from './auth';
+import { CartService, GUEST_CART_KEY } from './cart';
 import { Product } from '../models/product';
-import { User } from '../models/user';
+import { Cart } from '../models/cart-item';
 
 const makeProduct = (id: string, price: number, stock = 10): Product => ({
   id,
@@ -25,7 +23,7 @@ describe('CartService', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     service = TestBed.inject(CartService);
   });
@@ -86,107 +84,115 @@ describe('CartService', () => {
     expect(saved[0].quantity).toBe(2);
   });
 
-  describe('one cart per user (bonus 2)', () => {
-    const user = (id: string, firstName: string): User => ({
-      id,
-      firstName,
-      lastName: 'Test',
-      email: `${firstName.toLowerCase()}@mail.fr`,
-      password: 'Client123!',
-      role: 'client',
-    });
-    const camille = user('2', 'Camille');
-    const lucas = user('3', 'Lucas');
-
-    let auth: AuthService;
+  describe('saved cart of a client, on the server (bonus 2)', () => {
+    const api = 'http://localhost:3000';
+    const pomme = makeProduct('1', 2, 10);
+    const kiwi = makeProduct('2', 3, 5);
     let httpMock: HttpTestingController;
 
-    beforeEach(() => {
-      auth = TestBed.inject(AuthService);
-      httpMock = TestBed.inject(HttpTestingController);
-      vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    });
+    beforeEach(() => (httpMock = TestBed.inject(HttpTestingController)));
 
     afterEach(() => httpMock.verify());
 
-    /** Connexion comme dans l'appli : AuthService interroge json-server */
-    const loginAs = (account: User) => {
-      auth.login(account.email, account.password).subscribe();
-      httpMock.expectOne(`http://localhost:3000/users?email=${account.email}`).flush([account]);
-      TestBed.tick();
+    /** Connexion : le service demande le panier enregistré et la liste des produits */
+    const login = (saved: Cart | null, products: Product[] = [pomme, kiwi]) => {
+      service.switchUser('2');
+      httpMock.expectOne(`${api}/carts?userId=2`).flush(saved ? [saved] : []);
+      httpMock.expectOne(`${api}/products`).flush(products);
     };
 
-    const ids = () => service.items().map((item) => item.product.id);
+    const ids = () => service.items().map((item) => `${item.product.id}×${item.quantity}`);
 
-    it('should save the cart under the key of the logged in user', () => {
-      loginAs(camille);
-      service.add(makeProduct('1', 2), 2);
-      TestBed.tick();
-      expect(JSON.parse(localStorage.getItem(userCartKey('2')) ?? '[]')[0].quantity).toBe(2);
+    it('should load the saved cart of the client, with up-to-date products', () => {
+      login({ id: 'c1', userId: '2', items: [{ productId: '1', quantity: 3 }] }, [{ ...pomme, price: 2.5 }]);
+      expect(ids()).toEqual(['1×3']);
+      expect(service.total()).toBe(7.5); // prix actuel du catalogue
     });
 
-    it('should show an empty cart after logout and give it back at the next login', () => {
-      loginAs(camille);
-      service.add(makeProduct('1', 2), 3);
-      TestBed.tick();
+    it('should ignore a product removed from the catalogue', () => {
+      login({ id: 'c1', userId: '2', items: [{ productId: '99', quantity: 1 }, { productId: '2', quantity: 1 }] });
+      expect(ids()).toEqual(['2×1']);
+    });
 
-      auth.logout();
-      TestBed.tick();
+    it('should create the cart with a POST, then update it with PUT', () => {
+      login(null);
+
+      service.add(pomme, 2);
+      const post = httpMock.expectOne({ method: 'POST', url: `${api}/carts` });
+      expect(post.request.body).toEqual({ id: undefined, userId: '2', items: [{ productId: '1', quantity: 2 }] });
+      post.flush({ ...post.request.body, id: 'new-id' });
+
+      service.add(kiwi);
+      const put = httpMock.expectOne({ method: 'PUT', url: `${api}/carts/new-id` });
+      expect(put.request.body.items).toEqual([
+        { productId: '1', quantity: 2 },
+        { productId: '2', quantity: 1 },
+      ]);
+      put.flush(put.request.body);
+    });
+
+    it('should send the saves one after the other (no duplicate POST)', () => {
+      login(null);
+      service.add(pomme);
+      service.add(kiwi); // attend la réponse du POST avant de partir
+
+      const post = httpMock.expectOne({ method: 'POST', url: `${api}/carts` });
+      httpMock.expectNone({ method: 'PUT' });
+      post.flush({ ...post.request.body, id: 'new-id' });
+
+      httpMock.expectOne({ method: 'PUT', url: `${api}/carts/new-id` }).flush({});
+    });
+
+    it('should hide the cart after logout, without deleting it on the server', () => {
+      login({ id: 'c1', userId: '2', items: [{ productId: '1', quantity: 3 }] });
+
+      service.switchUser(null);
       expect(service.items()).toEqual([]);
-
-      loginAs(camille);
-      expect(service.quantityOf('1')).toBe(3);
+      httpMock.expectNone({ method: 'PUT' }); // rien n'est effacé côté serveur
     });
 
-    it('should keep each user\'s cart separate', () => {
-      loginAs(camille);
-      service.add(makeProduct('1', 2));
-      auth.logout();
-      TestBed.tick();
+    it('should add the visitor cart to the account at login, then forget it', () => {
+      service.add(kiwi, 2); // visiteur
+      expect(localStorage.getItem(GUEST_CART_KEY)).not.toBeNull();
 
-      loginAs(lucas);
-      expect(service.items()).toEqual([]);
-      service.add(makeProduct('2', 4));
-      auth.logout();
-      TestBed.tick();
+      login({ id: 'c1', userId: '2', items: [{ productId: '1', quantity: 1 }] });
 
-      loginAs(camille);
-      expect(ids()).toEqual(['1']);
-    });
-
-    it('should restore the cart after a page refresh', () => {
-      loginAs(camille);
-      service.add(makeProduct('1', 2), 2);
-      TestBed.tick();
-
-      // Actualisation : nouveaux services, session et panier relus dans le localStorage
-      TestBed.resetTestingModule();
-      TestBed.configureTestingModule({
-        providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
-      });
-      expect(TestBed.inject(CartService).quantityOf('1')).toBe(2);
-    });
-
-    it('should add the visitor cart to the account when logging in', () => {
-      localStorage.setItem(
-        userCartKey('2'),
-        JSON.stringify([{ product: makeProduct('1', 2, 5), quantity: 4 }]),
-      );
-      service.add(makeProduct('1', 2, 5), 3); // visiteur : 3 de plus, mais le stock est de 5
-      service.add(makeProduct('2', 4));
-      TestBed.tick();
-
-      loginAs(camille);
-
-      expect(ids()).toEqual(['1', '2']);
-      expect(service.quantityOf('1')).toBe(5);
+      expect(ids()).toEqual(['1×1', '2×2']);
       expect(localStorage.getItem(GUEST_CART_KEY)).toBeNull();
-      // Déjà enregistré sous la clé du compte (survit à une actualisation)
-      expect(JSON.parse(localStorage.getItem(userCartKey('2')) ?? '[]').length).toBe(2);
+      httpMock.expectOne({ method: 'PUT', url: `${api}/carts/c1` }).flush({});
+    });
 
-      // Le panier visiteur a été repris : il ne réapparaît pas après la déconnexion
-      auth.logout();
-      TestBed.tick();
+    it('should keep the visitor cart displayed while the saved cart is loading', () => {
+      service.add(kiwi, 2); // visiteur
+      service.switchUser('2');
+
+      expect(service.isLoading()).toBe(true);
+      expect(ids()).toEqual(['2×2']); // pas de panier vide pendant le chargement
+
+      service.add(pomme); // ajouté pendant le chargement : pas de POST en double
+      httpMock.expectNone({ method: 'POST' });
+
+      httpMock.expectOne(`${api}/carts?userId=2`).flush([]);
+      httpMock.expectOne(`${api}/products`).flush([pomme, kiwi]);
+
+      expect(service.isLoading()).toBe(false);
+      expect(ids()).toEqual(['2×2', '1×1']);
+      httpMock.expectOne({ method: 'POST', url: `${api}/carts` }).flush({ id: 'new-id' });
+    });
+
+    it('should empty the saved cart once cleared', () => {
+      login({ id: 'c1', userId: '2', items: [{ productId: '1', quantity: 1 }] });
+      service.clear();
+      const put = httpMock.expectOne({ method: 'PUT', url: `${api}/carts/c1` });
+      expect(put.request.body.items).toEqual([]);
+      put.flush(put.request.body);
+    });
+
+    it('should start from an empty cart if the server does not answer', () => {
+      service.switchUser('2');
+      httpMock.expectOne(`${api}/carts?userId=2`).error(new ProgressEvent('error'));
+      // forkJoin a déjà annulé la requête /products : rien d'autre à attendre
+      httpMock.match(`${api}/products`);
       expect(service.items()).toEqual([]);
     });
   });

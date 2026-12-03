@@ -23,19 +23,4 @@ describe('UsersService', () => {
     expect(request.request.method).toBe('GET');
     request.flush([]);
   });
-
-  it('should create a user', () => {
-    const user = {
-      firstName: 'Camille',
-      lastName: 'Martin',
-      email: 'camille@mail.fr',
-      password: 'Client123!',
-      role: 'client' as const,
-    };
-    service.createUser(user).subscribe();
-    const request = httpMock.expectOne('http://localhost:3000/users');
-    expect(request.request.method).toBe('POST');
-    expect(request.request.body).toEqual(user);
-    request.flush({ id: '4', ...user });
-  });
 });

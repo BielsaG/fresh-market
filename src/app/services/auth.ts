@@ -1,39 +1,18 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { map, Observable, switchMap } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { AuthUser, User } from '../models/user';
 import { UsersService } from './users';
+import { CartService } from './cart';
 
 const STORAGE_KEY = 'fresh-market-user';
 
-export type AuthErrorCode = 'invalid-credentials' | 'email-taken';
-
-/** Erreur « métier » : permet au formulaire de distinguer un mauvais mot de passe d'un serveur éteint */
-export class AuthError extends Error {
-  constructor(public readonly code: AuthErrorCode) {
-    super(code);
-  }
-}
-
-/** Message à afficher dans le formulaire selon l'erreur reçue */
+/** Message à afficher dans le formulaire : serveur injoignable ou identifiants faux */
 export function getAuthErrorMessage(error: unknown): string {
-  if (error instanceof AuthError) {
-    return error.code === 'invalid-credentials'
-      ? 'Email ou mot de passe incorrect.'
-      : 'Un compte existe déjà avec cette adresse email.';
-  }
-  if (error instanceof HttpErrorResponse && error.status === 0) {
-    return 'Le serveur ne répond pas. Vérifiez que json-server est lancé.';
-  }
-  return 'Une erreur est survenue, veuillez réessayer.';
-}
-
-export interface RegisterData {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
+  return error instanceof HttpErrorResponse
+    ? 'Le serveur ne répond pas. Vérifiez que json-server est lancé.'
+    : 'Email ou mot de passe incorrect.';
 }
 
 @Injectable({
@@ -44,6 +23,8 @@ export class AuthService {
 
   private router = inject(Router);
 
+  private cart = inject(CartService);
+
   // Relu au démarrage : l'utilisateur reste connecté après une actualisation
   private readonly user = signal<AuthUser | null>(this.loadFromStorage());
 
@@ -53,29 +34,19 @@ export class AuthService {
 
   readonly isAdmin = computed(() => this.user()?.role === 'admin');
 
+  constructor() {
+    // Session restaurée après une actualisation : on recharge son panier
+    this.cart.switchUser(this.user()?.id ?? null);
+  }
+
   login(email: string, password: string): Observable<AuthUser> {
     return this.usersService.getUsersByEmail(this.normalizeEmail(email)).pipe(
       map(([user]) => {
         if (!user || user.password !== password) {
-          throw new AuthError('invalid-credentials');
+          throw new Error('invalid-credentials');
         }
         return this.startSession(user);
       }),
-    );
-  }
-
-  /** Crée un compte client puis connecte directement l'utilisateur */
-  register(data: RegisterData): Observable<AuthUser> {
-    const email = this.normalizeEmail(data.email);
-
-    return this.usersService.getUsersByEmail(email).pipe(
-      switchMap((users) => {
-        if (users.length > 0) {
-          throw new AuthError('email-taken');
-        }
-        return this.usersService.createUser({ ...data, email, role: 'client' });
-      }),
-      map((user) => this.startSession(user)),
     );
   }
 
@@ -90,19 +61,18 @@ export class AuthService {
     this.router.navigateByUrl(isSafe ? returnUrl : fallback);
   }
 
-  /**
-   * Ferme la session. Le panier n'est pas vidé : CartService suit currentUser,
-   * il affiche alors le panier visiteur et garde celui du client pour sa prochaine connexion.
-   */
+  /** Ferme la session : le panier du client reste enregistré sur le serveur pour sa prochaine connexion */
   logout(): void {
     this.user.set(null);
     this.saveToStorage(null);
+    this.cart.switchUser(null);
     this.router.navigateByUrl('/');
   }
 
   private startSession({ password, ...user }: User): AuthUser {
     this.user.set(user);
     this.saveToStorage(user);
+    this.cart.switchUser(user.id);
     return user;
   }
 

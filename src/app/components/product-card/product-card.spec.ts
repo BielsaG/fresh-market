@@ -99,7 +99,7 @@ describe('ProductCard', () => {
       cartService.add(product);
       await fixture.whenStable();
 
-      expect(buttons()[0].getAttribute('aria-label')).toBe('Retirer Pomme Golden du panier');
+      expect(buttons()[0].getAttribute('aria-label')).toBe('Retirer du panier');
       buttons()[0].click();
       await fixture.whenStable();
 

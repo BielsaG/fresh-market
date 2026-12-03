@@ -18,8 +18,18 @@
     </div>
 
     <div class="form-field">
-        <label id="category-color-label">Couleur du tag</label>
-        <app-color-select formControlName="color" labelledBy="category-color-label" />
+        <label for="category-color">Couleur du tag</label>
+        <div class="color-field">
+            <select id="category-color" formControlName="color">
+                @for (color of colors; track color.value) {
+                    <option [value]="color.value">{{ color.label }}</option>
+                }
+            </select>
+            <!-- Aperçu du tag tel qu'il apparaîtra sur les produits -->
+            <span class="badge badge-{{ form.controls.color.value }}" aria-hidden="true">
+                {{ form.controls.name.value || 'Aperçu' }}
+            </span>
+        </div>
     </div>
 
     <div class="form-actions">

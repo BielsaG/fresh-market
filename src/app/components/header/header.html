@@ -1,0 +1,47 @@
+<header>
+    <div class="header-container">
+        <a class="logo" routerLink="/">
+            <img src="images/logo.svg" alt="" width="28" height="28">
+            <span>FreshMarket</span>
+        </a>
+
+        <div class="user-actions">
+            <!-- L'administrateur gère le catalogue : pas de panier pour lui -->
+            @if (!isAdmin()) {
+                @let count = cartCount();
+                <a
+                    class="cart-btn"
+                    routerLink="/cart"
+                    [attr.aria-label]="count > 0 ? 'Mon panier, ' + count + ' article' + (count > 1 ? 's' : '') : 'Mon panier'"
+                >
+                    <svg lucideShoppingCart [size]="24"></svg>
+                    @if (count > 0) {
+                        <span class="cart-count" aria-hidden="true">{{ count > 99 ? '99+' : count }}</span>
+                    }
+                </a>
+            }
+
+            @if (user(); as user) {
+                @if (isAdmin()) {
+                    <a class="nav-link" routerLink="/admin" routerLinkActive="active" ariaCurrentWhenActive="page">
+                        <svg lucideLayoutDashboard [size]="18" aria-hidden="true"></svg>
+                        Administration
+                    </a>
+                }
+                <span class="user-name">
+                    <svg lucideCircleUser [size]="20" aria-hidden="true"></svg>
+                    {{ user.firstName }}
+                    @if (isAdmin()) {
+                        <span class="role-badge">Admin</span>
+                    }
+                </span>
+                <button type="button" class="btn btn-outline-light" (click)="logout()">
+                    <svg lucideLogOut [size]="16" aria-hidden="true"></svg>
+                    Déconnexion
+                </button>
+            } @else {
+                <a class="btn btn-outline-light" routerLink="/login">Connexion</a>
+            }
+        </div>
+    </div>
+</header>

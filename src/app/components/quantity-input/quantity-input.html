@@ -1,0 +1,38 @@
+<button
+    type="button"
+    class="quantity-btn"
+    [attr.aria-label]="removable() && value() <= 1 ? 'Retirer du panier' : 'Diminuer la quantité'"
+    [disabled]="disabled() || (!removable() && value() <= 1)"
+    (click)="decrease()"
+>
+    @if (removable() && value() <= 1) {
+        <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
+    } @else {
+        <svg lucideMinus [size]="16" aria-hidden="true"></svg>
+    }
+</button>
+
+@if (compact()) {
+    <span class="quantity-value" aria-live="polite">{{ value() }}</span>
+} @else {
+    <input
+        #field
+        type="number"
+        min="1"
+        [max]="max()"
+        [value]="value()"
+        [disabled]="disabled()"
+        [attr.aria-label]="label()"
+        (change)="onTyped(field)"
+    />
+}
+
+<button
+    type="button"
+    class="quantity-btn"
+    aria-label="Augmenter la quantité"
+    [disabled]="disabled() || value() >= max()"
+    (click)="increase()"
+>
+    <svg lucidePlus [size]="16" aria-hidden="true"></svg>
+</button>

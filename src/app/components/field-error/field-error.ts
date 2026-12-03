@@ -25,7 +25,6 @@ const DEFAULT_MESSAGES: Record<string, (error: any) => string> = {
       <p class="field-error" role="alert">{{ message }}</p>
     }
   `,
-  styleUrl: '../../shared/styles/forms.css',
   // L'état d'un FormControl n'est pas un signal : on revérifie à chaque cycle du parent
   changeDetection: ChangeDetectionStrategy.Eager,
 })

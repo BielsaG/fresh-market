@@ -3,6 +3,10 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Login } from './login';
+import { CartService } from '../../services/cart';
+
+/** Faux panier : on vérifie seulement que la session le prévient (sans appels HTTP) */
+const cartStub = () => ({ provide: CartService, useValue: { switchUser: vi.fn() } });
 
 describe('Login', () => {
   let fixture: ComponentFixture<Login>;
@@ -22,7 +26,7 @@ describe('Login', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [Login],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), cartStub()],
     }).compileComponents();
 
     httpMock = TestBed.inject(HttpTestingController);
@@ -70,9 +74,5 @@ describe('Login', () => {
 
     expect(element('.form-alert').textContent).toContain('Email ou mot de passe incorrect');
     expect(element<HTMLButtonElement>('button[type="submit"]').disabled).toBe(false);
-  });
-
-  it('should link to the register page', () => {
-    expect(element('a[href="/register"]')).not.toBeNull();
   });
 });

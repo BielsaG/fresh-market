@@ -20,35 +20,12 @@
                             </p>
                         </div>
 
-                        <div class="quantity" role="group" [attr.aria-label]="'Quantité de ' + product.name">
-                            <button
-                                type="button"
-                                class="quantity-btn"
-                                aria-label="Diminuer la quantité"
-                                [disabled]="item.quantity <= 1"
-                                (click)="updateQuantity(product.id, item.quantity - 1)"
-                            >
-                                <svg lucideMinus [size]="16"></svg>
-                            </button>
-                            <input
-                                type="number"
-                                min="1"
-                                [max]="product.stock"
-                                [attr.aria-label]="'Quantité de ' + product.name"
-                                [ngModel]="item.quantity"
-                                [ngModelOptions]="{ updateOn: 'blur' }"
-                                (ngModelChange)="updateQuantity(product.id, $event)"
-                            />
-                            <button
-                                type="button"
-                                class="quantity-btn"
-                                aria-label="Augmenter la quantité"
-                                [disabled]="item.quantity >= product.stock"
-                                (click)="updateQuantity(product.id, item.quantity + 1)"
-                            >
-                                <svg lucidePlus [size]="16"></svg>
-                            </button>
-                        </div>
+                        <app-quantity-input
+                            [value]="item.quantity"
+                            [max]="product.stock"
+                            [label]="'Quantité de ' + product.name"
+                            (valueChange)="updateQuantity(product.id, $event)"
+                        />
 
                         <p class="item-total">{{ product.price * item.quantity | currency: 'EUR' }}</p>
 
@@ -64,19 +41,34 @@
                 }
             </ul>
 
-            <app-order-summary class="cart-summary" [count]="count()" [subtotal]="total()">
-                <div class="summary-actions">
-                    <a class="btn btn-primary" routerLink="/checkout">
-                        Passer commande
-                        <svg lucideArrowRight [size]="18" aria-hidden="true"></svg>
-                    </a>
-                    <button type="button" class="btn btn-secondary btn-clear" (click)="clear()">
-                        <svg lucideTrash2 [size]="16"></svg>
-                        Vider le panier
-                    </button>
-                </div>
-            </app-order-summary>
+            <aside class="cart-summary" aria-label="Récapitulatif">
+                <h2>Récapitulatif</h2>
+                <dl>
+                    <div class="summary-row">
+                        <dt>Articles</dt>
+                        <dd>{{ count() }}</dd>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <dt>Total</dt>
+                        <dd>{{ total() | currency: 'EUR' }}</dd>
+                    </div>
+                </dl>
+
+                @if (!isLoggedIn()) {
+                    <p class="summary-hint">
+                        <a routerLink="/login" [queryParams]="{ returnUrl: '/cart' }">Connectez-vous</a>
+                        pour retrouver votre panier sur tous vos appareils.
+                    </p>
+                }
+
+                <button type="button" class="btn btn-secondary btn-clear" (click)="clear()">
+                    <svg lucideTrash2 [size]="16" aria-hidden="true"></svg>
+                    Vider le panier
+                </button>
+            </aside>
         </div>
+    } @else if (isLoading()) {
+        <p class="cart-loading" role="status">Chargement de votre panier…</p>
     } @else {
         <div class="cart-empty">
             <svg lucideShoppingBasket [size]="48" aria-hidden="true"></svg>

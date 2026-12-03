@@ -33,4 +33,15 @@ export class CategoriesService {
     const url = `${this.apiUrl}/${categoryId}`;
     return this.http.delete<void>(url);
   }
+
+  /** « Fruits secs & noix » → « fruits-secs-noix » (identifiant lisible, détection des doublons) */
+  toSlug(name: string): string {
+    return name
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '') // retire les accents
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-') // tout ce qui n'est pas lettre/chiffre → tiret
+      .replace(/^-+|-+$/g, ''); // pas de tiret au début ni à la fin
+  }
 }

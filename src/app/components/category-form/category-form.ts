@@ -2,8 +2,7 @@ import { Component, computed, effect, ElementRef, input, output, viewChild } fro
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideSave } from '@lucide/angular';
 import { FieldError } from '../field-error/field-error';
-import { ColorSelect } from '../color-select/color-select';
-import { Category, CATEGORY_NAME_MAX_LENGTH, CategoryColor, CategoryData } from '../../models/category';
+import { Category, CATEGORY_COLORS, CATEGORY_NAME_MAX_LENGTH, CategoryColor, CategoryData } from '../../models/category';
 
 const DEFAULT_COLOR: CategoryColor = 'neutral';
 
@@ -12,13 +11,9 @@ const DEFAULT_COLOR: CategoryColor = 'neutral';
  * sans [category] → ajout ; avec [category] → modification.
  */
 @Component({
-  imports: [ReactiveFormsModule, FieldError, ColorSelect, LucideSave],
+  imports: [ReactiveFormsModule, FieldError, LucideSave],
   selector: 'app-category-form',
-  styleUrls: [
-    '../../shared/styles/forms.css',
-    '../../shared/styles/buttons.css',
-    './category-form.css',
-  ],
+  styleUrl: './category-form.css',
   templateUrl: './category-form.html',
 })
 export class CategoryForm {
@@ -33,6 +28,9 @@ export class CategoryForm {
   isEdit = computed(() => this.category() !== null);
 
   readonly nameMaxLength = CATEGORY_NAME_MAX_LENGTH;
+
+  /** Couleurs proposées dans la liste (voir models/category.ts) */
+  readonly colors = CATEGORY_COLORS;
 
   private nameInput = viewChild.required<ElementRef<HTMLInputElement>>('nameInput');
 

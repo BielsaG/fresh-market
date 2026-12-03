@@ -9,6 +9,7 @@ export interface Product {
   origin: string;
   image: string;
 }
+
 /** Données d'un produit sans son id : ce que renvoie le formulaire (ajout comme modification) */
 export type ProductData = Omit<Product, 'id'>;
 
@@ -27,3 +28,22 @@ export function getStockStatus(stock: number): StockStatus {
   }
   return stock < LOW_STOCK_THRESHOLD ? 'low' : 'ok';
 }
+
+/** Fourchette de prix du filtre (null = pas de borne) */
+export interface PriceRange {
+  min: number | null;
+  max: number | null;
+}
+
+/** Critères de recherche et de filtre : les mêmes pour le catalogue et l'admin */
+export interface ProductFilters {
+  search: string;
+  /** [] = toutes les catégories */
+  categoryIds: string[];
+  /** true = en stock, false = rupture, null = tous */
+  availability: boolean | null;
+  price: PriceRange;
+}
+
+/** '' = ordre par défaut de la page */
+export type SortOption = '' | 'price-asc' | 'price-desc';

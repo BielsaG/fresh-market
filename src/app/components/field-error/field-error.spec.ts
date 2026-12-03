@@ -54,12 +54,12 @@ describe('FieldError', () => {
     expect(text()).toBe('Au moins 8 caractères.');
   });
 
-  it('should display group errors and custom messages', () => {
-    control.setValue('camille@mail.fr');
-    control.markAsTouched();
-    fixture.componentRef.setInput('groupErrors', { fieldsMismatch: true });
-    fixture.componentRef.setInput('messages', { fieldsMismatch: 'Différent !' });
+  it('should use a custom message instead of the default one', () => {
+    const price = new FormControl(0, Validators.min(0.01));
+    price.markAsTouched();
+    fixture.componentRef.setInput('control', price);
+    fixture.componentRef.setInput('messages', { min: 'Le prix doit être supérieur à 0.' });
     refresh();
-    expect(text()).toBe('Différent !');
+    expect(text()).toBe('Le prix doit être supérieur à 0.');
   });
 });

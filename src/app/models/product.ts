@@ -47,3 +47,10 @@ export interface ProductFilters {
 
 /** '' = ordre par défaut de la page */
 export type SortOption = '' | 'price-asc' | 'price-desc';
+
+/** Choix du menu « Trier » (catalogue et admin) */
+export const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+  { value: '', label: 'Par défaut' },
+  { value: 'price-asc', label: 'Prix croissant' },
+  { value: 'price-desc', label: 'Prix décroissant' },
+];

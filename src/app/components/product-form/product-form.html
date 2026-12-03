@@ -21,12 +21,7 @@
             <div class="form-row">
                 <div class="form-field">
                     <label for="categoryId">Catégorie</label>
-                    <select id="categoryId" formControlName="categoryId">
-                        <option value="" disabled>Choisir…</option>
-                        @for (category of categories(); track category.id) {
-                            <option [value]="category.id">{{ category.name }}</option>
-                        }
-                    </select>
+                    <app-dropdown inputId="categoryId" formControlName="categoryId" [options]="categoryOptions()" />
                     <app-field-error [control]="form.controls.categoryId" />
                 </div>
 
@@ -75,11 +70,7 @@
 
                 <div class="form-field">
                     <label for="unit">Vendu par</label>
-                    <select id="unit" formControlName="unit">
-                        @for (unit of units; track unit) {
-                            <option [value]="unit">{{ unit }}</option>
-                        }
-                    </select>
+                    <app-dropdown inputId="unit" formControlName="unit" [options]="unitOptions" />
                 </div>
 
                 <div class="form-field">

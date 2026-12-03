@@ -31,13 +31,3 @@ textarea {
     width: auto;
 }
 
-/* Liste des couleurs + aperçu du tag */
-.color-field {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.color-field select {
-    flex: 1;
-}

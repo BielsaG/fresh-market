@@ -1,0 +1,54 @@
+<button
+    type="button"
+    class="trigger"
+    role="combobox"
+    aria-haspopup="listbox"
+    [id]="inputId()"
+    [attr.aria-label]="label() ?? null"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="listId()"
+    [attr.aria-activedescendant]="open() ? optionId(activeIndex()) : null"
+    [disabled]="disabled()"
+    (click)="toggle()"
+    (keydown)="onKeydown($event)"
+    (blur)="onTouched()"
+>
+    @if (prefix(); as prefix) {
+        <span class="prefix">{{ prefix }} :</span>
+    }
+    @if (selected(); as option) {
+        @if (option.color) {
+            <span class="dot" [style.background-color]="dotColor(option.color)"></span>
+        }
+        <span class="value">{{ option.label }}</span>
+    } @else {
+        <span class="value placeholder">Choisir…</span>
+    }
+    <svg lucideChevronDown [size]="16" class="chevron" aria-hidden="true"></svg>
+</button>
+
+@if (open()) {
+    <!-- mousedown bloqué : le bouton garde le focus quand on clique une option -->
+    <ul class="menu" role="listbox" [id]="listId()" [attr.aria-label]="label() ?? prefix() ?? null"
+        (mousedown)="$event.preventDefault()">
+        @for (option of options(); track option.value; let i = $index) {
+            <li
+                role="option"
+                class="option"
+                [id]="optionId(i)"
+                [class.active]="i === activeIndex()"
+                [attr.aria-selected]="option.value === value()"
+                (click)="select(option)"
+                (mouseenter)="activeIndex.set(i)"
+            >
+                @if (option.color) {
+                    <span class="dot" [style.background-color]="dotColor(option.color)"></span>
+                }
+                {{ option.label }}
+                @if (option.value === value()) {
+                    <svg lucideCheck [size]="16" class="check" aria-hidden="true"></svg>
+                }
+            </li>
+        }
+    </ul>
+}

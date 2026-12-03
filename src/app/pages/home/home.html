@@ -17,7 +17,7 @@
                 <strong>{{ count }}</strong> {{ count > 1 ? 'produits' : 'produit' }}
             </p>
 
-            <app-sort-select [value]="sortOption()" (sortChange)="sortOption.set($event)" />
+            <app-dropdown prefix="Trier" [options]="sortOptions" [(value)]="sortOption" />
         </div>
 
         <div class="product-list">

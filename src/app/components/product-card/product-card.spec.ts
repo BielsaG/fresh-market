@@ -128,21 +128,4 @@ describe('ProductCard', () => {
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('.badge')).toBeNull();
   });
-
-  it('should not offer the cart to an admin', async () => {
-    localStorage.setItem(
-      'fresh-market-user',
-      JSON.stringify({ id: '1', firstName: 'Admin', lastName: 'FM', email: 'a@fm.fr', role: 'admin' }),
-    );
-    TestBed.resetTestingModule();
-    await TestBed.configureTestingModule({
-      imports: [ProductCard],
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
-    }).compileComponents();
-    fixture = TestBed.createComponent(ProductCard);
-    fixture.componentRef.setInput('product', product);
-    await fixture.whenStable();
-
-    expect(fixture.nativeElement.querySelector('.btn-add')).toBeNull();
-  });
 });

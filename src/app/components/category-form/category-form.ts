@@ -2,6 +2,7 @@ import { Component, computed, effect, ElementRef, input, output, viewChild } fro
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideSave } from '@lucide/angular';
 import { FieldError } from '../field-error/field-error';
+import { Dropdown } from '../dropdown/dropdown';
 import { Category, CATEGORY_COLORS, CATEGORY_NAME_MAX_LENGTH, CategoryColor, CategoryData } from '../../models/category';
 
 const DEFAULT_COLOR: CategoryColor = 'neutral';
@@ -11,7 +12,7 @@ const DEFAULT_COLOR: CategoryColor = 'neutral';
  * sans [category] → ajout ; avec [category] → modification.
  */
 @Component({
-  imports: [ReactiveFormsModule, FieldError, LucideSave],
+  imports: [ReactiveFormsModule, FieldError, Dropdown, LucideSave],
   selector: 'app-category-form',
   styleUrl: './category-form.css',
   templateUrl: './category-form.html',
@@ -29,8 +30,8 @@ export class CategoryForm {
 
   readonly nameMaxLength = CATEGORY_NAME_MAX_LENGTH;
 
-  /** Couleurs proposées dans la liste (voir models/category.ts) */
-  readonly colors = CATEGORY_COLORS;
+  /** Couleurs proposées, chacune avec sa pastille (voir models/category.ts) */
+  readonly colors = CATEGORY_COLORS.map((color) => ({ ...color, color: color.value }));
 
   private nameInput = viewChild.required<ElementRef<HTMLInputElement>>('nameInput');
 

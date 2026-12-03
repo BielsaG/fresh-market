@@ -162,7 +162,7 @@ img {
   max-width: 100%;
 }
 
-button, input, select, textarea {
+button, input, textarea {
   font: inherit;
   color: inherit;
 }
@@ -277,7 +277,6 @@ input[type="email"],
 input[type="url"],
 input[type="password"],
 input[type="number"],
-select,
 textarea {
     width: 100%;
     padding: 10px 14px;
@@ -287,33 +286,35 @@ textarea {
     transition: border-color var(--transition);
 }
 
-/* Liste déroulante : flèche personnalisée à la place de celle du navigateur.
-   (Un SVG en data URI ne peut pas lire les variables CSS : #5B6757 = --color-text-muted) */
-select {
-    appearance: none;
-    padding-right: 36px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6757' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    cursor: pointer;
-}
-
 input::placeholder,
 textarea::placeholder {
     color: var(--color-text-muted);
 }
 
 input:hover,
-select:hover,
 textarea:hover {
     border-color: var(--green-300);
 }
 
 input:focus-visible,
-select:focus-visible,
 textarea:focus-visible {
     border-color: var(--color-primary);
     outline-offset: 1px;
+}
+
+/* Champ compact des barres de filtres (prix), à la hauteur des menus déroulants.
+   « input. » : même poids que input[type="number"] ci-dessus, et déclaré après → l'emporte */
+input.filter-control {
+    width: auto;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.filter-control:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 input[type="checkbox"],
@@ -359,7 +360,6 @@ label {
 
 /* Champ invalide, une fois touché (classes ajoutées par Angular) */
 input.ng-invalid.ng-touched,
-select.ng-invalid.ng-touched,
 textarea.ng-invalid.ng-touched,
 input[aria-invalid="true"] {
     border-color: var(--color-danger);

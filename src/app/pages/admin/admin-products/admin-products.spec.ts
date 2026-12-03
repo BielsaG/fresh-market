@@ -62,7 +62,6 @@ describe('AdminProducts', () => {
     expect(names()).toEqual(['Ananas', 'Carotte', 'Kiwi', 'Pomme']);
   });
 
-
   it('should flag low stock and out of stock products', () => {
     const [ananas, , kiwi] = rows();
     expect(ananas.querySelector('.stock-low')).not.toBeNull();
@@ -110,51 +109,86 @@ describe('AdminProducts', () => {
     expect(rows().length).toBe(4);
   });
 
-  describe('filters (same sidebar as the catalogue)', () => {
-    it('should display the catalogue filter sidebar with the categories', () => {
-      const sidebar: HTMLElement = fixture.nativeElement.querySelector('app-filter-sidebar');
-      expect(sidebar.querySelectorAll('input[type="checkbox"]').length).toBe(2);
-      expect(sidebar.textContent).toContain('Prix');
-      expect(sidebar.textContent).toContain('Disponibilité');
+  describe('admin filters: stock summary, category and stock', () => {
+    // Pomme 50 (en stock), Ananas 5 (stock faible), Kiwi et Carotte 0 (rupture)
+    const stat = (label: string) =>
+      (Array.from(fixture.nativeElement.querySelectorAll('.stock-stat')) as HTMLElement[])
+        .find((s) => s.querySelector('dt')?.textContent?.trim() === label)!
+        .querySelector('dd')!.textContent?.trim();
+
+    /** Ouvre le menu déroulant puis clique l'option demandée */
+    const choose = async (label: string, option: string) => {
+      fixture.nativeElement.querySelector(`app-dropdown [aria-label="${label}"]`).click();
+      await fixture.whenStable();
+      (Array.from(fixture.nativeElement.querySelectorAll('[role="option"]')) as HTMLElement[])
+        .find((item) => item.textContent?.trim() === option)!
+        .click();
+      await fixture.whenStable();
+    };
+
+    it('should count the products by stock status (information only)', () => {
+      expect(stat('Produits')).toBe('4');
+      expect(stat('En stock')).toBe('1');
+      expect(stat('Stock faible')).toBe('1');
+      expect(stat('Rupture')).toBe('2');
+      expect(fixture.nativeElement.querySelector('.stock-summary button')).toBeNull();
     });
 
-    it('should filter by category once the filters are applied', async () => {
-      const sidebar: HTMLElement = fixture.nativeElement.querySelector('app-filter-sidebar');
-      sidebar.querySelector<HTMLInputElement>('#category-2')!.click();
-      sidebar.querySelector<HTMLButtonElement>('.btn-primary')!.click();
-      await fixture.whenStable();
+    it('should filter on low stock with the stock list', async () => {
+      await choose('Filtrer par état du stock', 'Stock faible');
+      expect(component.stockFilter()).toBe('low');
+      expect(names()).toEqual(['Ananas']);
+    });
 
-      expect(component.selectedCategoryIds()).toEqual(['2']);
+    it('should filter on out of stock, then show everything again', async () => {
+      await choose('Filtrer par état du stock', 'Rupture');
+      expect(names()).toEqual(['Carotte', 'Kiwi']);
+
+      await choose('Filtrer par état du stock', 'Tous les stocks');
+      expect(names().length).toBe(4);
+    });
+
+    it('should filter by category with the list', async () => {
+      await choose('Filtrer par catégorie', 'Légumes');
+      expect(component.categoryId()).toBe('2');
       expect(names()).toEqual(['Carotte']);
     });
 
-    it('should filter by availability', async () => {
-      component.selectedAvailability.set(false);
-      await fixture.whenStable();
-      expect(names()).toEqual(['Carotte', 'Kiwi']);
+    it('should filter by price with the min and max fields (bounds included)', async () => {
+      component.products.set(products.map((product, i) => ({ ...product, price: [1, 2, 3, 4][i] })));
+      const field = (label: string): HTMLInputElement => fixture.nativeElement.querySelector(`input[aria-label="${label}"]`);
+      const type = async (label: string, value: string) => {
+        field(label).value = value;
+        field(label).dispatchEvent(new Event('change'));
+        await fixture.whenStable();
+      };
+
+      await type('Prix minimum', '2');
+      await type('Prix maximum', '3');
+      expect(component.priceRange()).toEqual({ min: 2, max: 3 });
+      expect(names()).toEqual(['Ananas', 'Kiwi']);
+
+      await type('Prix maximum', ''); // champ vidé : plus de borne max
+      expect(names()).toEqual(['Ananas', 'Carotte', 'Kiwi']);
     });
 
-    it('should filter by price (every test product costs 2 €)', async () => {
-      component.priceRange.set({ min: 2, max: 2 });
+    it('should warn when the minimum price is above the maximum', async () => {
+      component.priceRange.set({ min: 5, max: 2 });
       await fixture.whenStable();
-      expect(names().length).toBe(4);
-
-      component.priceRange.set({ min: 3, max: null });
-      await fixture.whenStable();
-      expect(component.visibleProducts()).toEqual([]);
+      expect(fixture.nativeElement.querySelector('.field-error').textContent).toContain('inférieur au maximum');
     });
 
     it('should combine the filters and update the number of results', async () => {
-      component.selectedCategoryIds.set(['1']);
-      component.selectedAvailability.set(false);
+      component.categoryId.set('1');
+      component.stockFilter.set('out');
       await fixture.whenStable();
       expect(names()).toEqual(['Kiwi']);
       expect(fixture.nativeElement.querySelector('.results-count').textContent).toContain('1 produit');
     });
 
     it('should display a message when nothing matches', async () => {
-      component.selectedCategoryIds.set(['2']);
-      component.selectedAvailability.set(true);
+      component.categoryId.set('2');
+      component.stockFilter.set('ok');
       await fixture.whenStable();
       expect(fixture.nativeElement.querySelector('.empty-row').textContent).toContain('ces filtres');
     });
@@ -174,7 +208,7 @@ describe('AdminProducts', () => {
     });
 
     it('should display the sort list', () => {
-      expect(fixture.nativeElement.querySelector('app-sort-select')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('app-dropdown .prefix').textContent).toContain('Trier');
     });
 
     it('should sort by ascending price, by name for equal prices', async () => {
@@ -184,9 +218,14 @@ describe('AdminProducts', () => {
     });
 
     it('should sort by descending price when choosing it in the list', async () => {
-      const select: HTMLSelectElement = fixture.nativeElement.querySelector('app-sort-select select');
-      select.value = 'price-desc';
-      select.dispatchEvent(new Event('change'));
+      const sort = (Array.from(fixture.nativeElement.querySelectorAll('app-dropdown')) as HTMLElement[]).find((d) =>
+        d.textContent?.includes('Trier'),
+      )!;
+      sort.querySelector<HTMLButtonElement>('.trigger')!.click();
+      await fixture.whenStable();
+      (Array.from(sort.querySelectorAll('[role="option"]')) as HTMLElement[])
+        .find((item) => item.textContent?.trim() === 'Prix décroissant')!
+        .click();
       await fixture.whenStable();
       expect(component.sortOption()).toBe('price-desc');
       expect(names()).toEqual(['Kiwi', 'Pomme', 'Carotte', 'Ananas']);

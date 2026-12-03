@@ -69,11 +69,11 @@ describe('CategoryForm', () => {
     expect(component.form.getRawValue()).toEqual({ name: '', description: '', color: 'neutral' });
   });
 
-  it('should select the colour of the edited category and preview the tag', async () => {
+  it('should show the colour of the edited category, with its dot', async () => {
     fixture.componentRef.setInput('category', category);
     await fixture.whenStable();
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector('#category-color');
-    expect(select.value).toBe('orange');
-    expect(fixture.nativeElement.querySelector('.color-field .badge').classList).toContain('badge-orange');
+    const trigger: HTMLButtonElement = fixture.nativeElement.querySelector('#category-color');
+    expect(trigger.textContent).toContain('Orange');
+    expect(trigger.querySelector('.dot')).not.toBeNull();
   });
 });

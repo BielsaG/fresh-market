@@ -1,0 +1,16 @@
+# Exported from Render on 2026-12-03T08:22:49Z
+version: "1"
+projects:
+- name: freshmarket
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: fresh-market-api
+      runtime: node
+      repo: https://github.com/BielsaG/fresh-market
+      plan: free
+      region: oregon
+      buildCommand: npm install && npm run build
+      startCommand: npm run start
+      autoDeployTrigger: commit

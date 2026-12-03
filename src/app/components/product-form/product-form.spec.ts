@@ -135,4 +135,11 @@ describe('ProductForm', () => {
     await fixture.whenStable();
     expect(element<HTMLButtonElement>('button[type="submit"]').disabled).toBe(true);
   });
+
+  it('should link to TheMealDB to find a product image', () => {
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('#image-hint a');
+    expect(link.getAttribute('href')).toBe('https://www.themealdb.com/');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener');
+  });
 });

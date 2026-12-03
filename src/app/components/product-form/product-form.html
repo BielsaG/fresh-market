@@ -49,7 +49,13 @@
 
             <div class="form-field">
                 <label for="image">URL de l'image</label>
-                <input type="url" id="image" formControlName="image" placeholder="https://…" />
+                <input type="url" id="image" formControlName="image" placeholder="https://www.themealdb.com/images/ingredients/Basil.png"
+                    aria-describedby="image-hint" />
+                <p class="form-hint" id="image-hint">
+                    Images d'ingrédients sur
+                    <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a> :
+                    https://www.themealdb.com/images/ingredients/<strong>Nom en anglais</strong>.png
+                </p>
                 <app-field-error [control]="form.controls.image" [messages]="{ pattern: 'L’URL doit commencer par http:// ou https://' }" />
             </div>
         </fieldset>

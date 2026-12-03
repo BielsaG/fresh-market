@@ -356,6 +356,7 @@ label {
 .form-hint {
     color: var(--color-text-muted);
     font-size: 0.8rem;
+    overflow-wrap: anywhere; /* les longues adresses passent à la ligne */
 }
 
 /* Champ invalide, une fois touché (classes ajoutées par Angular) */

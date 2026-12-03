@@ -7,15 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "env": "node scripts/generate-env.mjs",
-    "prestart": "node scripts/generate-env.mjs",
-    "prebuild": "node scripts/generate-env.mjs production",
-    "postbuild": "node scripts/prepare-surge.mjs",
-    "prewatch": "node scripts/generate-env.mjs",
-    "pretest": "node scripts/generate-env.mjs test",
     "api": "json-server db.json",
-    "start:api": "json-server db.json --host 0.0.0.0",
-    "deploy": "npm run build && npx surge dist/fresh-market/browser"
+    "start:api": "json-server db.json --host 0.0.0.0"
   },
   "private": true,
   "packageManager": "npm@12.1.0",

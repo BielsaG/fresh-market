@@ -37,11 +37,24 @@ export const routes: Routes = [
         path: 'admin',
         loadComponent: () => import('./pages/admin/admin').then((m) => m.Admin),
         loadChildren: () => import('./pages/admin/admin.routes').then((m) => m.adminRoutes),
-        canActivate: [adminGuard], // protège aussi toutes les pages enfants
+        canMatch: [adminGuard], // toute adresse /admin… : visiteur → 401, client → 403 (voir admin.guard.ts)
     },
-    // URL inconnue → catalogue
+    // 401 : pas connecté
+    {
+        path: 'unauthorized',
+        loadComponent: () => import('./pages/unauthorized/unauthorized').then((m) => m.Unauthorized),
+        title: 'FreshMarket — Connexion requise',
+    },
+    // 403 : connecté, mais sans les droits
+    {
+        path: 'forbidden',
+        loadComponent: () => import('./pages/forbidden/forbidden').then((m) => m.Forbidden),
+        title: 'FreshMarket — Accès refusé',
+    },
+    // Adresse inconnue → page 404 (en dernier : « ** » accepte tout)
     {
         path: '**',
-        redirectTo: '',
+        loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+        title: 'FreshMarket — Page introuvable',
     },
 ];

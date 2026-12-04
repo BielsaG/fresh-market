@@ -1,0 +1,21 @@
+<main class="page">
+    <app-error-state
+        code="404"
+        title="Cette page n'est pas en rayon"
+        message="L'adresse est peut-être mal saisie, ou la page a été retirée de la boutique. Nos fruits et légumes, eux, vous attendent toujours au catalogue."
+        [path]="path"
+    >
+        <!-- La pomme du logo remplace le « 0 » -->
+        <img error-illustration class="illustration" src="images/logo.svg" alt="" width="64" height="64" />
+
+        <!-- Un seul bouton principal par écran (charte) -->
+        <a class="btn btn-primary" routerLink="/">
+            <svg lucideHouse [size]="18" aria-hidden="true"></svg>
+            Retour au catalogue
+        </a>
+        <a class="btn btn-secondary" routerLink="/cart">
+            <svg lucideShoppingBasket [size]="18" aria-hidden="true"></svg>
+            Voir mon panier
+        </a>
+    </app-error-state>
+</main>

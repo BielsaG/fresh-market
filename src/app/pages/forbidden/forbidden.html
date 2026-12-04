@@ -1,0 +1,16 @@
+<main class="page">
+    <app-error-state
+        code="403"
+        title="Accès réservé aux administrateurs"
+        message="Votre compte client ne permet pas d’ouvrir cette page : elle fait partie de l’espace de gestion de la boutique."
+        [path]="returnUrl"
+    >
+        <!-- Un bouclier barré remplace le « 0 » -->
+        <svg error-illustration lucideShieldX class="error-icon" [size]="64" aria-hidden="true"></svg>
+
+        <a class="btn btn-primary" routerLink="/">
+            <svg lucideHouse [size]="18" aria-hidden="true"></svg>
+            Retour au catalogue
+        </a>
+    </app-error-state>
+</main>

@@ -1,5 +1,5 @@
 .category-form {
-    padding: 20px;
+    padding: 1.25rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -23,7 +23,7 @@ textarea {
 
 .form-actions {
     display: flex;
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 .form .form-actions .btn {

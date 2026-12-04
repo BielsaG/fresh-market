@@ -1,12 +1,12 @@
 /* ---------- Mise en page du catalogue ---------- */
 .catalog {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
     grid-template-areas:
         "title   title"
         "search  search"
         "filters products";
-    gap: 24px;
+    gap: 1.5rem;
 }
 
 .catalog h1 {
@@ -29,7 +29,7 @@ app-filter-sidebar {
     grid-area: products;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 1.25rem;
     min-width: 0;
 }
 
@@ -38,7 +38,7 @@ app-filter-sidebar {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 .results-count {
@@ -52,19 +52,31 @@ app-filter-sidebar {
 }
 
 app-pagination {
-    margin-top: 12px;
+    margin-top: 0.75rem;
 }
 
-/* ---------- Liste des produits ---------- */
+/* ---------- Liste des produits ----------
+   Nombre de colonnes FIXE selon la largeur de l'écran, toujours un diviseur
+   de 12 (pageSize dans home.ts) : 2, 3 ou 4. Chaque page remplit donc
+   des lignes complètes, sans cartes seules sur la dernière ligne.
+   (auto-fill laissait le navigateur choisir : 5 colonnes → 5 + 5 + 2) */
 .product-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+/* À partir de 1440px, la page s'agrandit sans changer de mise en page (styles.css) :
+   on reste à 4 colonnes, même sur une TV */
+@media (min-width: 1440px) {
+    .product-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
 
 .empty {
     grid-column: 1 / -1;
-    padding-block: 32px;
+    padding-block: 2rem;
     color: var(--color-text-muted);
     text-align: center;
 }
@@ -72,13 +84,12 @@ app-pagination {
 /* ---------- Tablette : colonne de filtres plus étroite ---------- */
 @media (max-width: 1024px) {
     .catalog {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 20px;
+        grid-template-columns: 13.75rem minmax(0, 1fr);
+        gap: 1.25rem;
     }
 
     .product-list {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 16px;
+        gap: 1rem;
     }
 }
 
@@ -93,13 +104,18 @@ app-pagination {
             "products";
     }
 
-    /* 2 cartes par ligne sur un téléphone (1 seule sous ~345px de large) */
     .product-list {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 12px;
+        gap: 0.75rem;
     }
 
     app-dropdown {
         margin-left: auto;
+    }
+}
+
+/* ---------- Petit mobile : 2 cartes par ligne ---------- */
+@media (max-width: 480px) {
+    .product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

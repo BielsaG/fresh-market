@@ -1,8 +1,8 @@
 aside {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 20px;
+    gap: 0.75rem;
+    padding: 1.25rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -13,7 +13,7 @@ h2 {
 }
 
 h4 {
-    margin-top: 4px;
+    margin-top: 0.25rem;
     color: var(--color-text-muted);
     font-family: var(--font-body);
     font-size: 0.75rem;
@@ -24,13 +24,13 @@ h4 {
 ul {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 li {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.625rem;
     font-size: 0.95rem;
 }
 
@@ -38,7 +38,7 @@ li {
 .price-filter {
     display: flex;
     align-items: flex-end;
-    gap: 8px;
+    gap: 0.5rem;
 }
 
 .price-field {
@@ -46,7 +46,7 @@ li {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.25rem;
 }
 
 .price-field label {
@@ -55,7 +55,7 @@ li {
 }
 
 .price-separator {
-    padding-bottom: 9px;
+    padding-bottom: 0.5625rem;
     color: var(--color-text-muted);
 }
 
@@ -65,7 +65,7 @@ li {
 }
 
 .input-suffix input {
-    padding-right: 28px;
+    padding-right: 1.75rem;
     font-variant-numeric: tabular-nums;
     -moz-appearance: textfield;
 }
@@ -79,7 +79,7 @@ li {
 .input-suffix span {
     position: absolute;
     top: 50%;
-    right: 12px;
+    right: 0.75rem;
     transform: translateY(-50%);
     color: var(--color-text-muted);
     font-size: 0.9rem;
@@ -95,26 +95,26 @@ li {
 .filter-buttons {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
 }
 
 /* ---------- Mobile : la barre passe au-dessus des produits, en pleine largeur ---------- */
 @media (max-width: 768px) {
     aside {
-        padding: 16px;
+        padding: 1rem;
     }
 
     /* Catégories et disponibilité sur une ligne (retour à la ligne si besoin) */
     ul {
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 10px 20px;
+        gap: 0.625rem 1.25rem;
     }
 
     /* Champs min / max moins larges que tout l'écran */
     .price-filter {
-        max-width: 320px;
+        max-width: 20rem;
     }
 
     /* Les deux boutons côte à côte, même largeur */

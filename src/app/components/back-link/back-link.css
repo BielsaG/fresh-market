@@ -6,7 +6,7 @@
 .back-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.375rem;
     color: var(--color-primary);
     font-size: 0.9rem;
     font-weight: 600;

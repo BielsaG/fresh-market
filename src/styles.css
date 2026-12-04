@@ -63,6 +63,7 @@ table {
      ≤ 1024px : tablette (paysage et portrait)
      ≤ 768px  : mobile et tablette portrait étroite (une seule colonne)
      ≤ 480px  : petit mobile
+     ≥ 1440px : grand écran (TV, vidéoprojecteur) : tout s'agrandit, voir « Grand écran »
    Approche « desktop first » : les styles de base visent l'ordinateur,
    chaque @media (max-width) ne fait qu'ajuster.
    ------------------------------------------------------- */
@@ -116,15 +117,16 @@ table {
   --font-body: "Inter", system-ui, sans-serif;
 
   /* Formes */
-  --radius-card: 16px;
-  --radius-input: 8px;
-  --radius-pill: 999px;
+  --radius-card: 1rem;
+  --radius-input: 0.5rem;
+  --radius-pill: 62.4375rem;
   --shadow-card: 0 1px 2px rgba(28, 36, 25, 0.06);
-  --shadow-card-hover: 0 6px 16px rgba(28, 36, 25, 0.10);
-  --shadow-header: 0 2px 8px rgba(28, 36, 25, 0.15);
+  --shadow-card-hover: 0 0.375rem 1rem rgba(28, 36, 25, 0.10);
+  --shadow-header: 0 2px 0.5rem rgba(28, 36, 25, 0.15);
 
   /* Mise en page */
-  --container-width: 1200px;
+  /* 1200px (en rem : grandit avec le reste sur grand écran) */
+  --container-width: 75rem;
   --transition: 0.2s ease;
 }
 
@@ -134,6 +136,30 @@ table {
 *::after {
   box-sizing: border-box; /* le padding est inclus dans la largeur */
 }
+
+/* ---------- Grand écran (TV, vidéoprojecteur) : on agrandit, on n'étire pas ----------
+   Toutes les tailles du site sont en rem (1rem = taille de texte de <html>).
+   Jusqu'à 1440px de large : 1rem = 16px, rien ne change.
+   Au-delà, 1rem suit la largeur de l'écran : 100vw / 90 = 16px à 1440px,
+   28px à 2560px, 43px à 3840px. La page garde donc exactement la mise en page
+   d'un écran 1440px, simplement en plus grand : comme un zoom du navigateur.
+   (Les bordures de 1-2px restent en px : un trait fin doit rester fin.) */
+@media (min-width: 1440px) {
+  html {
+    font-size: calc(100vw / 90);
+  }
+}
+
+/* Icônes Lucide ([size]="18") et logos (width="28") : leur taille est écrite
+   en px dans le HTML. On la redonne en rem pour qu'ils grandissent avec le texte. */
+:is(svg, img)[width="16"] { width: 1rem; height: 1rem; }
+:is(svg, img)[width="18"] { width: 1.125rem; height: 1.125rem; }
+:is(svg, img)[width="20"] { width: 1.25rem; height: 1.25rem; }
+:is(svg, img)[width="24"] { width: 1.5rem; height: 1.5rem; }
+:is(svg, img)[width="28"] { width: 1.75rem; height: 1.75rem; }
+:is(svg, img)[width="40"] { width: 2.5rem; height: 2.5rem; }
+:is(svg, img)[width="48"] { width: 3rem; height: 3rem; }
+:is(svg, img)[width="64"] { width: 4rem; height: 4rem; }
 
 body {
   font-family: var(--font-body);
@@ -178,7 +204,7 @@ button, input, textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 0.1875rem solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -188,18 +214,18 @@ button, input, textarea {
   width: 100%;
   max-width: var(--container-width);
   margin-inline: auto;
-  padding: 32px 24px 64px;
+  padding: 2rem 1.5rem 4rem;
 }
 
 @media (max-width: 1024px) {
   .page {
-    padding: 28px 20px 56px;
+    padding: 1.75rem 1.25rem 3.5rem;
   }
 }
 
 @media (max-width: 768px) {
   .page {
-    padding: 20px 16px 48px;
+    padding: 1.25rem 1rem 3rem;
   }
 
   .page h1 {
@@ -262,8 +288,8 @@ button, input, textarea {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 8px 18px;
+    gap: 0.5rem;
+    padding: 0.5rem 1.125rem;
     border: 1.5px solid transparent;
     border-radius: var(--radius-pill);
     font-size: 0.9rem;
@@ -321,7 +347,7 @@ input[type="password"],
 input[type="number"],
 textarea {
     width: 100%;
-    padding: 10px 14px;
+    padding: 0.625rem 0.875rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-input);
@@ -348,7 +374,7 @@ textarea:focus-visible {
    « input. » : même poids que input[type="number"] ci-dessus, et déclaré après → l'emporte */
 input.filter-control {
     width: auto;
-    padding: 9px 12px;
+    padding: 0.5625rem 0.75rem;
     font-size: 0.9rem;
     font-weight: 600;
 }
@@ -356,7 +382,7 @@ input.filter-control {
 .filter-control:focus-visible {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px var(--color-primary-soft);
+    box-shadow: 0 0 0 0.1875rem var(--color-primary-soft);
 }
 
 /* iOS zoome sur tout champ dont le texte fait moins de 16px quand on le touche :
@@ -369,8 +395,8 @@ input.filter-control {
 
 input[type="checkbox"],
 input[type="radio"] {
-    width: 16px;
-    height: 16px;
+    width: 1rem;
+    height: 1rem;
     accent-color: var(--color-primary);
     cursor: pointer;
 }
@@ -383,19 +409,19 @@ label {
 .form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 1rem;
 }
 
 .form-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 1rem;
 }
 
 .form-field {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 0.375rem;
 }
 
 .form-field label {
@@ -424,9 +450,9 @@ input[aria-invalid="true"] {
 
 /* Erreur globale du formulaire (identifiants incorrects, serveur injoignable…) */
 .form-alert {
-    padding: 10px 14px;
+    padding: 0.625rem 0.875rem;
     background-color: var(--color-danger-soft);
-    border-left: 3px solid var(--color-danger);
+    border-left: 0.1875rem solid var(--color-danger);
     border-radius: var(--radius-input);
     color: var(--color-danger-hover);
     font-size: 0.9rem;
@@ -434,7 +460,7 @@ input[aria-invalid="true"] {
 
 .form .btn[type="submit"] {
     width: 100%;
-    padding-block: 11px;
+    padding-block: 0.6875rem;
     font-size: 1rem;
 }
 
@@ -450,7 +476,7 @@ input[aria-invalid="true"] {
    ========================================================= */
 .badge {
     display: inline-block;
-    padding: 2px 10px;
+    padding: 2px 0.625rem;
     border-radius: var(--radius-pill);
     font-size: 0.75rem;
     font-weight: 600;
@@ -485,7 +511,7 @@ input[aria-invalid="true"] {
 .stock {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.375rem;
     color: var(--color-primary);
     font-size: 0.8rem;
     font-weight: 500;
@@ -494,8 +520,8 @@ input[aria-invalid="true"] {
 .stock::before {
     content: "";
     flex-shrink: 0;
-    width: 8px;
-    height: 8px;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
     background-color: currentColor;
 }
@@ -515,7 +541,7 @@ input[aria-invalid="true"] {
 .admin-section {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 1.25rem;
 }
 
 .section-header {
@@ -523,7 +549,7 @@ input[aria-invalid="true"] {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 .section-header h2 {
@@ -532,7 +558,7 @@ input[aria-invalid="true"] {
 
 /* ---------- Chargement / erreur ---------- */
 .status {
-    padding: 40px 24px;
+    padding: 2.5rem 1.5rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -560,7 +586,7 @@ input[aria-invalid="true"] {
 }
 
 .admin-table th {
-    padding: 12px 16px;
+    padding: 0.75rem 1rem;
     background-color: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
     color: var(--color-text-muted);
@@ -573,7 +599,7 @@ input[aria-invalid="true"] {
 }
 
 .admin-table td {
-    padding: 12px 16px;
+    padding: 0.75rem 1rem;
     vertical-align: middle;
 }
 
@@ -597,7 +623,7 @@ input[aria-invalid="true"] {
 }
 
 .empty-row {
-    padding: 32px 16px;
+    padding: 2rem 1rem;
     color: var(--color-text-muted);
     text-align: center;
 }
@@ -610,15 +636,15 @@ input[aria-invalid="true"] {
 /* ---------- Boutons icône (modifier / supprimer) ---------- */
 .row-actions {
     display: inline-flex;
-    gap: 4px;
+    gap: 0.25rem;
 }
 
 .icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 2.25rem;
+    height: 2.25rem;
     background: transparent;
     border: none;
     border-radius: 50%;
@@ -656,8 +682,8 @@ input[aria-invalid="true"] {
 /* Écran tactile (doigt et pas souris) : cible de 44px minimum (recommandation WCAG / Apple) */
 @media (pointer: coarse) {
     .icon-btn {
-        width: 44px;
-        height: 44px;
+        width: 2.75rem;
+        height: 2.75rem;
     }
 }
 
@@ -677,7 +703,7 @@ input[aria-invalid="true"] {
 
     .admin-table tbody tr {
         position: relative;
-        padding: 12px 16px;
+        padding: 0.75rem 1rem;
     }
 
     .admin-table tbody tr + tr {
@@ -689,7 +715,7 @@ input[aria-invalid="true"] {
     }
 
     .admin-table td {
-        padding: 4px 0;
+        padding: 0.25rem 0;
     }
 
     /* Le nom de la colonne s'affiche devant la valeur */
@@ -697,7 +723,7 @@ input[aria-invalid="true"] {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 0.75rem;
     }
 
     .admin-table td[data-label]::before {
@@ -714,14 +740,14 @@ input[aria-invalid="true"] {
     /* Boutons d'action en haut à droite de la carte */
     .admin-table .col-actions {
         position: absolute;
-        top: 12px;
-        right: 12px;
+        top: 0.75rem;
+        right: 0.75rem;
         width: auto;
         padding: 0;
     }
 
     /* Réserve la place des 2 boutons d'action (2 × 44px au doigt + espace) */
     .admin-table tbody tr:has(.col-actions) > td:first-child {
-        padding-right: 100px;
+        padding-right: 6.25rem;
     }
 }

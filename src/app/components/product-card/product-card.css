@@ -9,10 +9,19 @@
     transition: box-shadow var(--transition), transform var(--transition);
 }
 
-/* Seulement avec une souris : au doigt, le survol « resterait collé » après un tap */
+/* Survol : la carte se soulève (lift) et son ombre grandit.
+   Seulement avec une souris : au doigt, le survol « resterait collé » après un tap */
 @media (hover: hover) {
     :host(:hover) {
-        border-color: var(--color-accent);
+        transform: translateY(-0.25rem);
+        box-shadow: var(--shadow-card-hover);
+    }
+}
+
+/* Mouvements réduits (réglage d'accessibilité du système) : l'ombre seule, sans déplacement */
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+    :host(:hover) {
+        transform: none;
     }
 }
 
@@ -28,8 +37,8 @@ img {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 16px;
+    gap: 0.625rem;
+    padding: 1rem;
 }
 
 .badge {
@@ -44,7 +53,7 @@ h3 {
 
 /* ---------- Stock (styles communs dans styles.css) ---------- */
 .stock {
-    margin-top: -4px;
+    margin-top: -0.25rem;
 }
 
 /* ---------- Prix + bouton, toujours en bas de la carte ---------- */
@@ -53,12 +62,12 @@ h3 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 0.5rem;
 }
 
 /* Même largeur que le sélecteur − n + : la carte ne bouge pas quand on passe de l'un à l'autre */
 .btn-add {
-    min-width: 104px;
+    min-width: 6.5rem;
 }
 
 .price {
@@ -103,17 +112,17 @@ h3 {
 }
 
 /* ---------- Carte étroite (container query) ----------
-   On regarde la largeur de la carte, pas celle de l'écran : la grille met
-   3 cartes de ~220px sur tablette et 2 de ~165px sur mobile, et dans les deux
-   cas « prix + bouton Ajouter » ne tient plus sur une ligne. */
+   On regarde la largeur de la carte, pas celle de l'écran : sous ~280px,
+   « 4,50 € / barquette » + bouton Ajouter ne tiennent plus sur une ligne
+   (le bouton débordait de la carte). */
 :host {
     container-type: inline-size;
 }
 
-@container (max-width: 240px) {
+@container (max-width: 17.5rem) {
     .card-body {
-        gap: 8px;
-        padding: 12px;
+        gap: 0.5rem;
+        padding: 0.75rem;
     }
 
     h3 {
@@ -144,7 +153,7 @@ h3 {
     display: none;
 }
 
-@container (max-width: 200px) {
+@container (max-width: 12.5rem) {
     .detail-long {
         display: none;
     }

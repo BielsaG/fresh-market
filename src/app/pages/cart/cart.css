@@ -2,14 +2,14 @@
 .cart {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 1.25rem;
 }
 
 /* ---------- Liste | récapitulatif ---------- */
 .cart-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 1.5rem;
     align-items: start;
 }
 
@@ -25,11 +25,11 @@
 
 .cart-item {
     display: grid;
-    grid-template-columns: 72px minmax(0, 1fr) auto 96px auto;
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto 6rem auto;
     grid-template-areas: "image info quantity total remove";
     align-items: center;
-    gap: 16px;
-    padding: 16px 20px;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
 }
 
 .cart-item + .cart-item {
@@ -39,11 +39,11 @@
 .item-image {
     grid-area: image;
     display: block;
-    width: 72px;
-    height: 72px;
-    padding: 8px;
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0.5rem;
     background-color: var(--color-primary-soft);
-    border-radius: 12px;
+    border-radius: 0.75rem;
 }
 
 .item-image img {
@@ -56,7 +56,7 @@
     grid-area: info;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.25rem;
     min-width: 0;
 }
 
@@ -97,8 +97,8 @@ app-quantity-input {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 2.25rem;
+    height: 2.25rem;
     background: transparent;
     border: none;
     border-radius: 50%;
@@ -115,11 +115,11 @@ app-quantity-input {
 /* ---------- Récapitulatif ---------- */
 .cart-summary {
     position: sticky;
-    top: 96px;
+    top: 6rem;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 20px;
+    gap: 1rem;
+    padding: 1.25rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -133,13 +133,13 @@ app-quantity-input {
 .cart-summary dl {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 .summary-row {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    gap: 0.75rem;
     color: var(--color-text-muted);
 }
 
@@ -150,7 +150,7 @@ app-quantity-input {
 }
 
 .summary-total {
-    padding-top: 12px;
+    padding-top: 0.75rem;
     border-top: 1px solid var(--color-border);
     color: var(--color-text);
     font-weight: 600;
@@ -174,7 +174,7 @@ app-quantity-input {
 }
 
 .cart-loading {
-    padding: 56px 24px;
+    padding: 3.5rem 1.5rem;
     color: var(--color-text-muted);
     text-align: center;
 }
@@ -184,8 +184,8 @@ app-quantity-input {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
-    padding: 56px 24px;
+    gap: 1rem;
+    padding: 3.5rem 1.5rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -200,24 +200,24 @@ app-quantity-input {
 /* ---------- Tablette : récapitulatif plus étroit, articles sur 2 lignes ---------- */
 @media (max-width: 1024px) {
     .cart-layout {
-        grid-template-columns: minmax(0, 1fr) 280px;
-        gap: 20px;
+        grid-template-columns: minmax(0, 1fr) 17.5rem;
+        gap: 1.25rem;
     }
 
     /* Image | nom + poubelle, puis quantité | total sur une 2e ligne
        (sur une seule ligne, il ne restait presque plus de place pour le nom) */
     .cart-item {
-        grid-template-columns: 64px minmax(0, 1fr) auto;
+        grid-template-columns: 4rem minmax(0, 1fr) auto;
         grid-template-areas:
             "image info     remove"
             "image quantity total";
-        gap: 10px 12px;
-        padding: 14px 16px;
+        gap: 0.625rem 0.75rem;
+        padding: 0.875rem 1rem;
     }
 
     .item-image {
-        width: 64px;
-        height: 64px;
+        width: 4rem;
+        height: 4rem;
     }
 
     app-quantity-input {
@@ -228,7 +228,7 @@ app-quantity-input {
 /* ---------- Mobile : récapitulatif sous la liste ---------- */
 @media (max-width: 768px) {
     .cart {
-        gap: 16px;
+        gap: 1rem;
     }
 
     .cart-layout {
@@ -243,7 +243,7 @@ app-quantity-input {
 /* Écran tactile : poubelle à 44px pour le doigt */
 @media (pointer: coarse) {
     .remove-btn {
-        width: 44px;
-        height: 44px;
+        width: 2.75rem;
+        height: 2.75rem;
     }
 }

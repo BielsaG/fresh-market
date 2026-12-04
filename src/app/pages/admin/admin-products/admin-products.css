@@ -2,15 +2,15 @@
 .stock-summary {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
 }
 
 .stock-stat {
     display: flex;
     flex-direction: column-reverse; /* le nombre au-dessus de son libellé */
     gap: 2px;
-    padding: 12px 16px;
+    padding: 0.75rem 1rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -37,7 +37,7 @@
 .results {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 1rem;
     min-width: 0;
 }
 
@@ -46,14 +46,14 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 /* ---------- Prix min – max ---------- */
 .price-filter {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 0.375rem;
     color: var(--color-text-muted);
 }
 
@@ -62,8 +62,8 @@
 }
 
 .input-suffix input {
-    width: 120px;
-    padding-right: 28px; /* place pour le « € » */
+    width: 7.5rem;
+    padding-right: 1.75rem; /* place pour le « € » */
     font-variant-numeric: tabular-nums;
     -moz-appearance: textfield;
 }
@@ -77,7 +77,7 @@
 .input-suffix span {
     position: absolute;
     top: 50%;
-    right: 12px;
+    right: 0.75rem;
     transform: translateY(-50%);
     font-size: 0.9rem;
     pointer-events: none;
@@ -100,24 +100,24 @@
 }
 
 app-pagination {
-    margin-top: 4px;
+    margin-top: 0.25rem;
 }
 
 /* ---------- Cellule produit : vignette + nom ---------- */
 .product-cell {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
     min-width: 0;
 }
 
 .product-cell img {
     flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    padding: 6px;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.375rem;
     background-color: var(--color-primary-soft);
-    border-radius: 10px;
+    border-radius: 0.625rem;
     object-fit: contain;
 }
 
@@ -154,12 +154,12 @@ app-pagination {
     /* Résumé du stock sur deux colonnes */
     .stock-summary {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin-bottom: 16px;
+        gap: 0.625rem;
+        margin-bottom: 1rem;
     }
 
     .stock-stat {
-        padding: 10px 14px;
+        padding: 0.625rem 0.875rem;
     }
 
     /* Filtres rangés en grille de 2 colonnes :
@@ -167,7 +167,7 @@ app-pagination {
     .filters {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 0.625rem;
     }
 
     /* Le menu déroulant suit la largeur de sa case (et plus ses 180px minimum) */

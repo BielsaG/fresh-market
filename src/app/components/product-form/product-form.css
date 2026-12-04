@@ -1,17 +1,17 @@
 .form-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: 20px;
+    gap: 1.25rem;
 }
 
 /* Chaque bloc du formulaire est une carte blanche */
 .form-section {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 1rem;
     min-width: 0;
     margin: 0;
-    padding: 20px;
+    padding: 1.25rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -21,7 +21,7 @@
 .form-section legend {
     float: left; /* place la légende dans la carte, comme un titre */
     width: 100%;
-    margin-bottom: 4px;
+    margin-bottom: 0.25rem;
     font-family: var(--font-title);
     font-size: 1.1rem;
     font-weight: 600;
@@ -46,12 +46,12 @@ textarea {
     display: grid;
     place-items: center;
     align-content: center;
-    gap: 6px;
+    gap: 0.375rem;
     aspect-ratio: 4 / 3;
-    padding: 16px;
+    padding: 1rem;
     background-color: var(--color-primary-soft);
     border: 1px dashed var(--green-300);
-    border-radius: 12px;
+    border-radius: 0.75rem;
     color: var(--green-500);
     font-size: 0.85rem;
 }
@@ -72,13 +72,13 @@ textarea {
 }
 
 .input-suffix input {
-    padding-right: 28px;
+    padding-right: 1.75rem;
 }
 
 .input-suffix span {
     position: absolute;
     top: 50%;
-    right: 12px;
+    right: 0.75rem;
     transform: translateY(-50%);
     color: var(--color-text-muted);
     pointer-events: none;
@@ -88,7 +88,7 @@ textarea {
 .form-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 0.625rem;
 }
 
 .form .form-actions .btn[type="submit"] {

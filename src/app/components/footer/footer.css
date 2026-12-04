@@ -13,23 +13,23 @@ footer {
 .footer-container {
     max-width: var(--container-width);
     margin-inline: auto;
-    padding: 48px 24px 32px;
+    padding: 3rem 1.5rem 2rem;
     display: grid;
     grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
-    gap: 32px;
+    gap: 2rem;
 }
 
 /* ---------- Marque ---------- */
 .footer-brand {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0.75rem;
 }
 
 .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.625rem;
     align-self: flex-start;
     color: var(--color-on-primary);
     font-family: var(--font-title);
@@ -45,7 +45,7 @@ footer {
 
 /* ---------- Colonnes ---------- */
 .footer-col h2 {
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
     font-family: var(--font-title);
     font-size: 1rem;
     font-weight: 600;
@@ -54,7 +54,7 @@ footer {
 .footer-col ul {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0.5rem;
 }
 
 .footer-col li {
@@ -79,20 +79,20 @@ footer {
 .contact li {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
+    gap: 0.5rem;
 }
 
 .contact svg {
     flex: none;
-    margin-top: 3px;
+    margin-top: 0.1875rem;
     color: var(--green-300);
 }
 
 /* Focus clavier : contour safran, comme le reste du site */
 a:focus-visible {
-    outline: 3px solid var(--color-accent);
+    outline: 0.1875rem solid var(--color-accent);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 0.25rem;
 }
 
 /* ---------- Bas de page ---------- */
@@ -103,7 +103,7 @@ a:focus-visible {
 .footer-bottom p {
     max-width: var(--container-width);
     margin-inline: auto;
-    padding: 16px 24px;
+    padding: 1rem 1.5rem;
     font-size: 0.8rem;
     opacity: 0.7;
     text-align: center;
@@ -123,11 +123,11 @@ a:focus-visible {
 @media (max-width: 600px) {
     .footer-container {
         grid-template-columns: minmax(0, 1fr);
-        padding: 32px 16px 24px;
-        gap: 24px;
+        padding: 2rem 1rem 1.5rem;
+        gap: 1.5rem;
     }
 
     .footer-bottom p {
-        padding-inline: 16px;
+        padding-inline: 1rem;
     }
 }

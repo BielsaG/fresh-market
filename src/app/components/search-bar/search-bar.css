@@ -4,11 +4,11 @@
 
 .search-bar {
     display: flex;
-    gap: 8px;
-    max-width: 560px;
+    gap: 0.5rem;
+    max-width: 35rem;
 }
 
 .search-bar input {
     border-radius: var(--radius-pill);
-    padding-inline: 18px;
+    padding-inline: 1.125rem;
 }

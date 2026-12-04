@@ -1,0 +1,26 @@
+<section class="error-state" aria-labelledby="error-title">
+    <!-- Décoratif : le code est lu dans le sur-titre « Erreur 404 » -->
+    <p class="error-code" aria-hidden="true">
+        <span>{{ firstDigit() }}</span>
+        <span class="error-illustration">
+            <ng-content select="[error-illustration]" />
+        </span>
+        <span>{{ lastDigit() }}</span>
+    </p>
+
+    <p class="eyebrow">Erreur {{ code() }}</p>
+    <h1 id="error-title">{{ title() }}</h1>
+
+    @if (message()) {
+        <p class="error-message">{{ message() }}</p>
+    }
+
+    @if (path()) {
+        <p class="error-path">Adresse demandée : <code>{{ path() }}</code></p>
+    }
+
+    <!-- Boutons d'action fournis par la page -->
+    <div class="error-actions">
+        <ng-content />
+    </div>
+</section>

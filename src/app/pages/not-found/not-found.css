@@ -1,0 +1,7 @@
+/* Taille de l'illustration dans le rond de ErrorState
+   (un élément projeté est stylé par la page qui l'écrit, pas par ErrorState) */
+.illustration {
+    width: 62%;
+    height: auto;
+    filter: drop-shadow(0 0.02em 0.03em rgba(28, 36, 25, 0.2));
+}

@@ -4,9 +4,13 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {
   ActivatedRouteSnapshot,
   CanActivateFn,
+  CanMatchFn,
+  PartialMatchRouteSnapshot,
   provideRouter,
+  Route,
   Router,
   RouterStateSnapshot,
+  UrlSegment,
   UrlTree,
 } from '@angular/router';
 import { adminGuard } from './admin.guard';
@@ -33,6 +37,16 @@ describe('Guards', () => {
       guard({} as ActivatedRouteSnapshot, { url } as RouterStateSnapshot),
     );
 
+  /** canMatch reçoit l'adresse découpée en segments : '/admin/products' → ['admin', 'products'] */
+  const match = (guard: CanMatchFn, url: string) =>
+    TestBed.runInInjectionContext(() =>
+      guard(
+        {} as Route,
+        url.split('/').filter(Boolean).map((path) => new UrlSegment(path, {})),
+        {} as PartialMatchRouteSnapshot,
+      ),
+    );
+
   const serialize = (result: unknown) => TestBed.inject(Router).serializeUrl(result as UrlTree);
 
   afterEach(() => localStorage.clear());
@@ -40,17 +54,24 @@ describe('Guards', () => {
   describe('adminGuard', () => {
     it('should let an admin through', () => {
       loginAs(admin);
-      expect(run(adminGuard)).toBe(true);
+      expect(match(adminGuard, '/admin')).toBe(true);
     });
 
-    it('should send a client back to the catalogue', () => {
-      loginAs(client);
-      expect(serialize(run(adminGuard))).toBe('/');
-    });
-
-    it('should send a visitor to the login page', () => {
+    it('should send a visitor to the 401 page, keeping the requested address', () => {
       loginAs(null);
-      expect(serialize(run(adminGuard, '/admin'))).toBe('/login?returnUrl=%2Fadmin');
+      expect(serialize(match(adminGuard, '/admin/products'))).toBe('/unauthorized?returnUrl=%2Fadmin%2Fproducts');
+    });
+
+    it('should send a logged-in client to the 403 page', () => {
+      loginAs(client);
+      expect(serialize(match(adminGuard, '/admin'))).toBe('/forbidden?returnUrl=%2Fadmin');
+    });
+
+    it('should also refuse an admin address that does not exist', () => {
+      loginAs(null);
+      expect(serialize(match(adminGuard, '/admin/n-importe-quoi'))).toBe(
+        '/unauthorized?returnUrl=%2Fadmin%2Fn-importe-quoi',
+      );
     });
   });
 

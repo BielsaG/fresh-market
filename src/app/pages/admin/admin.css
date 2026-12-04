@@ -10,15 +10,6 @@
     gap: 6px;
 }
 
-/* Petit sur-titre, comme dans la charte */
-.eyebrow {
-    color: var(--color-primary);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
 .admin-intro {
     color: var(--color-text-muted);
 }

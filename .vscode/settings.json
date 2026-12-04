@@ -1,0 +1,8 @@
+{
+  // VS Code ne surveille pas ces dossiers (milliers de fichiers générés) : moins de mémoire utilisée
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.angular/**": true
+  }
+}

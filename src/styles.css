@@ -213,6 +213,26 @@ button, input, textarea {
   }
 }
 
+/* Petit sur-titre au-dessus d'un titre, comme dans la charte
+   (espace admin, pages d'erreur 404 / 401) */
+.eyebrow {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Icône placée dans le rond des pages d'erreur (cadenas 401, bouclier 403).
+   Classe globale : un élément projeté dans ErrorState est stylé par la page qui l'écrit,
+   on évite ainsi de recopier la même règle dans chaque page. */
+.error-icon {
+  width: 46%;
+  height: auto;
+  color: var(--color-primary);
+  stroke-width: 1.75;
+}
+
 /* ---------- 3. Accessibilité ---------- */
 /* Texte lu par les lecteurs d'écran mais invisible à l'écran */
 .visually-hidden {

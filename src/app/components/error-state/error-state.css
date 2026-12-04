@@ -1,0 +1,105 @@
+/* Bloc centré des pages d'erreur (404, 401) */
+:host {
+    display: flex;
+    justify-content: center;
+    padding-block: 24px 16px;
+}
+
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 560px;
+    text-align: center;
+}
+
+/* ---------- Gros code : 4 (illustration) 4 ---------- */
+.error-code {
+    display: flex;
+    align-items: center;
+    gap: 0.08em;
+    margin-bottom: 12px;
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: clamp(5rem, 22vw, 8.5rem); /* suit la largeur de l'écran, entre 80 et 136px */
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+/* Le rond prend la place du « 0 » : ses dimensions en em suivent la taille du code */
+.error-illustration {
+    display: grid;
+    place-items: center;
+    width: 0.9em;
+    height: 0.9em;
+    border-radius: 50%;
+    background-color: var(--color-primary-soft);
+    box-shadow: inset 0 0 0 0.03em var(--green-300);
+    color: var(--color-primary);
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Léger flottement (coupé si l'utilisateur réduit les animations, voir styles.css) */
+@keyframes float {
+    50% {
+        transform: translateY(-0.04em) rotate(-4deg);
+    }
+}
+
+/* ---------- Textes ---------- */
+h1 {
+    font-size: 2rem;
+}
+
+.error-message {
+    max-width: 46ch;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+}
+
+.error-path {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.error-path code {
+    padding: 2px 8px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-family: ui-monospace, monospace;
+    overflow-wrap: anywhere; /* une adresse très longue passe à la ligne */
+}
+
+/* ---------- Boutons ---------- */
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.error-actions:empty {
+    display: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .error-message {
+        font-size: 1rem;
+    }
+
+    /* Boutons l'un sous l'autre, sur toute la largeur */
+    .error-actions {
+        flex-direction: column;
+        align-self: stretch;
+    }
+}

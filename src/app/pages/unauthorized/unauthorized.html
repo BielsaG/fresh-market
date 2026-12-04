@@ -1,0 +1,21 @@
+<main class="page">
+    <app-error-state
+        code="401"
+        title="Connexion requise"
+        message="Cette page fait partie de l’espace de gestion de la boutique. Connectez-vous avec un compte administrateur pour y accéder."
+        [path]="returnUrl"
+    >
+        <!-- Un cadenas remplace le « 0 » -->
+        <svg error-illustration lucideLockKeyhole class="error-icon" [size]="64" aria-hidden="true"></svg>
+
+        <!-- returnUrl : après la connexion, on revient sur la page demandée -->
+        <a class="btn btn-primary" routerLink="/login" [queryParams]="{ returnUrl }">
+            <svg lucideLogIn [size]="18" aria-hidden="true"></svg>
+            Se connecter
+        </a>
+        <a class="btn btn-secondary" routerLink="/">
+            <svg lucideHouse [size]="18" aria-hidden="true"></svg>
+            Retour au catalogue
+        </a>
+    </app-error-state>
+</main>
